@@ -2,32 +2,57 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Specht Innovations</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Specht">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;color:#2b2b2b;font:17px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;color:#2b2b2b;font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
 img{width:150px;height:150px}
-h1{font-size:24px;font-weight:600;margin:0;color:#DA431A}
-h1 span{display:block;font-size:18px;font-weight:400;color:#878787}
-a{display:inline-block;background:#DA431A;color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:10px;min-height:44px}
-p{color:#6b6b6b;max-width:30em;margin:0;font-size:15px}
+h1{font-size:26px;font-weight:600;margin:0;color:#DA431A;line-height:1.1}
+h1 span{display:block;font-size:19px;font-weight:400;color:#878787;margin-top:4px}
+.los{display:block;width:min(340px,100%);background:#DA431A;color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:16px 20px;border-radius:12px}
+.box{display:none;flex-direction:column;align-items:center;gap:10px;width:min(340px,100%);border:1px solid #f6d6c8;background:#fdf1ec;border-radius:12px;padding:14px 16px}
+.box b.t{font-size:16px}
+.box p{margin:0;font-size:15px;color:#444}
+.inst{border:0;background:#2b2b2b;color:#fff;font:inherit;font-weight:600;font-size:16px;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer}
+.klein{color:#6b6b6b;font-size:14px;max-width:30em;margin:0}
 </style>
 </head>
 <body>
-<img src="icon-512.png" alt="">
+<img src="icon-512.png?v=2" alt="">
 <h1>SPECHT<span>Innovations</span></h1>
-<a id="los" href="https://claude.ai/artifact/EmNAt9wttQZ1ATrKVUNLnW">Vereine und Kunden öffnen</a>
-<p>Tipp: Diese Seite über „Zum Startbildschirm hinzufügen“ ablegen, dann erscheint der Specht als App-Symbol.</p>
+<a class="los" href="https://claude.ai/artifact/EmNAt9wttQZ1ATrKVUNLnW">Vereine und Kunden öffnen</a>
+<div class="box" id="box"><b class="t">Als App aufs Handy</b><p id="txt"></p><button class="inst" id="inst" type="button" hidden>App installieren</button></div>
+<p class="klein">Für den Zugang ist eine Anmeldung bei Claude mit freigegebenem Konto nötig.</p>
 <script>
-// Aus dem Startbildschirm heraus direkt weiterleiten, im Browser die Seite zeigen (zum Ablegen).
-var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-if (standalone) location.replace(document.getElementById('los').href);
+(function () {
+  var alsApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(navigator.userAgent), angebot = null;
+  var box = document.getElementById('box'), txt = document.getElementById('txt'), inst = document.getElementById('inst');
+  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(function () {});
+  function zeigen() {
+    if (alsApp) { box.style.display = 'none'; return; }
+    if (angebot) { txt.textContent = 'Ein Tipp, dann liegt der Specht als App auf deinem Startbildschirm.'; inst.hidden = false; }
+    else if (ios) { txt.innerHTML = 'In <b>Safari</b> unten auf <b>Teilen</b> (Quadrat mit Pfeil) tippen, dann <b>Zum Home-Bildschirm</b>.'; inst.hidden = true; }
+    else if (android) { txt.innerHTML = 'In <b>Chrome</b> oben rechts auf <b>⋮</b>, dann <b>App installieren</b> bzw. <b>Zum Startbildschirm hinzufügen</b>.'; inst.hidden = true; }
+    else { txt.textContent = 'Diese Seite am Handy öffnen und dort installieren.'; inst.hidden = true; }
+    box.style.display = 'flex';
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); angebot = e; zeigen(); });
+  window.addEventListener('appinstalled', function () { angebot = null; alsApp = true; zeigen(); });
+  inst.addEventListener('click', function () { if (!angebot) return; angebot.prompt(); angebot.userChoice.then(function () { angebot = null; zeigen(); }); });
+  zeigen();
+})();
 </script>
 </body>
 </html>
