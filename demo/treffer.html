@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script>/* Demo: eigener Speicherbereich, getrennt von der echten Vereins-Website */(function(){var P='demo-musterhausen:';function mk(s){return{getItem:function(k){return s.getItem(P+k)},setItem:function(k,v){s.setItem(P+k,String(v))},removeItem:function(k){s.removeItem(P+k)},clear:function(){for(var i=s.length-1;i>=0;i--){var k=s.key(i);if(k&&k.indexOf(P)===0)s.removeItem(k)}},key:function(i){var a=[];for(var j=0;j<s.length;j++){var k=s.key(j);if(k&&k.indexOf(P)===0)a.push(k.slice(P.length))}return a[i]===undefined?null:a[i]},get length(){var n=0;for(var j=0;j<s.length;j++){var k=s.key(j);if(k&&k.indexOf(P)===0)n++}return n}}}try{var L=mk(window.localStorage),S=mk(window.sessionStorage);Object.defineProperty(window,'localStorage',{value:L,configurable:true});Object.defineProperty(window,'sessionStorage',{value:S,configurable:true})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RM IV – Trefferbild</title>
+<style>
+  :root{
+    --club-red:#3f5e3a;
+    --club-black:#3a2a1d;
+    --bg:#f3eee3;
+    --panel:#ffffff;
+    --border:#d8cdb8;
+    --muted:#6b6b74;
+    --radius:2px;
+    --ok:#1f7a3f;
+    --warn:#b06f00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--club-black);
+    font-size:15px;line-height:1.45;
+  }
+  header{
+    background:var(--club-black);color:#fff;
+    padding:14px 20px;display:flex;align-items:center;gap:16px;
+    border-bottom:3px solid var(--club-red);
+  }
+  header h1{
+    font-size:15px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;margin:0;
+  }
+  header .sub{font-size:12px;color:#a8a8b0;letter-spacing:.04em}
+  main{
+    max-width:1180px;margin:0 auto;padding:20px;
+    display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;
+    align-items:start;
+  }
+  @media (max-width:900px){ main{grid-template-columns:1fr} }
+
+  .panel{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  }
+  .panel h2{
+    font-size:11px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+    margin:0 0 14px;padding-bottom:8px;
+    border-bottom:1px solid var(--border);
+  }
+  .panel h2 .num{color:var(--club-red);margin-right:8px}
+
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  label.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  select,input[type=text]{
+    font:inherit;font-size:14px;padding:7px 9px;
+    border:1px solid var(--border);border-radius:var(--radius);
+    background:#fff;color:var(--club-black);min-width:0;
+  }
+  input[type=file]{font-size:13px}
+  select:focus,input:focus{outline:2px solid var(--club-red);outline-offset:-1px}
+  input[type=text]:disabled{background:#eee8da;color:var(--muted)}
+
+  button{
+    font:inherit;font-size:13px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;
+    padding:9px 16px;border-radius:var(--radius);
+    border:1px solid var(--club-black);background:var(--club-black);
+    color:#fff;cursor:pointer;
+  }
+  button:hover{background:#2a2a2a}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.ghost{background:#fff;color:var(--club-black)}
+  button.ghost:hover{background:#eee8da}
+  button.accent{background:var(--club-red);border-color:var(--club-red)}
+  button.accent:hover{background:#a81818}
+
+  .status{
+    display:flex;align-items:center;gap:9px;
+    font-size:13px;padding:9px 11px;
+    border:1px solid var(--border);border-radius:var(--radius);
+    background:#faf7f0;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:#bbb;flex:none}
+  .dot.on{background:var(--ok)}
+  .dot.err{background:var(--club-red)}
+
+  /* Schützenkopf */
+  .schuetz{
+    display:flex;align-items:center;gap:16px;
+    padding:16px;border:1px solid var(--border);border-radius:var(--radius);
+    background:#faf7f0;margin-bottom:14px;
+  }
+  .schuetz .nr{
+    font-size:34px;font-weight:700;line-height:1;
+    color:var(--club-red);font-variant-numeric:tabular-nums;
+    min-width:110px;
+  }
+  .schuetz .name{font-size:18px;font-weight:600}
+  .schuetz .meta{font-size:12px;color:var(--muted)}
+  .schuetz.leer .nr{color:#c0c0c6}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{
+    text-align:left;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);
+    padding:6px 8px;border-bottom:1px solid var(--border);font-weight:700;
+  }
+  td{padding:6px 8px;border-bottom:1px solid #eee8da;font-variant-numeric:tabular-nums}
+  td.r,th.r{text-align:right}
+  tbody tr:hover{background:#faf7f0}
+  tbody tr.aktiv{background:#ebe4d2}
+  .sum{font-weight:700;background:#faf7f0}
+  .sum td{border-top:2px solid var(--club-black);border-bottom:none}
+
+  .scheibe-wrap{position:relative;width:100%;max-width:440px;margin:0 auto}
+  #scheibe{width:100%;height:auto;display:block}
+  .legende{
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+    font-size:11px;color:var(--muted);margin-top:10px;
+  }
+  .legende span{display:flex;align-items:center;gap:5px}
+  .legende i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .empty{
+    text-align:center;color:var(--muted);font-size:13px;
+    padding:26px 12px;line-height:1.6;
+  }
+  .hint{font-size:12px;color:var(--muted);line-height:1.5}
+  .hint b{color:var(--club-black)}
+  code{
+    font-family:ui-monospace,Consolas,monospace;font-size:12px;
+    background:#eee8da;padding:1px 4px;border-radius:2px;
+  }
+  .sep{height:1px;background:var(--border);margin:14px 0}
+
+  .bigvalue{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:7px 0;border-bottom:1px solid #eee8da;font-size:13px;
+  }
+  .bigvalue b{font-size:17px;font-variant-numeric:tabular-nums}
+  .badge{
+    display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;padding:2px 7px;border-radius:2px;
+    background:#eee8da;color:var(--muted);
+  }
+  .badge.ok{background:#e7f4ec;color:var(--ok)}
+  .badge.warn{background:#fff4e0;color:var(--warn)}
+
+  /* Autovervollständigung */
+  .suchfeld{position:relative;flex:1;min-width:200px}
+  .liste{
+    position:absolute;left:0;right:0;top:100%;z-index:20;
+    background:#fff;border:1px solid var(--border);border-top:none;
+    max-height:260px;overflow:auto;display:none;
+  }
+  .liste div{
+    padding:7px 10px;font-size:13px;cursor:pointer;
+    border-bottom:1px solid #eee8da;
+  }
+  .liste div:hover,.liste div.sel{background:#ebe4d2}
+  .liste .nr{color:var(--club-red);font-weight:700;margin-right:8px;
+    font-variant-numeric:tabular-nums}
+
+  /* Streifen */
+  .streifen-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .st-tab{
+    font-size:12px;font-weight:600;letter-spacing:.04em;
+    padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius);
+    background:#fff;color:var(--club-black);cursor:pointer;
+    font-variant-numeric:tabular-nums;
+  }
+  .st-tab:hover{background:#eee8da}
+  .st-tab.sel{background:var(--club-black);color:#fff;border-color:var(--club-black)}
+  .st-tab .w{color:var(--muted);font-weight:400;margin-left:6px}
+  .st-tab.sel .w{color:#a8a8b0}
+  .st-tab.add{color:var(--muted);border-style:dashed}
+
+  .archiv-liste{display:flex;flex-direction:column;gap:8px}
+  .archiv-zeile{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 13px;border:1px solid var(--border);border-radius:var(--radius);
+    background:#fff;
+  }
+  .archiv-zeile:hover{background:#faf7f0}
+  .archiv-zeile .st{
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--club-red);min-width:74px;
+  }
+  .archiv-zeile .werte{font-variant-numeric:tabular-nums;font-size:13px}
+  .archiv-zeile .werte b{font-size:15px}
+  .archiv-zeile .weg{margin-left:auto;display:flex;gap:6px}
+  .archiv-zeile .weg button{
+    font-size:11px;padding:5px 10px;letter-spacing:.04em;
+  }
+  .btnReihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .zaehl{font-size:12px;color:var(--muted);margin-top:6px}
+  .zaehl b{color:var(--club-black)}
+.diag{margin:0 0 10px;border:1px dashed #d9b8b5;border-radius:8px;padding:6px 10px;background:#fffaf9}
+.diag summary{cursor:pointer;font-size:.82rem;font-weight:600;color:#7d6a55}
+.diag pre{max-height:260px;overflow:auto;font:11px/1.45 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #eee;border-radius:6px;padding:8px;margin:0;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+
+<main>
+
+  <div>
+
+    <section class="panel">
+      <h2><span class="num">1</span>Schütze</h2>
+
+      <div class="row">
+        <label class="fld" style="flex:1;min-width:220px">
+          <span>Schützennummer (auch interne Nr.) oder Name</span>
+          <div class="suchfeld">
+            <input type="text" id="suche" autocomplete="off"
+                   placeholder="z. B. 99950702 oder Ackermann"
+                   style="width:100%;font-size:16px">
+            <div class="liste" id="liste"></div>
+          </div>
+        </label>
+        <button class="ghost" id="btnNeu" style="align-self:flex-end">Neu</button>
+      </div>
+
+      <div class="schuetz leer" id="schuetzBox">
+        <div class="nr" id="boxNr">—</div>
+        <div>
+          <div class="name" id="boxName">Kein Schütze gewählt</div>
+          <div class="meta" id="boxMeta">Nummer eingeben, dann die Ergebnisdatei einlesen</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:0">
+        <span class="badge" id="wahlBadge">kein Schütze</span>
+        <span class="hint" id="wahlHinweis">
+          Ohne Schütze wird nichts eingelesen.
+        </span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">2</span>Streifen</h2>
+
+      <div class="streifen-tabs" id="stTabs"></div>
+
+      <div class="row" style="margin-bottom:8px">
+        <label class="fld" style="flex:1;min-width:160px">
+          <span>Neuer Streifen</span>
+          <input type="text" id="stName" placeholder="z. B. Meisterschaft 1"
+                 style="width:100%">
+        </label>
+        <button class="ghost" id="btnStreifenNeu" style="align-self:flex-end">Anlegen</button>
+      </div>
+
+      <div class="zaehl" id="turnierZeile" style="color:#3f5e3a;margin-bottom:6px"></div>
+      <div class="zaehl" id="stZaehl">Noch kein Streifen angelegt.</div>
+      <div class="sep"></div>
+      <div class="hint" id="stHinweis">
+        Jeder Schütze kann mehrere Streifen schießen. Der gewählte Streifen
+        nimmt die eingelesene Serie auf; die Treffer der anderen Streifen
+        bleiben erhalten.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">3</span>Ergebnisdatei einlesen</h2>
+      <div class="row">
+        <input type="file" id="datei" accept=".txt" disabled>
+        <button class="ghost" id="btnBeispiel" disabled>Beispieldaten laden</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="btnScanner">Scanner verbinden</button>
+        <button class="ghost" id="btnBereit" style="display:none">Bereit für weiteren Streifen</button>
+        <button class="ghost" id="btnWartend" style="display:none">Wartenden Streifen zuordnen</button>
+        <select id="scanModus" title="Verbindungsart zum RM IV" style="font:inherit;font-size:.82rem;padding:6px 8px;border:1px solid #ddd;border-radius:6px">
+          <option value="enq">Anklopfen (ENQ alle 1,5 s)</option>
+          <option value="passiv">Nur zuhören</option>
+        </select>
+      </div>
+      <div class="status" id="scanBox" style="margin:0 0 10px">
+        <span class="dot" id="scanDot"></span>
+        <span id="scanText">Scanner nicht verbunden</span>
+      </div>
+      <div id="scanLast" style="font:11px ui-monospace,Consolas,monospace;color:#7d6a55;margin:-4px 0 10px;min-height:1em"></div>
+      <details class="diag" id="diagBox">
+        <summary>Scanner-Diagnose (Protokoll)</summary>
+        <div class="row" style="margin:8px 0">
+          <button class="ghost" id="btnDiagCopy">Protokoll kopieren</button>
+          <button class="ghost" id="btnDiagSave">Als Datei sichern</button>
+          <button class="ghost" id="btnDiagClear">Leeren</button>
+        </div>
+        <pre id="diagLog">Noch keine Daten. „Scanner verbinden“ drücken, dann einen Streifen einführen.</pre>
+      </details>
+      <div class="status" style="margin-bottom:0">
+        <span class="dot" id="dot"></span>
+        <span id="statusText">Zuerst einen Schützen wählen</span>
+      </div>
+      <div class="sep"></div>
+      <div class="hint">
+        Die Datei <b>RMIV-Ergebnis.txt</b> aus dem Ordner
+        <code>E:\RMIV-Scanner-Leser</code> auswählen. Sie wird nur im
+        Browser gelesen, nichts wird hochgeladen.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">4</span>Zielscheibe</h2>
+      <div class="scheibe-wrap">
+        <svg id="scheibe" viewBox="-70 -70 140 140" aria-label="Trefferbild"></svg>
+      </div>
+      <div class="legende">
+        <span><i style="background:#e6e2da;border:1px solid #8f8b84"></i>Treffer mit Schussnummer</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="lupe" checked> Lupe <small id="lupeFaktor" style="color:#7d6a55"></small></label>
+        <span><i style="background:#17171a"></i>Schwarzer Spiegel (Ring 4&ndash;9)</span>
+        <span><i style="background:#c8a67a;border:1px solid #a8875e"></i>Karton mit Ringzahlen</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">5</span>Schüsse</h2>
+      <div id="tabWrap">
+        <div class="empty" id="tabEmpty">
+          Noch keine Schüsse.<br>
+          Oben einen Schützen wählen und die Ergebnisdatei einlesen.
+        </div>
+        <table id="tab" style="display:none">
+          <thead>
+            <tr>
+              <th>Nr</th>
+              <th class="r">Ring</th>
+              <th class="r">Teiler</th>
+              <th class="r">x</th>
+              <th class="r">y</th>
+              <th class="r">Winkel</th>
+              <th class="r">Abstand</th>
+            </tr>
+          </thead>
+          <tbody id="tabBody"></tbody>
+          <tfoot id="tabFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <div>
+
+    <section class="panel">
+      <h2>Auswertung</h2>
+      <div class="bigvalue"><span>Schüsse</span><b id="vSchuesse">0</b></div>
+      <div class="bigvalue"><span>Ringe gesamt</span><b id="vRinge">0</b></div>
+      <div class="bigvalue"><span>Ø pro Schuss</span><b id="vSchnitt">0,00</b></div>
+      <div class="bigvalue"><span>Bester Teiler</span><b id="vBester">—</b></div>
+      <div class="bigvalue" style="border-bottom:none"><span>Schlechtester</span><b id="vSchlecht">—</b></div>
+    </section>
+
+    <section class="panel">
+      <h2>Streuung</h2>
+      <div class="bigvalue"><span>Schussbild-Mitte x</span><b id="vMx">—</b></div>
+      <div class="bigvalue"><span>Schussbild-Mitte y</span><b id="vMy">—</b></div>
+      <div class="bigvalue"><span>Größte Streuung</span><b id="vStreu">—</b></div>
+      <div class="bigvalue" style="border-bottom:none"><span>Schusswinkel</span><b id="vStreuW">—</b></div>
+    </section>
+
+    <section class="panel">
+      <h2>Kopfdaten</h2>
+      <div class="bigvalue"><span>Disziplin</span><b id="vDisz">—</b></div>
+      <div class="bigvalue"><span>Entfernung</span><b id="vEntf">—</b></div>
+      <div class="bigvalue"><span>Software</span><b id="vVer">—</b></div>
+      <div class="bigvalue" style="border-bottom:none"><span>Gerät meldet</span><b id="vAnz">—</b></div>
+    </section>
+
+    <section class="panel">
+      <h2>Streifen dieses Schützen</h2>
+      <div class="archiv-liste" id="archiv"></div>
+      <div class="btnReihe">
+        <button class="ghost" id="btnCsv" disabled>Als CSV sichern</button>
+        <button class="ghost" id="btnDruck" disabled>Drucken</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Prüfung</h2>
+      <div class="hint" id="pruefung">
+        Noch keine Daten.
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+"use strict";
+
+/* ==================================================================
+   Schützenliste (DEMO, alle Personen frei erfunden) mit
+   Ausweisnummer (nr) und interner Schützennummer (id).
+   Die interne Nummer ist die Startnummer der laufenden Saison. Schützen ohne Ausweisnummer (Jugend, Gäste) haben
+   nr = "T-<Startnummer>". Wer in dieser Saison nicht schießt, hat
+   noch keine interne Nummer (id = null).
+   ================================================================== */
+var SCHUETZEN = [{"vorname": "Klara", "nachname": "Ackermann", "name": "Klara Ackermann", "id": 25, "nr": "99950702"}, {"vorname": "Leni", "nachname": "Aigner", "name": "Leni Aigner", "id": null, "nr": "99992092"}, {"vorname": "Veronika", "nachname": "Aigner", "name": "Veronika Aigner", "id": 20, "nr": "99976880"}, {"vorname": "Vinzenz", "nachname": "Aigner", "name": "Vinzenz Aigner", "id": null, "nr": "99950826", "verein": "SV Nachbardorf"}, {"vorname": "Leon", "nachname": "Bichler", "name": "Leon Bichler", "id": 2, "nr": "99927052"}, {"vorname": "Leon", "nachname": "Demmel", "name": "Leon Demmel", "id": 17, "nr": "99963133"}, {"vorname": "Quirin", "nachname": "Demmel", "name": "Quirin Demmel", "id": 26, "nr": "99913026"}, {"vorname": "Daniel", "nachname": "Dengler", "name": "Daniel Dengler", "id": null, "nr": "99986684", "verein": "SG Talblick"}, {"vorname": "Theresa", "nachname": "Dengler", "name": "Theresa Dengler", "id": null, "nr": "99902343"}, {"vorname": "Laura", "nachname": "Eberl", "name": "Laura Eberl", "id": 19, "nr": "99985618"}, {"vorname": "Valentin", "nachname": "Eberl", "name": "Valentin Eberl", "id": 35, "nr": "99998205"}, {"vorname": "Jonas", "nachname": "Eder", "name": "Jonas Eder", "id": 37, "nr": "99943977"}, {"vorname": "Raphael", "nachname": "Feichtner", "name": "Raphael Feichtner", "id": 33, "nr": "99955539"}, {"vorname": "Elias", "nachname": "Fuchs", "name": "Elias Fuchs", "id": 16, "nr": "99912220"}, {"vorname": "Valentin", "nachname": "Glas", "name": "Valentin Glas", "id": null, "nr": "99985163", "verein": "SV Nachbardorf"}, {"vorname": "Tobias", "nachname": "Gruber", "name": "Tobias Gruber", "id": null, "nr": "99922088"}, {"vorname": "Franziska", "nachname": "Hackl", "name": "Franziska Hackl", "id": 24, "nr": "99952059"}, {"vorname": "Konrad", "nachname": "Hackl", "name": "Konrad Hackl", "id": 21, "nr": "99958023"}, {"vorname": "Quirin", "nachname": "Hartl", "name": "Quirin Hartl", "id": 14, "nr": "T-14"}, {"vorname": "Rosa", "nachname": "Inninger", "name": "Rosa Inninger", "id": 29, "nr": "99953898"}, {"vorname": "Emma", "nachname": "Irlinger", "name": "Emma Irlinger", "id": null, "nr": "99934613"}, {"vorname": "Theresa", "nachname": "Irlinger", "name": "Theresa Irlinger", "id": 3, "nr": "99996408"}, {"vorname": "Carina", "nachname": "Kastner", "name": "Carina Kastner", "id": null, "nr": "99953240", "verein": "SG Talblick"}, {"vorname": "Oliver", "nachname": "Kerscher", "name": "Oliver Kerscher", "id": 8, "nr": "99985389"}, {"vorname": "Manuel", "nachname": "Lechner", "name": "Manuel Lechner", "id": 4, "nr": "99902093"}, {"vorname": "Paula", "nachname": "Lechner", "name": "Paula Lechner", "id": 36, "nr": "99991799"}, {"vorname": "Valentin", "nachname": "Lechner", "name": "Valentin Lechner", "id": null, "nr": "99930370"}, {"vorname": "Mia", "nachname": "Moosbauer", "name": "Mia Moosbauer", "id": 15, "nr": "99986609"}, {"vorname": "Wendelin", "nachname": "Moosbauer", "name": "Wendelin Moosbauer", "id": 40, "nr": "99965066"}, {"vorname": "Jonas", "nachname": "Neubauer", "name": "Jonas Neubauer", "id": null, "nr": "99912155", "verein": "SV Nachbardorf"}, {"vorname": "Vroni", "nachname": "Neubauer", "name": "Vroni Neubauer", "id": 28, "nr": "99974012"}, {"vorname": "Fabian", "nachname": "Nussbaumer", "name": "Fabian Nussbaumer", "id": 32, "nr": "T-32"}, {"vorname": "Konrad", "nachname": "Nussbaumer", "name": "Konrad Nussbaumer", "id": 11, "nr": "99990969"}, {"vorname": "Elisabeth", "nachname": "Oberhofer", "name": "Elisabeth Oberhofer", "id": 5, "nr": "T-5"}, {"vorname": "Heinrich", "nachname": "Obermeier", "name": "Heinrich Obermeier", "id": 10, "nr": "99970668"}, {"vorname": "Niklas", "nachname": "Ortner", "name": "Niklas Ortner", "id": 39, "nr": "99918246"}, {"vorname": "Zenzi", "nachname": "Ortner", "name": "Zenzi Ortner", "id": 38, "nr": "99915130"}, {"vorname": "Greta", "nachname": "Pichler", "name": "Greta Pichler", "id": 18, "nr": "99927946"}, {"vorname": "Heinrich", "nachname": "Pongratz", "name": "Heinrich Pongratz", "id": null, "nr": "99926876"}, {"vorname": "Tobias", "nachname": "Pongratz", "name": "Tobias Pongratz", "id": 44, "nr": "99956743"}, {"vorname": "Valentin", "nachname": "Pongratz", "name": "Valentin Pongratz", "id": 31, "nr": "99949126"}, {"vorname": "Manuel", "nachname": "Prechtl", "name": "Manuel Prechtl", "id": 12, "nr": "99985481"}, {"vorname": "Elias", "nachname": "Rainer", "name": "Elias Rainer", "id": 30, "nr": "99988804"}, {"vorname": "Kilian", "nachname": "Rainer", "name": "Kilian Rainer", "id": 7, "nr": "99927726"}, {"vorname": "Moritz", "nachname": "Rainer", "name": "Moritz Rainer", "id": null, "nr": "99900974"}, {"vorname": "Dominik", "nachname": "Reisinger", "name": "Dominik Reisinger", "id": 1, "nr": "99984148"}, {"vorname": "Vinzenz", "nachname": "Reisinger", "name": "Vinzenz Reisinger", "id": 43, "nr": "99953441"}, {"vorname": "Emil", "nachname": "Seidl", "name": "Emil Seidl", "id": 13, "nr": "99965191"}, {"vorname": "Manuel", "nachname": "Seidl", "name": "Manuel Seidl", "id": 41, "nr": "T-41"}, {"vorname": "Quirin", "nachname": "Seidl", "name": "Quirin Seidl", "id": 42, "nr": "99911295"}, {"vorname": "Noah", "nachname": "Stadler", "name": "Noah Stadler", "id": 6, "nr": "99977235"}, {"vorname": "Theo", "nachname": "Stadler", "name": "Theo Stadler", "id": 9, "nr": "99937353"}, {"vorname": "Zenzi", "nachname": "Stadler", "name": "Zenzi Stadler", "id": null, "nr": "99919218", "verein": "SV Nachbardorf"}, {"vorname": "Konrad", "nachname": "Tremmel", "name": "Konrad Tremmel", "id": null, "nr": "99946655"}, {"vorname": "Ingrid", "nachname": "Utz", "name": "Ingrid Utz", "id": 22, "nr": "99923161"}, {"vorname": "Elias", "nachname": "Waldherr", "name": "Elias Waldherr", "id": 23, "nr": "T-23"}, {"vorname": "Agnes", "nachname": "Weinzierl", "name": "Agnes Weinzierl", "id": 27, "nr": "99978210"}, {"vorname": "Theo", "nachname": "Weinzierl", "name": "Theo Weinzierl", "id": 34, "nr": "99913785"}];
+
+/* ==================================================================
+   Scheiben-Geometrie
+
+   Gemessen am RM IV (alle 320 Schüsse aus dem ToRiLeWK-Log):
+     Ring 10  Teiler   12 - 255
+     Ring  9  Teiler  256 - 501
+     Ring  8  Teiler  507 - 753
+     Ring  7  Teiler  866 -1005
+
+   Fuer die ZEICHNUNG wird in einem eigenen Massstab gerechnet
+   (5 Einheiten je Ring, 50,4 Teiler je Einheit). Die WERTUNG steht
+   in ringAusTeiler() und folgt der DSB-Scheibe Nr. 1 (siehe dort).
+   ================================================================== */
+var MM_PRO_RING   = 5.0;
+var TEILER_PRO_MM = 50.4;
+var RING_MAX      = 10;
+var RING_MIN      = 1;
+var SCHWARZ_MM    = 30.0;   /* Spiegel bis Ring 5 */
+/* Der Ring 4 wird mit eingefaerbt: der Spiegel reicht dann
+   bis zur Grenze von Ring 4 (35 mm). */
+var SPIEGEL_MM    = 35.0;
+var INNENZEHN_MM  = 2.5;
+
+function ringGrenze(ring){
+  return (RING_MAX + 1 - ring) * MM_PRO_RING;
+}
+
+/* ==================================================================
+   Zehntelwertung nach DSB-Sportordnung (Stand 01.01.2027),
+   Scheibe Nr. 1 - 10 m Luftgewehr (Teil 0, Scheibenmasse):
+   - Ring 10 hat 0,5 mm Durchmesser, jeder weitere Ring 5 mm mehr,
+     also 2,5 mm Radius je Ring.
+   - Der hoehere Ring zaehlt, wenn das Geschoss den Kreis beruehrt
+     (Regel 0.11.3). Gemessen wird Mitte Schussloch zu Scheibenmitte,
+     der Teiler ist dieser Abstand in 1/100 mm. Die 10,0 endet bei
+     0,25 + 2,25 mm (halber Diabolo) = 2,5 mm = Teiler 250.
+   - Zehntel: Ring = 11 - Abstand / 2,5 mm, auf Zehntel abgeschnitten,
+     hoechstens 10,9. Innenzehner ab 10,2.
+   - Der RM IV gibt 0,05 mm Messtoleranz dazu (halbe Ringtoleranz
+     +/- 0,1 mm laut SpO). Geprueft an allen 10 Schuessen vom
+     15.12.2026 und an den Ringgrenzen 255 / 505 / 755 / 1005 im Log.
+   Wird nur benutzt, wenn der Scanner keinen Ringwert mitliefert.
+   ================================================================== */
+var TEILER_PRO_RING = 250;
+var TEILER_TOLERANZ = 5;
+var ZEHNTEL_MAX     = 10.9;
+
+function ringAusTeiler(teiler){
+  var ring = 11 - Math.max(0, teiler - TEILER_TOLERANZ) / TEILER_PRO_RING;
+  ring = Math.floor(ring * 10 + 1e-6) / 10;
+  if(ring > ZEHNTEL_MAX) ring = ZEHNTEL_MAX;
+  if(ring < 1) ring = 0;   /* ausserhalb von Ring 1: Fehlschuss */
+  return ring;
+}
+
+/* Die Scheibe wird um 90 Grad nach links gedreht angezeigt,
+   so wie das Papier am Stand haengt. Der Blick auf die Scheibe
+   selbst ist dabei unveraendert, nur ihre Lage. */
+var DREHUNG = -90;
+
+/* Die Schussnummern stehen immer aufrecht, unabhaengig davon,
+   wie die Scheibe gedreht ist. Sie werden deshalb gegen die
+   Drehung der Scheibe zurueckgedreht. */
+var DREHUNG_TEXT = -DREHUNG;
+
+var SVGNS = "http://www.w3.org/2000/svg";
+function el(name, attrs){
+  var e = document.createElementNS(SVGNS, name);
+  if(attrs){
+    for(var k in attrs){
+      if(attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    }
+  }
+  return e;
+}
+
+/* ==================================================================
+   Zustand
+   ================================================================== */
+var state = {
+  schuesse: [],       /* Treffer des gerade gewaehlten Streifens */
+  kopf: null,
+  schuetze: null,
+  dateiname: "",
+  streifen: [],       /* alle Streifen des Schuetzen */
+  aktiv: 0            /* Index des gewaehlten Streifens */
+};
+
+/* ==================================================================
+   Streifen-Verwaltung
+
+   Ein Schuetze kann mehrere Streifen schiessen. Jeder Streifen haelt
+   seine eigenen Schuesse, die Summe wird daraus gerechnet.
+   Gespeichert wird im localStorage des Browsers, damit beim naechsten
+   Oeffnen nichts verloren geht.
+   ================================================================== */
+var SPEICHER = "sgdemo-rmiv-streifen";
+var scan = { port:null, reader:null, writer:null, laeuft:false, armiert:false, wartend:[], fehler:"" };
+
+/* Turnier-Anbindung: der Reiter "Turnier" legt Vortelschiessen an (localStorage "sgdemo-turniere") */
+function turnierDaten(){
+  try{
+    var d = JSON.parse(window.localStorage.getItem("sgdemo-turniere"));
+    if(d && d.aktiv && d.liste){
+      for(var i = 0; i < d.liste.length; i++){ if(d.liste[i].id === d.aktiv) return d.liste[i]; }
+    }
+  }catch(e){}
+  return null;
+}
+function aktivesTurnier(){ var t = turnierDaten(); return t ? t.id : null; }
+function zeigeTurnierZeile(){
+  var z = document.getElementById("turnierZeile"); if(!z) return;
+  var t = turnierDaten();
+  z.innerHTML = t
+    ? "Turnier läuft: <b>" + t.name.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</b> &middot; neu eingelesene Streifen werden automatisch zugeordnet"
+    : "Kein Turnier aktiv &middot; Streifen werden nur gespeichert";
+}
+setInterval(zeigeTurnierZeile, 1000);
+
+function ladeArchiv(){
+  try{
+    var roh = window.localStorage.getItem(SPEICHER);
+    if(!roh) return {};
+    var d = JSON.parse(roh);
+    return (d && typeof d === "object") ? d : {};
+  }catch(e){ return {}; }
+}
+
+function speichereArchiv(daten){
+  try{
+    window.localStorage.setItem(SPEICHER, JSON.stringify(daten));
+  }catch(e){
+    setStatus("Streifen konnten nicht gespeichert werden", "err");
+  }
+}
+
+function schluessel(nr){ return "s" + nr; }
+
+function streifenVon(nr){
+  var alle = ladeArchiv();
+  var k = schluessel(nr);
+  if(!alle[k]) alle[k] = { name:"", liste:[] };
+  if(!alle[k].liste) alle[k].liste = [];
+  return alle[k];
+}
+
+function sichereStreifen(nr, daten){
+  var alle = ladeArchiv();
+  alle[schluessel(nr)] = daten;
+  speichereArchiv(alle);
+}
+
+function summeRinge(schuesse){
+  var t = 0;
+  for(var i = 0; i < schuesse.length; i++) t += schuesse[i].ring;
+  return t;
+}
+
+var $ = function(id){ return document.getElementById(id); };
+
+function setStatus(text, art){
+  $("statusText").textContent = text;
+  $("dot").className = "dot" + (art ? " " + art : "");
+}
+
+function fmt(n, dez){
+  if(dez === undefined) dez = 1;
+  return n.toFixed(dez).replace(".", ",");
+}
+
+/* ==================================================================
+   Schützensuche
+   ================================================================== */
+function findeSchuetze(eingabe){
+  var s = eingabe.replace(/^\s+|\s+$/g, "");
+  if(s === "") return null;
+  var i, x;
+
+  /* 1. genaue Nummer */
+  for(i = 0; i < SCHUETZEN.length; i++){
+    if(SCHUETZEN[i].nr === s) return SCHUETZEN[i];
+  }
+  /* 1b. interne Schuetzennummer (id aus der Datenbank, wie in der Vortel-Auswertung) */
+  if(/^\d+$/.test(s)){
+    for(i = 0; i < SCHUETZEN.length; i++){
+      if(SCHUETZEN[i].id != null && String(SCHUETZEN[i].id) === s) return SCHUETZEN[i];
+    }
+  }
+  /* 2. Nummer am Ende (falls mit fuehrenden Nullen getippt) */
+  for(i = 0; i < SCHUETZEN.length; i++){
+    if(SCHUETZEN[i].nr.replace(/^0+/, "") === s.replace(/^0+/, "") &&
+       SCHUETZEN[i].nr !== "") return SCHUETZEN[i];
+  }
+  /* 3. Name - eindeutig oder erster Treffer */
+  var klein = s.toLowerCase();
+  var treffer = [];
+  for(i = 0; i < SCHUETZEN.length; i++){
+    x = SCHUETZEN[i];
+    if(x.name.toLowerCase().indexOf(klein) !== -1) treffer.push(x);
+  }
+  if(treffer.length > 0) return treffer[0];
+  return null;
+}
+
+function sucheListe(eingabe){
+  var s = eingabe.replace(/^\s+|\s+$/g, "").toLowerCase();
+  var out = [];
+  if(s === "") return out;
+  for(var i = 0; i < SCHUETZEN.length; i++){
+    var x = SCHUETZEN[i];
+    if(x.nr.indexOf(s) === 0 || (x.id != null && String(x.id) === s) || x.name.toLowerCase().indexOf(s) !== -1){
+      out.push(x);
+      if(out.length >= 12) break;
+    }
+  }
+  return out;
+}
+
+function nrAnzeige(x){ return /^T-/.test(x.nr) ? "ohne Ausweis" : x.nr; }
+
+function zeigeListe(treffer){
+  var liste = $("liste");
+  while(liste.firstChild) liste.removeChild(liste.firstChild);
+  if(treffer.length === 0){ liste.style.display = "none"; return; }
+
+  for(var i = 0; i < treffer.length; i++){
+    var d = document.createElement("div");
+    d.innerHTML = "<span class='nr'>" + nrAnzeige(treffer[i]) + "</span>" + treffer[i].name + (treffer[i].id != null ? " <small style='color:#7d6a55'>(intern " + treffer[i].id + ")</small>" : "") + (treffer[i].verein ? " <small style='color:#7d6a55'>· " + treffer[i].verein + "</small>" : "");
+    d.setAttribute("data-nr", treffer[i].nr);
+    d.onclick = (function(x){
+      return function(){
+        $("suche").value = x.nr;
+        liste.style.display = "none";
+        waehleSchuetze(x);
+        if(aktivesTurnier() && !scan.laeuft){ try{ $("datei").click(); }catch(e){} }
+      };
+    })(treffer[i]);
+    liste.appendChild(d);
+  }
+  liste.style.display = "block";
+}
+
+/* ==================================================================
+   Schütze wählen - erst dann darf eingelesen werden
+   ================================================================== */
+function waehleSchuetze(x){
+  if(!x){
+    scan.armiert = false;
+    state.schuetze = null;
+    state.streifen = [];
+    state.aktiv = 0;
+    $("schuetzBox").className = "schuetz leer";
+    $("boxNr").textContent = "—";
+    $("boxName").textContent = "Kein Schütze gewählt";
+    $("boxMeta").textContent = "Nummer eingeben, dann die Ergebnisdatei einlesen";
+    $("wahlBadge").className = "badge";
+    $("wahlBadge").textContent = "kein Schütze";
+    $("wahlHinweis").textContent = "Ohne Schütze wird nichts eingelesen.";
+    $("datei").disabled = true;
+    $("btnBeispiel").disabled = true;
+    return;
+  }
+
+  if(!state.schuetze || state.schuetze.nr !== x.nr) scan.armiert = true;
+  state.schuetze = x;
+  var daten = streifenVon(x.nr);
+  state.streifen = daten.liste;
+  if(state.streifen.length === 0){
+    state.streifen.push({ name:"Streifen 1", schuesse:[] });
+    daten.liste = state.streifen;
+    sichereStreifen(x.nr, daten);
+  }
+  state.aktiv = state.streifen.length - 1;
+  $("schuetzBox").className = "schuetz";
+  $("boxNr").textContent = nrAnzeige(x) + (x.id != null ? " · intern " + x.id : "");
+  $("boxName").textContent = x.name;
+  $("boxMeta").textContent = "SG Musterhausen · Verein 999000";
+  $("wahlBadge").className = "badge ok";
+  $("wahlBadge").textContent = "Schütze gewählt";
+  $("wahlHinweis").textContent = "Jetzt die Ergebnisdatei einlesen.";
+  $("datei").disabled = false;
+  $("btnBeispiel").disabled = false;
+  setStatus("Schütze " + (x.id != null ? x.id : nrAnzeige(x)) + " " + x.name + " - bereit zum Einlesen", "on");
+  zeigeStreifen();
+}
+
+$("suche").oninput = function(){
+  var t = sucheListe(this.value);
+  zeigeListe(t);
+  /* genauer Treffer? dann direkt übernehmen */
+  var genau = findeSchuetze(this.value);
+  if(genau && (genau.nr === this.value.replace(/^\s+|\s+$/g, "") ||
+               (genau.id != null && String(genau.id) === this.value.replace(/^\s+|\s+$/g, "")) ||
+               genau.name.toLowerCase() === this.value.replace(/^\s+|\s+$/g, "").toLowerCase())){
+    waehleSchuetze(genau);
+  } else if(!genau){
+    waehleSchuetze(null);
+  }
+};
+
+$("suche").onblur = function(){
+  var self = this;
+  setTimeout(function(){ $("liste").style.display = "none"; }, 150);
+  if(self.value.replace(/\s/g, "") !== ""){
+    var x = findeSchuetze(self.value);
+    if(x) waehleSchuetze(x);
+  }
+};
+
+$("suche").onkeydown = function(e){
+  var liste = $("liste");
+  if(e.keyCode === 13){
+    var x = findeSchuetze(this.value);
+    if(x){ waehleSchuetze(x); liste.style.display = "none"; if(aktivesTurnier() && !scan.laeuft){ try{ $("datei").click(); }catch(e){} } }
+  } else if(e.keyCode === 27){
+    liste.style.display = "none";
+  }
+};
+
+$("btnNeu").onclick = function(){
+  $("suche").value = "";
+  $("liste").style.display = "none";
+  waehleSchuetze(null);
+  state.schuesse = [];
+  state.kopf = null;
+  state.dateiname = "";
+  state.streifen = [];
+  state.aktiv = 0;
+  $("datei").value = "";
+  setStatus("Zuerst einen Schützen wählen", "");
+  aktualisiere();
+  $("suche").focus();
+};
+
+/* ==================================================================
+   Streifen anzeigen, wechseln, anlegen, loeschen
+   ================================================================== */
+function zeigeStreifen(){
+  var box = $("stTabs");
+  while(box.firstChild) box.removeChild(box.firstChild);
+
+  if(!state.schuetze){
+    $("stZaehl").textContent = "Noch kein Streifen angelegt.";
+    $("stHinweis").textContent = "Zuerst einen Schützen wählen.";
+    return;
+  }
+
+  for(var i = 0; i < state.streifen.length; i++){
+    var st = state.streifen[i];
+    var b = document.createElement("button");
+    b.className = "st-tab" + (i === state.aktiv ? " sel" : "");
+    var anz = st.schuesse.length;
+    var w = anz > 0 ? fmt(summeRinge(st.schuesse), 1) + " Ringe" : "leer";
+    b.innerHTML = st.name + "<span class='w'>" + w + "</span>";
+    b.onclick = (function(idx){
+      return function(){ wechsleStreifen(idx); };
+    })(i);
+    box.appendChild(b);
+  }
+
+  var add = document.createElement("button");
+  add.className = "st-tab add";
+  add.textContent = "+ Streifen";
+  add.onclick = function(){ $("stName").focus(); };
+  box.appendChild(add);
+
+  var gesamt = 0;
+  for(var k = 0; k < state.streifen.length; k++) gesamt += summeRinge(state.streifen[k].schuesse);
+  $("stZaehl").innerHTML = "Streifen: <b>" + state.streifen.length +
+    "</b> &nbsp;·&nbsp; Ringe gesamt: <b>" + fmt(gesamt, 1) + "</b>" +
+    " &nbsp;·&nbsp; gewählt: <b>" + state.streifen[state.aktiv].name + "</b>";
+
+  $("stHinweis").textContent = state.schuetze.name +
+    " – eingelesen wird in „" + state.streifen[state.aktiv].name + "“.";
+}
+
+function wechsleStreifen(idx){
+  if(idx < 0 || idx >= state.streifen.length) return;
+  state.aktiv = idx;
+  var st = state.streifen[idx];
+  state.schuesse = st.schuesse;
+  state.kopf = st.kopf || null;
+  zeigeStreifen();
+  aktualisiere();
+  if(st.schuesse.length > 0){
+    setStatus("Streifen „" + st.name + "“: " + st.schuesse.length + " Schüsse", "on");
+  } else {
+    setStatus("Streifen „" + st.name + "“ ist noch leer", "");
+  }
+}
+
+function neuerStreifen(){
+  if(!state.schuetze){
+    setStatus("Zuerst einen Schützen wählen", "err");
+    return;
+  }
+  var feld = $("stName");
+  var name = feld.value.replace(/^\s+|\s+$/g, "");
+  if(name === "") name = "Streifen " + (state.streifen.length + 1);
+
+  state.streifen.push({ name: name, schuesse: [] });
+  state.aktiv = state.streifen.length - 1;
+  feld.value = "";
+
+  var daten = streifenVon(state.schuetze.nr);
+  daten.liste = state.streifen;
+  sichereStreifen(state.schuetze.nr, daten);
+
+  wechsleStreifen(state.aktiv);
+  setStatus("Streifen „" + name + "“ angelegt", "on");
+}
+
+function loescheStreifen(idx){
+  if(idx < 0 || idx >= state.streifen.length) return;
+  var st = state.streifen[idx];
+  if(st.schuesse.length > 0){
+    if(!window.confirm("Streifen „" + st.name + "“ mit " +
+        st.schuesse.length + " Schüssen wirklich löschen?")) return;
+  }
+  state.streifen.splice(idx, 1);
+  if(state.streifen.length === 0){
+    state.streifen.push({ name:"Streifen 1", schuesse:[] });
+  }
+  if(state.aktiv >= state.streifen.length) state.aktiv = state.streifen.length - 1;
+
+  var daten = streifenVon(state.schuetze.nr);
+  daten.liste = state.streifen;
+  sichereStreifen(state.schuetze.nr, daten);
+
+  wechsleStreifen(state.aktiv);
+}
+
+function speichereAktuellenStreifen(){
+  if(!state.schuetze) return;
+  var st = state.streifen[state.aktiv];
+  if(!st) return;
+  st.schuesse = state.schuesse;
+  st.kopf = state.kopf;
+  var daten = streifenVon(state.schuetze.nr);
+  daten.liste = state.streifen;
+  sichereStreifen(state.schuetze.nr, daten);
+}
+
+/* ==================================================================
+   Einlesen der Ergebnisdatei
+   ================================================================== */
+function parseDatei(text){
+  var zeilen = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  var kopf = { disziplin:"", entfernung:"", version:"", anzahl:"" };
+  var schuesse = [];
+  var imBlock = false;
+
+  for(var i = 0; i < zeilen.length; i++){
+    var z = zeilen[i].replace(/^\s+|\s+$/g, "");
+    if(z === "") continue;
+
+    var mDisz = /^Disziplin:\s*(.*)$/i.exec(z);
+    if(mDisz){ kopf.disziplin = mDisz[1]; continue; }
+    var mEntf = /^Entfernung:\s*([\d.,]+)/i.exec(z);
+    if(mEntf){ kopf.entfernung = mEntf[1]; continue; }
+    var mVer = /^Software:\s*(.*)$/i.exec(z);
+    if(mVer){ kopf.version = mVer[1]; continue; }
+
+    if(/^Nr\s*;/.test(z)){ imBlock = true; continue; }
+    if(/^Rohdaten/i.test(z)) break;
+
+    if(imBlock){
+      var t = z.split(";");
+      if(t.length >= 5){
+        var nr = parseInt(t[0], 10);
+        var ring = parseFloat(t[1]);
+        var teiler = parseFloat(t[2]);
+        var x = parseFloat(t[3]);
+        var y = parseFloat(t[4]);
+        if(!isNaN(nr) && !isNaN(teiler)){
+          schuesse.push({
+            nr: nr,
+            ring: isNaN(ring) ? ringAusTeiler(teiler) : ring,
+            teiler: teiler,
+            x: isNaN(x) ? 0 : x,
+            y: isNaN(y) ? 0 : y
+          });
+        }
+      }
+    }
+  }
+
+  if(schuesse.length === 0) schuesse = parseRohdaten(text);
+
+  kopf.anzahl = schuesse.length;
+  return { schuesse: schuesse, kopf: kopf };
+}
+
+function parseRohdaten(text){
+  var idx = text.search(/Rohdaten/i);
+  if(idx === -1) return [];
+
+  var rest = text.substring(idx);
+  var zeilen = rest.replace(/\r\n/g, "\n").split("\n");
+  var bytes = [];
+  for(var i = 0; i < zeilen.length; i++){
+    var z = zeilen[i].replace(/^\s+|\s+$/g, "");
+    if(!/^[0-9A-Fa-f]{2}( [0-9A-Fa-f]{2})*$/.test(z)) continue;
+    var teile = z.split(" ");
+    for(var j = 0; j < teile.length; j++){
+      bytes.push(parseInt(teile[j], 16));
+    }
+  }
+  if(bytes.length === 0) return [];
+
+  var felder = [];
+  var aktuell = "";
+  for(var k = 0; k < bytes.length; k++){
+    var b = bytes[k];
+    if(b === 0x02){ aktuell = ""; continue; }
+    if(b === 0x0D || b === 0x0A){
+      if(aktuell !== "") felder.push(aktuell);
+      aktuell = "";
+      continue;
+    }
+    if(b === 0x03 || b === 0x17 || b === 0x15) continue;
+    if(b >= 0x20 && b < 0x7F) aktuell += String.fromCharCode(b);
+  }
+  if(aktuell !== "") felder.push(aktuell);
+
+  var schuesse = [];
+  var n = 0;
+  for(var f = 6; f + 3 < felder.length; f += 4){
+    var teiler = parseFloat(felder[f + 1]);
+    if(isNaN(teiler)) continue;
+    n++;
+    schuesse.push({
+      nr: n,
+      ring: isNaN(parseFloat(felder[f])) ? ringAusTeiler(teiler) : parseFloat(felder[f]),
+      teiler: teiler,
+      x: parseFloat(felder[f + 2]) || 0,
+      y: parseFloat(felder[f + 3]) || 0
+    });
+  }
+  return schuesse;
+}
+
+/* ==================================================================
+   Scheibe zeichnen
+   ================================================================== */
+/* Farben der ToRiLe-Scheibe, aus dem Foto abgenommen */
+var PAPIER       = "#c8a67a";   /* beiger Karton */
+var PAPIER_RAND  = "#a8875e";
+var SPIEGEL      = "#17171a";
+var DRUCK_DUNKEL = "#2b2b30";   /* Aufdruck auf dem Karton */
+var DRUCK_HELL   = "#d8d4cc";   /* Aufdruck im schwarzen Spiegel */
+
+/* Beschriftung wie gedruckt: Ringzahl, aufrecht, ohne Drehung.
+   Die Scheibe selbst ist gedreht, die Zahl wird es zurueckgedreht. */
+function ringZahl(g, x, y, wert, hell, gross){
+  var t = el("text", {
+    x:x, y:y,
+    "text-anchor":"middle",
+    "dominant-baseline":"central",
+    "font-size": gross ? 2.7 : 2.3,
+    "font-family":"Arial,Helvetica,sans-serif",
+    "font-weight":"700",
+    fill: hell ? DRUCK_HELL : DRUCK_DUNKEL,
+    transform:"rotate(" + DREHUNG_TEXT + " " + x + " " + y + ")"
+  });
+  t.textContent = wert;
+  g.appendChild(t);
+}
+
+document.addEventListener("change", function(e){
+  if(e.target && e.target.id === "lupe") zeichneScheibe(state.schuesse);
+});
+
+function zeichneScheibe(schuesse){
+  var svg = $("scheibe");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  /* Lupe: vergroessert so weit, dass das Schussbild die Flaeche fuellt
+     (hoechstens 5-fach). Linien bleiben dabei fein. */
+  var zoom = 1;
+  var lupeAn = $("lupe") ? $("lupe").checked : true;
+  if(lupeAn && schuesse && schuesse.length){
+    var maxR = 0;
+    for(var q = 0; q < schuesse.length; q++){
+      var rq = Math.sqrt(schuesse[q].x * schuesse[q].x + schuesse[q].y * schuesse[q].y) / TEILER_PRO_MM * (70 / 65);
+      if(rq > maxR) maxR = rq;
+    }
+    zoom = Math.max(1, Math.min(5, 62 / (maxR + 6)));
+  }
+  var vb = 70 / zoom;
+  svg.setAttribute("viewBox", (-vb) + " " + (-vb) + " " + (2 * vb) + " " + (2 * vb));
+  if($("lupeFaktor")) $("lupeFaktor").textContent = zoom > 1.05 ? "(" + fmt(zoom, 1) + "-fach)" : "";
+  var linie = 0.22 / Math.sqrt(zoom);
+
+  var g = el("g", {transform:"rotate(" + DREHUNG + ")"});
+  svg.appendChild(g);
+
+  var pxProMm = 70 / 65;
+  var i, wert, rr, ring, r, imSchwarz;
+
+  /* Karton */
+  g.appendChild(el("circle", {cx:0, cy:0, r:70, fill:PAPIER}));
+  g.appendChild(el("circle", {cx:0, cy:0, r:69.6, fill:"none",
+                              stroke:PAPIER_RAND, "stroke-width":0.6}));
+
+  /* Schwarzer Spiegel */
+  g.appendChild(el("circle", {cx:0, cy:0, r:SPIEGEL_MM * pxProMm, fill:SPIEGEL}));
+
+  /* Ringgrenzen */
+  for(ring = RING_MIN; ring <= RING_MAX; ring++){
+    r = ringGrenze(ring) * pxProMm;
+    imSchwarz = ringGrenze(ring) <= SPIEGEL_MM + 0.01;
+    g.appendChild(el("circle", {
+      cx:0, cy:0, r:r,
+      fill:"none",
+      stroke: imSchwarz ? DRUCK_HELL : DRUCK_DUNKEL,
+      "stroke-width": linie
+    }));
+  }
+
+  /* Ringzahlen: je Ring oben und unten, die Ringe 1 bis 3 zusaetzlich
+     links und rechts. Ring 9 und der Innenzehner bleiben frei,
+     damit das Zielbild nicht verdeckt wird. */
+  for(wert = RING_MIN; wert <= RING_MAX - 1; wert++){
+    rr = (ringGrenze(wert) - MM_PRO_RING / 2) * pxProMm;
+    imSchwarz = (wert >= 4);   /* Ring 4 liegt jetzt im Schwarzen */
+    ringZahl(g, 0, -rr, wert, imSchwarz, false);
+    ringZahl(g, 0,  rr, wert, imSchwarz, false);
+    if(wert <= 3){
+      ringZahl(g, -rr, 0, wert, false, false);
+      ringZahl(g,  rr, 0, wert, false, false);
+    }
+  }
+
+  /* Zielpunkt mit feinem Fadenkreuz */
+  g.appendChild(el("circle", {cx:0, cy:0, r:0.55, fill:DRUCK_DUNKEL}));
+  g.appendChild(el("line", {x1:-1.8, y1:0, x2:1.8, y2:0, stroke:DRUCK_DUNKEL, "stroke-width":0.25}));
+  g.appendChild(el("line", {x1:0, y1:-1.8, x2:0, y2:1.8, stroke:DRUCK_DUNKEL, "stroke-width":0.25}));
+
+  /* Treffer wie Einschuesse auf Papier */
+  for(i = 0; i < schuesse.length; i++){
+    var s = schuesse[i];
+    var x = s.x / TEILER_PRO_MM * pxProMm;
+    var y = -s.y / TEILER_PRO_MM * pxProMm;
+
+    /* Einschuss in Kalibergroesse (4,5 mm), helle Stanzung mit Rand;
+       der Mittelpunkt bleibt frei, damit die Nummer lesbar ist. */
+    g.appendChild(el("circle", {
+      cx:x, cy:y, r:2.7,
+      fill:"#f2efe8", "fill-opacity":0.96,
+      stroke:"#6f6a62", "stroke-width":0.22
+    }));
+    g.appendChild(el("circle", {
+      cx:x, cy:y, r:2.25,
+      fill:"none", stroke:"#b9b3a8", "stroke-width":0.15
+    }));
+
+    var txt = el("text", {
+      x:x, y:y,
+      "text-anchor":"middle",
+      "dominant-baseline":"central",
+      "font-size": s.nr >= 10 ? 2.1 : 2.6,
+      "font-family":"Arial,Helvetica,sans-serif",
+      "font-weight":"700",
+      fill:"#b3121b",
+      transform:"rotate(" + DREHUNG_TEXT + " " + x + " " + y + ")"
+    });
+    txt.textContent = s.nr;
+    g.appendChild(txt);
+  }
+}
+
+/* ==================================================================
+   Tabelle und Auswertung
+   ================================================================== */
+function aktualisiere(){
+  var sch = state.schuesse;
+  var body = $("tabBody");
+  var foot = $("tabFoot");
+
+  while(body.firstChild) body.removeChild(body.firstChild);
+  while(foot.firstChild) foot.removeChild(foot.firstChild);
+
+  if(sch.length === 0){
+    $("tab").style.display = "none";
+    $("tabEmpty").style.display = "block";
+    $("vSchuesse").textContent = "0";
+    $("vRinge").textContent = "0";
+    $("vSchnitt").textContent = "0,00";
+    $("vBester").textContent = "—";
+    $("vSchlecht").textContent = "—";
+    $("vMx").textContent = "—";
+    $("vMy").textContent = "—";
+    $("vStreu").textContent = "—";
+    $("vStreuW").textContent = "—";
+    $("vDisz").textContent = "—";
+    $("vEntf").textContent = "—";
+    $("vVer").textContent = "—";
+    $("vAnz").textContent = "—";
+    $("pruefung").innerHTML = "Noch keine Daten.";
+  } else {
+    $("tab").style.display = "";
+    $("tabEmpty").style.display = "none";
+
+    var summe = 0;
+    var minTeiler = 999999;
+    var maxTeiler = -1;
+
+    for(var i = 0; i < sch.length; i++){
+      var s = sch[i];
+      summe += s.ring;
+      if(s.teiler < minTeiler) minTeiler = s.teiler;
+      if(s.teiler > maxTeiler) maxTeiler = s.teiler;
+
+      var abstand = Math.sqrt(s.x * s.x + s.y * s.y);
+      var winkel = Math.atan2(s.y, s.x) * 180 / Math.PI;
+      if(winkel < 0) winkel += 360;
+
+      var tr = document.createElement("tr");
+      if(i === sch.length - 1) tr.className = "aktiv";
+      tr.innerHTML =
+        "<td>" + s.nr + "</td>" +
+        "<td class='r'>" + fmt(s.ring, 1) + "</td>" +
+        "<td class='r'>" + fmt(s.teiler, 1) + "</td>" +
+        "<td class='r'>" + (s.x > 0 ? "+" : "") + fmt(s.x, 0) + "</td>" +
+        "<td class='r'>" + (s.y > 0 ? "+" : "") + fmt(s.y, 0) + "</td>" +
+        "<td class='r'>" + fmt(winkel, 1) + "°</td>" +
+        "<td class='r'>" + fmt(abstand, 1) + "</td>";
+      body.appendChild(tr);
+    }
+
+    var trSum = document.createElement("tr");
+    trSum.className = "sum";
+    trSum.innerHTML =
+      "<td>Summe</td>" +
+      "<td class='r'>" + fmt(summe, 1) + "</td>" +
+      "<td class='r'>Ø " + fmt(summe / sch.length, 2) + "</td>" +
+      "<td class='r' colspan='4'></td>";
+    foot.appendChild(trSum);
+
+    $("vSchuesse").textContent = sch.length;
+    $("vRinge").textContent = fmt(summe, 1);
+    $("vSchnitt").textContent = fmt(summe / sch.length, 2);
+    $("vBester").textContent = fmt(minTeiler, 1);
+    $("vSchlecht").textContent = fmt(maxTeiler, 1);
+
+    var mx = 0, my = 0;
+    for(var a = 0; a < sch.length; a++){ mx += sch[a].x; my += sch[a].y; }
+    mx = mx / sch.length;
+    my = my / sch.length;
+
+    var maxAbstand = 0;
+    for(var b = 0; b < sch.length; b++){
+      var dx = sch[b].x - mx;
+      var dy = sch[b].y - my;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if(d > maxAbstand) maxAbstand = d;
+    }
+
+    $("vMx").textContent = (mx > 0 ? "+" : "") + fmt(mx, 0);
+    $("vMy").textContent = (my > 0 ? "+" : "") + fmt(my, 0);
+    $("vStreu").textContent = fmt(maxAbstand, 1);
+    $("vStreuW").textContent = fmt(maxAbstand / TEILER_PRO_MM * 2, 1) + " mm";
+
+    var k = state.kopf;
+    $("vDisz").textContent = k.disziplin || "—";
+    $("vEntf").textContent = k.entfernung ? k.entfernung + " m" : "—";
+    $("vVer").textContent = k.version || "—";
+    $("vAnz").textContent = k.anzahl || "—";
+
+    var maxFehler = 0;
+    for(var c = 0; c < sch.length; c++){
+      var r = Math.sqrt(sch[c].x * sch[c].x + sch[c].y * sch[c].y);
+      var f = Math.abs(r - sch[c].teiler);
+      if(f > maxFehler) maxFehler = f;
+    }
+    var text = "Abstand aus x/y gegen Teiler: größte Abweichung <b>" +
+               fmt(maxFehler, 2) + "</b>. ";
+    if(maxFehler < 0.5){
+      text += "Die Koordinaten sind Teiler-Einheiten, die Auswertung ist stimmig.";
+    } else {
+      text += "Achtung: die Abweichung ist groß, hier stimmt etwas nicht.";
+    }
+    $("pruefung").innerHTML = text;
+  }
+
+  zeichneScheibe(sch);
+  baueArchiv();
+}
+
+/* ==================================================================
+   Datei einlesen - nur mit gewähltem Schützen
+   ================================================================== */
+function leseDatei(datei){
+  if(!state.schuetze){
+    setStatus("Zuerst einen Schützen wählen", "err");
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var erg = parseDatei(e.target.result);
+    state.schuesse = erg.schuesse;
+    state.kopf = erg.kopf;
+    state.dateiname = datei.name;
+
+    if(erg.schuesse.length === 0){
+      setStatus("Keine Schüsse in " + datei.name + " gefunden", "err");
+    } else {
+      var st = state.streifen[state.aktiv];
+      var tidNeu = aktivesTurnier();
+      if(tidNeu && st.schuesse.length > 0){
+        var nTurnier = 0;
+        for(var q0 = 0; q0 < state.streifen.length; q0++){ if(state.streifen[q0].turnier === tidNeu) nTurnier++; }
+        st = { name: turnierDaten().name + (nTurnier > 0 ? " (" + (nTurnier + 1) + ")" : ""), schuesse:[] };
+        state.streifen.push(st);
+        state.aktiv = state.streifen.length - 1;
+      }
+      var vorher = st.schuesse.length;
+      if(vorher > 0){
+        if(!window.confirm("Streifen „" + st.name + "“ hat schon " + vorher +
+            " Schüsse.\n\nErsetzen (OK) oder anhängen (Abbrechen)?")){
+          /* Abbrechen = anhaengen, Schussnummern fortlaufend */
+          for(var q = 0; q < erg.schuesse.length; q++){
+            erg.schuesse[q].nr = vorher + q + 1;
+            st.schuesse.push(erg.schuesse[q]);
+          }
+          state.schuesse = st.schuesse;
+        } else {
+          st.schuesse = erg.schuesse;
+          state.schuesse = erg.schuesse;
+        }
+      } else {
+        st.schuesse = erg.schuesse;
+        state.schuesse = erg.schuesse;
+      }
+      st.kopf = erg.kopf;
+      state.kopf = erg.kopf;
+      state.dateiname = datei.name;
+      var tid = aktivesTurnier();
+      if(tid){ st.turnier = tid; st.gelesen = Date.now(); }
+      speichereAktuellenStreifen();
+      setStatus(erg.schuesse.length + " Schüsse für " +
+                state.schuetze.name + " in „" + st.name + "“ gelesen", "on");
+      zeigeStreifen();
+    }
+    aktualisiere();
+  };
+  reader.onerror = function(){
+    setStatus("Datei konnte nicht gelesen werden", "err");
+  };
+  reader.readAsText(datei, "windows-1252");
+}
+
+$("datei").onchange = function(){
+  if(this.files && this.files.length > 0) leseDatei(this.files[0]);
+};
+
+/* ==================================================================
+   Beispieldaten - die echten Schüsse aus dem Lauf vom 15.12.2026
+   ================================================================== */
+var BEISPIEL =
+  "RM IV Ergebnis\r\n" +
+  "Port: COM1\r\n" +
+  "Zeit: 15.12.2026 17:09:55\r\n" +
+  "\r\n" +
+  "Disziplin: LG\r\n" +
+  "Entfernung: 10 m\r\n" +
+  "\r\n" +
+  "Nr;Ring;Teiler;x;y\r\n" +
+  "1;10.2;193.3;+107;-161\r\n" +
+  "2;10.4;138.6;-39;+133\r\n" +
+  "3;10.0;238.2;+134;+197\r\n" +
+  "4;9.6;340.5;-122;-318\r\n" +
+  "5;10.3;171.0;-105;+135\r\n" +
+  "6;9.6;347.5;+56;-343\r\n" +
+  "7;10.1;209.0;+209;-3\r\n" +
+  "8;10.5;119.8;+73;+95\r\n" +
+  "9;9.7;311.1;+198;+240\r\n" +
+  "10;10.5;126.5;+91;+88\r\n";
+
+$("btnBeispiel").onclick = function(){
+  if(!state.schuetze){
+    setStatus("Zuerst einen Schützen wählen", "err");
+    return;
+  }
+  var erg = parseDatei(BEISPIEL);
+  var st = state.streifen[state.aktiv];
+  st.schuesse = erg.schuesse;
+  st.kopf = erg.kopf;
+  state.schuesse = erg.schuesse;
+  state.kopf = erg.kopf;
+  state.dateiname = "Beispieldaten";
+  speichereAktuellenStreifen();
+  setStatus(erg.schuesse.length + " Schüsse für " +
+            state.schuetze.name + " gelesen (Beispieldaten)", "on");
+  zeigeStreifen();
+  aktualisiere();
+};
+
+/* ==================================================================
+   Streifen-Knoepfe und Start
+   ================================================================== */
+$("btnStreifenNeu").onclick = function(){ neuerStreifen(); };
+$("stName").onkeydown = function(e){
+  if(e.keyCode === 13){ neuerStreifen(); }
+};
+
+function baueArchiv(){
+  var box = $("archiv");
+  while(box.firstChild) box.removeChild(box.firstChild);
+
+  if(!state.schuetze){
+    var h = document.createElement("div");
+    h.className = "hint";
+    h.textContent = "Zuerst einen Schützen wählen.";
+    box.appendChild(h);
+    $("btnCsv").disabled = true;
+    $("btnDruck").disabled = true;
+    return;
+  }
+
+  var hatDaten = false;
+  for(var i = 0; i < state.streifen.length; i++){
+    var st = state.streifen[i];
+    var z = document.createElement("div");
+    z.className = "archiv-zeile";
+    var anz = st.schuesse.length;
+    var ringe = summeRinge(st.schuesse);
+    var schnitt = anz > 0 ? fmt(ringe / anz, 2) : "—";
+    var spanSt = document.createElement("span");
+    spanSt.className = "st";
+    spanSt.textContent = st.name;
+    z.appendChild(spanSt);
+
+    var spanW = document.createElement("span");
+    spanW.className = "werte";
+    spanW.innerHTML = "<b>" + (anz > 0 ? fmt(ringe, 1) : "—") + "</b> Ringe" +
+      " &nbsp;·&nbsp; " + anz + " Schüsse" +
+      " &nbsp;·&nbsp; Ø " + schnitt;
+    z.appendChild(spanW);
+
+    var spanWeg = document.createElement("span");
+    spanWeg.className = "weg";
+    z.appendChild(spanWeg);
+
+    if(anz > 0) hatDaten = true;
+
+    var wShow = document.createElement("button");
+    wShow.className = "ghost";
+    wShow.textContent = (i === state.aktiv ? "gewählt" : "anzeigen");
+    wShow.disabled = (i === state.aktiv);
+    wShow.onclick = (function(idx){
+      return function(){ wechsleStreifen(idx); baueArchiv(); };
+    })(i);
+
+    var wDel = document.createElement("button");
+    wDel.className = "ghost";
+    wDel.textContent = "löschen";
+    wDel.onclick = (function(idx){
+      return function(){ loescheStreifen(idx); baueArchiv(); };
+    })(i);
+
+    spanWeg.appendChild(wShow);
+    spanWeg.appendChild(wDel);
+    box.appendChild(z);
+  }
+
+  $("btnCsv").disabled = !hatDaten;
+  $("btnDruck").disabled = !hatDaten;
+}
+
+/* CSV aller Streifen des Schuetzen */
+$("btnCsv").onclick = function(){
+  if(!state.schuetze) return;
+  var zeilen = [];
+  zeilen.push("Schützennummer;" + state.schuetze.nr);
+  zeilen.push("Name;" + state.schuetze.name);
+  zeilen.push("");
+  zeilen.push("Streifen;Nr;Ring;Teiler;x;y");
+  for(var i = 0; i < state.streifen.length; i++){
+    var st = state.streifen[i];
+    for(var k = 0; k < st.schuesse.length; k++){
+      var s2 = st.schuesse[k];
+      zeilen.push(st.name + ";" + s2.nr + ";" + fmt(s2.ring, 1) + ";" +
+                  fmt(s2.teiler, 1) + ";" + s2.x + ";" + s2.y);
+    }
+  }
+  var text = zeilen.join("\r\n");
+  var blob = new Blob([text], {type:"text/csv;charset=windows-1252"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = state.schuetze.nr + "_" + state.schuetze.name.replace(/\s+/g, "_") + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setStatus("CSV gespeichert", "on");
+};
+
+$("btnDruck").onclick = function(){ window.print(); };
+
+/* Start */
+waehleSchuetze(null);
+zeigeStreifen();
+baueArchiv();
+aktualisiere();
+$("suche").focus();
+
+
+/* ==================================================================
+   Scanner direkt per COM-Schnittstelle (Web Serial, Sam-4000-Protokoll)
+   9600 Baud, 8 Datenbits, 1 Stoppbit, keine Paritaet.
+   PC sendet ENQ; Geraet antwortet NAK (nichts da) oder STX ... ETB Pruefsumme $.
+   Danach ACK (Daten ok) oder NAK (Wiederholung).
+   ================================================================== */
+
+function parseSam(bytes){
+  var s = "";
+  for(var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  var a = s.indexOf("\x02"), e = s.indexOf("\x17", a + 1);
+  if(a < 0 || e < 0) return null;
+  var felder = s.substring(a + 1, e).split("\r");
+  if(felder.length && felder[felder.length - 1] === "") felder.pop();
+  if(felder.length < 10) return null;
+  /* Feld 5 enthält meist die Schusszahl; passt sie nicht, werden wie im
+     XP-Bridge-Skript einfach alle vollständigen Viererblöcke gelesen. */
+  var max = Math.floor((felder.length - 6) / 4);
+  var n = parseInt(felder[5], 10);
+  if(isNaN(n) || n < 1 || n > max) n = max;
+  function zahl(t){ return parseFloat(String(t).replace(",", ".")); }
+  var schuesse = [];
+  for(var k = 0; k < n; k++){
+    var f = 6 + k * 4;
+    var tRaw = felder[f + 1] || "";
+    var teiler = tRaw.indexOf("?") >= 0 ? 0 : zahl(tRaw);
+    var ring = zahl(felder[f]);
+    if(isNaN(teiler) && isNaN(ring)) continue;
+    if(isNaN(teiler)) teiler = 0;
+    schuesse.push({
+      nr: schuesse.length + 1,
+      ring: isNaN(ring) ? ringAusTeiler(teiler) : ring,
+      teiler: teiler,
+      x: parseInt(felder[f + 2], 10) || 0,
+      y: parseInt(felder[f + 3], 10) || 0
+    });
+  }
+  if(schuesse.length === 0) return null;
+  var typ = felder[2] || "";
+  return { schuesse: schuesse,
+           kopf: { disziplin: typ, entfernung: felder[3] ? felder[3] + " m" : (typ === "LG" ? "10 m" : ""), version: "RM IV Scanner (SAM-Protokoll)", anzahl: schuesse.length } };
+}
+
+function scannerStreifen(erg, quelle){
+  var st = state.streifen[state.aktiv];
+  var tid = aktivesTurnier();
+  if(st.schuesse.length > 0){
+    var nT = 0, q;
+    if(tid){ for(q = 0; q < state.streifen.length; q++){ if(state.streifen[q].turnier === tid) nT++; } }
+    var nm = tid ? turnierDaten().name + (nT > 0 ? " (" + (nT + 1) + ")" : "") : "Streifen " + (state.streifen.length + 1);
+    st = { name: nm, schuesse: [] };
+    state.streifen.push(st);
+    state.aktiv = state.streifen.length - 1;
+  }
+  st.schuesse = erg.schuesse;
+  st.kopf = erg.kopf;
+  st.gelesen = Date.now();
+  if(tid) st.turnier = tid;
+  state.schuesse = st.schuesse;
+  state.kopf = erg.kopf;
+  state.dateiname = quelle;
+  speichereAktuellenStreifen();
+  setStatus(erg.schuesse.length + " Schüsse für " + state.schuetze.name + " in „" + st.name + "“ vom Scanner gelesen", "on");
+  zeigeStreifen();
+  aktualisiere();
+}
+
+function scannerEingang(erg){
+  if(state.schuetze && scan.armiert){
+    scan.armiert = false;
+    scannerStreifen(erg, "Scanner");
+  } else {
+    scan.wartend.push(erg);
+  }
+}
+
+function zeigeScanner(){
+  var dot = document.getElementById("scanDot"), txt = document.getElementById("scanText");
+  if(!dot) return;
+  var verb = !!scan.port && scan.laeuft;
+  var text, art = "";
+  if(!verb){ text = scan.fehler || "Scanner nicht verbunden"; art = scan.fehler ? "err" : ""; }
+  else if(scan.wartend.length > 0){ text = scan.wartend.length + " Streifen wartet. Schützen wählen und „Wartenden Streifen zuordnen“ drücken."; art = "on"; }
+  else if(!state.schuetze){ text = "Scanner verbunden. Schützen wählen, dann den Streifen einführen."; art = "on"; }
+  else if(scan.armiert){ text = "Scanner verbunden. Bereit für den Streifen von " + state.schuetze.name + "."; art = "on"; }
+  else { text = "Streifen übernommen. Nächsten Schützen wählen oder „Bereit für weiteren Streifen“."; art = "on"; }
+  dot.className = "dot" + (art ? " " + art : "");
+  txt.textContent = text;
+  document.getElementById("btnScanner").textContent = verb ? "Scanner trennen" : "Scanner verbinden";
+  document.getElementById("btnBereit").style.display = (verb && state.schuetze && !scan.armiert) ? "" : "none";
+  document.getElementById("btnWartend").style.display = (scan.wartend.length > 0 && state.schuetze) ? "" : "none";
+}
+setInterval(zeigeScanner, 400);
+
+function pause(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* Der RM IV sendet im SAM-Modus jeden Streifen von sich aus, sobald er
+   ausgewertet ist: STX, Felder mit CR getrennt, ETB und 2 Prüfzeichen.
+   Wie der bewährte XP-Leser (COM1, 9600 8N1, DTR und RTS ein) hört die
+   Seite nur zu und sendet nichts an das Gerät. Die Bytes werden gesammelt,
+   bis ein vollständiger Streifen da ist; nichts wird zwischendurch verworfen. */
+async function scannerSchleife(port){
+  var reader = port.readable.getReader();
+  var modus = (document.getElementById("scanModus") || {}).value || "enq";
+  var writer = modus === "enq" ? port.writable.getWriter() : null;
+  scan.reader = reader; scan.writer = writer;
+  var buf = [], letzteDaten = 0, enqZeit = 0;
+  function senden(b, text){
+    if(!writer) return Promise.resolve();
+    if(text) diag(text);
+    return writer.write(new Uint8Array([b])).catch(function(e){ diag("FEHLER beim Senden: " + (e && e.message ? e.message : e)); });
+  }
+  function auswerten(){
+    while(true){
+      var stx = buf.indexOf(0x02);
+      if(stx < 0){
+        var rest = buf.filter(function(x){ return x !== 0x06 && x !== 0x15; });
+        if(rest.length) diag(rest.length + " Byte ohne Startzeichen (STX) verworfen");
+        buf.length = 0; return;
+      }
+      if(stx > 0){
+        var vorher = buf.slice(0, stx).filter(function(x){ return x !== 0x06 && x !== 0x15; });
+        if(vorher.length) diag(vorher.length + " Byte vor dem Startzeichen (STX) verworfen");
+        buf.splice(0, stx);
+      }
+      var etb = buf.indexOf(0x17);
+      var stx2 = buf.indexOf(0x02, 1);
+      if(stx2 > 0 && (etb < 0 || stx2 < etb)){ diag("Unvollständiger Streifen verworfen (neues STX vor ETB)"); buf.splice(0, stx2); continue; }
+      if(etb < 0 || buf.length < etb + 3){
+        if(buf.length > 20000){ diag("Puffer übergelaufen, verworfen"); buf.length = 0; }
+        return;
+      }
+      var frame = buf.splice(0, etb + 3);
+      var erg = parseSam(frame);
+      if(erg){
+        diag("Streifen erkannt: " + erg.schuesse.length + " Schüsse (" + erg.schuesse.map(function(x){ return x.ring + "/" + x.teiler; }).join(", ") + ")");
+        senden(0x06, "→ 06 ACK (Streifen bestätigt)");
+        scannerEingang(erg);
+      } else {
+        diag("Streifen empfangen, aber nicht lesbar (" + frame.length + " Byte). Bitte dieses Protokoll schicken.");
+      }
+      zeigeScanner();
+    }
+  }
+  /* Anklopfen: alle 1,5 s ein ENQ, solange gerade kein Streifen hereinkommt */
+  var klopfer = null;
+  if(writer){
+    klopfer = setInterval(function(){
+      if(!scan.laeuft) return;
+      var jetzt = Date.now();
+      if(buf.indexOf(0x02) >= 0 || jetzt - letzteDaten < 1000) return;
+      if(enqZeit && letzteDaten < enqZeit) diagPoll();
+      enqZeit = jetzt;
+      writer.write(new Uint8Array([0x05])).catch(function(e){ diag("FEHLER beim Senden: " + (e && e.message ? e.message : e)); });
+    }, 1500);
+  }
+  try{
+    while(scan.laeuft){
+      var r = await reader.read();
+      if(r.done) break;
+      if(!r.value || !r.value.length) continue;
+      if(enqZeit && letzteDaten < enqZeit) diag("→ 05 ENQ (Anklopfen)");
+      letzteDaten = Date.now();
+      diag("← " + bytesText(r.value));
+      for(var i = 0; i < r.value.length; i++) buf.push(r.value[i]);
+      auswerten();
+    }
+  }catch(e){
+    if(scan.laeuft){ scan.fehler = "Verbindung zum Scanner verloren"; diag("FEHLER beim Lesen: " + (e && e.message ? e.message : e)); }
+  }
+  if(klopfer) clearInterval(klopfer);
+  scan.laeuft = false;
+  try{ reader.releaseLock(); }catch(e){}
+  if(writer){ try{ writer.releaseLock(); }catch(e){} }
+  try{ await port.close(); }catch(e){}
+  scan.port = null; scan.reader = null; scan.writer = null;
+  diag("Port geschlossen");
+  zeigeScanner();
+}
+
+async function scannerVerbinden(){
+  scan.fehler = "";
+  if(!("serial" in navigator)){
+    scan.fehler = "Dieser Browser kann keine COM-Schnittstelle ansprechen. Bitte Chrome oder Edge verwenden.";
+    diag("FEHLER: Web Serial nicht verfügbar (Browser: " + navigator.userAgent + ")");
+    return;
+  }
+  diag("Verbinden gestartet");
+  try{
+    var port = null;
+    var bekannte = await navigator.serial.getPorts();
+    if(bekannte.length === 1) port = bekannte[0];
+    if(!port) port = await navigator.serial.requestPort();
+    try{
+      await port.open({ baudRate: 9600, dataBits: 8, stopBits: 1, parity: "none", flowControl: "none" });
+    }catch(e){
+      if(bekannte.length === 1){
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 9600, dataBits: 8, stopBits: 1, parity: "none", flowControl: "none" });
+      } else { throw e; }
+    }
+    var info = {}; try{ info = port.getInfo() || {}; }catch(e){}
+    diag("Port geöffnet: 9600 Baud, 8 Datenbits, 1 Stoppbit, keine Parität, keine Flusssteuerung" +
+         (info.usbVendorId ? " | USB-Adapter VID " + info.usbVendorId.toString(16) + " PID " + (info.usbProductId || 0).toString(16) : " | kein USB-Adapter erkannt (fester COM-Anschluss?)"));
+    try{
+      await port.setSignals({ dataTerminalReady: true, requestToSend: true });
+      diag("DTR und RTS eingeschaltet (wie beim XP-Leser)");
+    }catch(e){ diag("Hinweis: DTR/RTS konnten nicht gesetzt werden: " + (e && e.message ? e.message : e)); }
+    var md = (document.getElementById("scanModus") || {}).value || "enq";
+    diag(md === "enq" ? "Warte auf Streifen … (klopft alle 1,5 s mit ENQ an, wie XP-Bridge 13)" : "Warte auf Streifen … (nur zuhören, sendet nichts)");
+    scan.port = port; scan.laeuft = true;
+    scannerSchleife(port);
+    zeigeScanner();
+  }catch(e){
+    diag((e && e.name === "NotFoundError") ? "Kein Anschluss ausgewählt" : "FEHLER beim Öffnen: " + (e && e.name ? e.name + ": " : "") + (e && e.message ? e.message : e));
+    scan.fehler = (e && e.name === "NotFoundError") ? "" : "Scanner konnte nicht geöffnet werden: " + (e && e.message ? e.message : e) +
+      " (Ist der Anschluss noch von ToRiLe oder dem RMIV-Scanner-Leser belegt?)";
+  }
+}
+
+function scannerTrennen(){
+  scan.laeuft = false; scan.fehler = ""; diag("Verbindung vom Benutzer getrennt");
+  if(scan.reader){ try{ scan.reader.cancel(); }catch(e){} }
+}
+
+/* ---------- Scanner-Diagnose: zeichnet alle Bytes mit Uhrzeit auf ---------- */
+var DIAG = [], DIAG_MAX = 3000, enqOffen = false;
+var STEUER = { 2:"STX", 3:"ETX", 5:"ENQ", 6:"ACK", 13:"CR", 10:"LF", 21:"NAK", 23:"ETB" };
+function zeit(){ var d = new Date(); function z(n,l){ return ("000" + n).slice(-(l || 2)); }
+  return z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds()) + "." + z(d.getMilliseconds(), 3); }
+function bytesText(arr){
+  var hex = [], asc = "";
+  for(var i = 0; i < arr.length; i++){
+    var b = arr[i]; hex.push(("0" + b.toString(16).toUpperCase()).slice(-2));
+    asc += STEUER[b] ? "<" + STEUER[b] + ">" : (b >= 32 && b < 127 ? String.fromCharCode(b) : ".");
+  }
+  return hex.join(" ") + "   |  " + asc;
+}
+function diag(text){
+  DIAG.push({ ts: zeit(), text: text, n: 1 });
+  var sl = document.getElementById("scanLast"); if(sl) sl.textContent = "Letztes Ereignis: " + text.slice(0, 140);
+  if(DIAG.length > DIAG_MAX) DIAG.splice(0, DIAG.length - DIAG_MAX);
+  diagZeigen();
+}
+function diagPoll(){
+  var l = DIAG[DIAG.length - 1];
+  if(l && l.poll){ l.n++; l.bis = zeit(); }
+  else { l = { ts: zeit(), text: "→ 05 ENQ (Anklopfen), keine Antwort vom RM IV", n: 1, poll: true }; DIAG.push(l); }
+  var sl = document.getElementById("scanLast"); if(sl) sl.textContent = "Letztes Ereignis: angeklopft, keine Antwort vom RM IV (" + l.n + "x)";
+  diagZeigen();
+}
+var diagTimer = null;
+function diagZeigen(){
+  if(diagTimer) return;
+  diagTimer = setTimeout(function(){
+    diagTimer = null;
+    var el = document.getElementById("diagLog"); if(!el) return;
+    var unten = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
+    el.textContent = diagText(false);
+    if(unten) el.scrollTop = el.scrollHeight;
+  }, 120);
+}
+function diagText(kopf){
+  var z = [];
+  if(kopf){
+    z.push("Vereins-Website – RM IV Scanner-Diagnose");
+    z.push("Erstellt: " + new Date().toLocaleString("de-DE"));
+    z.push("Browser: " + navigator.userAgent);
+    z.push("Web Serial verfügbar: " + ("serial" in navigator ? "ja" : "NEIN"));
+    z.push("");
+  }
+  DIAG.forEach(function(e){
+    z.push(e.ts + "  " + e.text + (e.n > 1 ? "  (" + e.n + "x, bis " + e.bis + ")" : ""));
+  });
+  return z.length ? z.join("\n") : "Noch keine Daten.";
+}
+document.getElementById("btnDiagCopy").onclick = function(){
+  var t = diagText(true), btn = this;
+  function ok(){ btn.textContent = "Kopiert ✓"; setTimeout(function(){ btn.textContent = "Protokoll kopieren"; }, 1500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, function(){ fallback(); }); } else fallback();
+  function fallback(){ var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){} document.body.removeChild(ta); }
+};
+document.getElementById("btnDiagSave").onclick = function(){
+  var blob = new Blob([diagText(true)], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "Scanner-Diagnose_" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+};
+document.getElementById("btnDiagClear").onclick = function(){ DIAG = []; diagZeigen(); };
+
+document.getElementById("btnScanner").onclick = function(){
+  if(scan.port && scan.laeuft) scannerTrennen(); else scannerVerbinden();
+};
+document.getElementById("btnBereit").onclick = function(){ scan.armiert = true; zeigeScanner(); };
+document.getElementById("btnWartend").onclick = function(){
+  if(!state.schuetze || scan.wartend.length === 0) return;
+  scannerStreifen(scan.wartend.shift(), "Scanner");
+  scan.armiert = false;
+  zeigeScanner();
+};
+</script>
+</body>
+</html>
