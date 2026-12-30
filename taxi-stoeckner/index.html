@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxi Stöckner Lenggries – Entwurf</title>
+<meta name="claude:search" content="Website-Entwurf für einen Taxi- und Shuttlebetrieb mit Kfz-Werkstatt, Hydraulikservice und Mietpark in Lenggries. Besucher finden Leistungen, Taxitarif und Anfrageformular, Mitarbeiter melden sich mit einem Demo-Zugang an. Helle Seite mit Fotos, Taxi in Gelb und Elfenbein, Werkstatt, Hydraulik und Mietpark in Blau und Magenta.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffd500">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial' font-weight='700' font-size='23'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:600;font-display:swap;src:url(open-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(open-sans-latin-700-normal.woff2) format("woff2")}
+/* Taxi: Weiß, Elfenbein, Gelb. SAW (Werkstatt, Hydraulik, Mietpark): Weiß, Blau, Magenta aus dem Logo */
+:root{--gelb:#ffd500;--elfenbein:#f8f1e2;--linie:#ddd3bf;--text:#222;--leise:#5f5a50;--titel:#222;--link:#222;--leiste:#ffd500;--leiste-text:#222;--leiste-linie:#e0b900;--leiste-hell:#ffe252;--knopf:#ffd500;--knopf-text:#222;--knopf-dunkel:#efc600}
+body[data-farbe=saw]{--elfenbein:#edf3fa;--linie:#c9d6e6;--leise:#4d5b6d;--titel:#003a80;--link:#003a80;--leiste:#003a80;--leiste-text:#fff;--leiste-linie:#2c5e9c;--leiste-hell:#0d4f9f;--knopf:#d6007a;--knopf-text:#fff;--knopf-dunkel:#b30066}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--text);font:16px/1.65 "Open Sans",Arial,sans-serif;overflow-x:clip}
+.breite{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{color:var(--titel);line-height:1.3;margin:0 0 14px;font-weight:700}h1{font-size:30px}h2{font-size:23px}h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 15px}ul{margin:0 0 18px;padding-left:20px}li{margin:4px 0}img{display:block;max-width:100%;height:auto}
+a{color:var(--link)}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #222;outline-offset:2px}
+.btn{display:inline-block;min-height:46px;padding:11px 22px;font:700 16px/1.45 "Open Sans",Arial,sans-serif;border:1px solid var(--knopf);border-radius:3px;background:var(--knopf);color:var(--knopf-text);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--knopf-dunkel);border-color:var(--knopf-dunkel)}.btn.hell{color:#222;background:#fff;border-color:#8d8472}.btn.hell:hover{background:var(--elfenbein)}
+.page{display:none}.page.on{display:block}[hidden]{display:none!important}
+.leise{color:var(--leise);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.oben{background:var(--elfenbein);border-bottom:1px solid var(--linie);font-size:14px}.oben .breite{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}
+.oben span{padding:6px 0;color:var(--leise)}.oben nav{display:flex;gap:22px}.oben a,.oben button{min-height:36px;padding:6px 0;font:600 14px/1.7 "Open Sans",Arial,sans-serif;color:#222;text-decoration:none;background:none;border:0;cursor:pointer}
+.oben a:hover,.oben button:hover,.oben a.on{text-decoration:underline;text-underline-offset:4px}
+.kopf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:30px;padding:18px 0}
+.kopf>a img{width:auto;height:88px}.kopf>a:last-child{justify-self:end}
+.kopf .mitte{text-align:center;line-height:1.35}.kopf .name{font-weight:700;font-size:18px;margin-bottom:5px}
+.kopf .tel{font-size:15px;color:var(--leise)}.kopf .tel a{font-size:25px;font-weight:700;text-decoration:none;white-space:nowrap}.kopf .tel div{white-space:nowrap}
+.bereiche{background:var(--leiste)}.oben,.bereiche,aside{transition:background-color .25s}.bereiche .breite{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bereiche a{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 6px;font-size:18px;font-weight:700;text-align:center;text-decoration:none;color:var(--leiste-text);border-right:1px solid var(--leiste-linie)}.bereiche a:first-child{border-left:1px solid var(--leiste-linie)}
+.bereiche a:hover{background:var(--leiste-hell)}.bereiche a.on{background:#fff;color:var(--titel);border-color:#fff}
+body[data-farbe=saw] .bereiche a.on{box-shadow:inset 0 5px #d6007a}body[data-farbe=saw] .seite h1{padding-bottom:10px;border-bottom:3px solid #d6007a}body[data-farbe=saw] li::marker{color:#d6007a}
+.unter{border-bottom:1px solid var(--linie)}.unter .breite{display:flex;gap:30px;overflow-x:auto}.unter a{flex:none;padding:12px 0;min-height:48px;font-weight:600;font-size:15px;text-decoration:none}.unter a:hover{text-decoration:underline;text-underline-offset:5px}.unter a.on{box-shadow:inset 0 -3px var(--gelb)}
+@media(max-width:700px){.oben span{width:100%;font-size:13px;line-height:1.4;padding-bottom:0}.kopf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:14px 0}.kopf>a img{width:100%;height:auto;max-width:210px}.kopf .mitte{display:none}
+.bereiche .breite{width:100%}.bereiche a{font-size:14px;min-height:52px;padding:6px 2px}.bereiche i{display:none}.unter .breite{gap:20px}.unter a{font-size:14px}}
+@media(min-width:701px) and (max-width:960px){.kopf{gap:18px}.kopf>a img{height:62px}.kopf .tel a{font-size:20px}}
+.bereiche i{font-style:normal;white-space:pre}
+</style>
+<div class="oben"><div class="breite"><span>Entwurf, nicht die offizielle Website. Es wird nichts verschickt.</span><nav aria-label="Service" data-nav><a href="#start">Start</a><a href="#kontakt">Kontakt</a><a href="#mitarbeiter">Mitarbeiter</a><button id="abmelden" hidden>Abmelden</button></nav></div></div>
+<header>
+  <div class="breite kopf">
+    <a href="#taxi"><img src="logo-hell.png" width="757" height="246" alt="Taxi + Shuttle Service"></a>
+    <div class="mitte"><div class="name">Andreas Stöckner, Lenggries</div>
+      <div class="tel" id="telTaxi">Taxi, Tag und Nacht<div><a href="tel:+4980422536">08042 2536</a> oder <a href="tel:+4980424447">4447</a></div></div>
+      <div class="tel" id="telWerk" hidden><span id="telName">Werkstatt</span><div><a href="tel:+4980421593">08042 1593</a></div></div></div>
+    <a href="#werkstatt"><img src="logo-saw.png" width="700" height="254" alt="SAW Stöckner Andreas, Elektro-Mechanische-Werkstätten"></a>
+  </div>
+  <nav class="bereiche" aria-label="Bereiche" data-nav><div class="breite"><a href="#taxi" data-b="taxi"><span>Taxi<i> &amp; Shuttle</i></span></a><a href="#werkstatt" data-b="werkstatt">Werkstatt</a><a href="#hydraulik" data-b="hydraulik">Hydraulik</a><a href="#mietpark" data-b="mietpark">Mietpark</a></div></nav>
+  <nav class="unter" id="unterTaxi" aria-label="Taxi und Shuttle" data-nav hidden><div class="breite"><a href="#taxi">Leistungen und Preise</a><a href="#krankenfahrten">Krankenfahrten</a><a href="#anfrage">Fahrt anfragen</a></div></nav>
+</header>
+<main>
+
+<style>
+.titelbild{background:#b9cfdc url(lenggries.jpg) 60% 40%/cover;min-height:360px;display:flex;align-items:flex-end}
+.titelbild .einstieg{background:#fff;padding:28px 34px 32px;max-width:480px}.titelbild h1{font-size:33px;line-height:1.22}
+.block{padding:52px 0}.block.ton{background:var(--elfenbein)}
+.bildtext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.wahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:36px 0 52px}
+.wahl a{display:flex;flex-direction:column;border:1px solid var(--linie);text-decoration:none;background:#fff}.wahl img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.wahl h2{background:var(--gelb);font-size:19px;padding:10px 16px;margin:0}.wahl p{padding:14px 16px 0;margin:0 0 10px;font-size:15px;line-height:1.55}.wahl b{margin-top:auto;padding:0 16px 16px}
+.wahl a{color:#222}.wahl .saw h2{background:#003a80;color:#fff}.wahl .saw b{color:#003a80}.wahl a:hover{border-color:#222}.wahl a:hover h2{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.wahl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px 0 36px}}@media(max-width:480px){.wahl h2{font-size:16px;padding:9px 11px}.wahl p{font-size:14px;padding:11px 11px 0}.wahl b{padding:0 11px 12px}}
+figure{margin:0}figcaption{font-size:14px;color:var(--leise);margin-top:7px}
+@media(max-width:960px){.drei{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:760px){.titelbild{min-height:0;display:block;background:none}.titelbild::before{content:"";display:block;height:190px;background:url(lenggries.jpg) 62% 45%/cover}.titelbild .breite{width:100%}.titelbild .einstieg{padding:24px 20px 4px;max-width:none}.titelbild h1{font-size:27px}.block{padding:34px 0}.bildtext{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<!-- START -->
+<section class="page on" id="p-start">
+  <div class="titelbild"><div class="breite"><div class="einstieg">
+    <h1>Taxi, Werkstatt, Hydraulik und Mietpark in Lenggries</h1>
+    <p>Bitte wählen Sie den Bereich, zu dem Sie möchten.</p>
+  </div></div></div>
+  <div class="breite wahl">
+    <a href="#taxi"><img src="fahrzeuge.jpg" alt="Fahrzeuge von Taxi Stöckner"><h2>Taxi &amp; Shuttle</h2><p>Taxifahrten, Krankenfahrten und Flughafentransfer, rund um die Uhr.</p><b>08042 2536</b></a>
+    <a href="#werkstatt" class="saw"><img src="werkstatt.jpg" alt="Werkstatt von Andreas Stöckner mit Schild" style="object-position:0 50%"><h2>Werkstatt</h2><p>Freier Kfz-Meisterbetrieb für alle Marken, mit HU und AU.</p><b>08042 1593</b></a>
+    <a href="#hydraulik" class="saw"><img src="hydraulik.jpg" alt="Presse für Hydraulikschläuche"><h2>Hydraulik</h2><p>Hydraulikschläuche nach Maß und Reparatur von Zylindern.</p><b>08042 1593</b></a>
+    <a href="#mietpark" class="saw"><img src="bagger.jpg" alt="Minibagger" style="object-fit:contain;padding:8px"><h2>Mietpark</h2><p>Minibagger, Radlader, Dumper und Rüttelplatte zum Mieten.</p><b>08042 1593</b></a>
+  </div>
+  <div class="block ton"><div class="breite bildtext">
+    <div>
+      <h2>Ihr Taxi in Lenggries und Umgebung</h2>
+      <p>Ob zum Arzt, zum Bahnhof, zum Flughafen oder abends nach Hause: Wir bringen Sie in Lenggries, im Isarwinkel und auf längeren Strecken pünktlich ans Ziel, 365 Tage im Jahr.</p>
+      <p>Zu unserem Fuhrpark gehören vier Großraumtaxen für bis zu acht Personen, drei kleinere Fahrzeuge und ein Bus für Fahrgäste im Rollstuhl. Alle Fahrzeuge sind klimatisiert.</p>
+    </div>
+    <div>
+      <h2>Fahrt bestellen</h2>
+      <p>Am schnellsten geht es am Telefon. Fahrten für die nächsten Tage können Sie auch online anfragen.</p>
+      <p><a class="btn" href="tel:+4980422536">08042 2536 anrufen</a> &nbsp; <a class="btn hell" href="#anfrage">Fahrt anfragen</a></p>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.seite{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;padding:44px 0 60px;align-items:start}
+.seite h2{margin-top:32px}.seite h1+h2{margin-top:0}
+aside{background:var(--elfenbein);padding:22px 24px}aside h2{font-size:18px;margin:0 0 10px!important}aside .gross{font-size:23px;font-weight:700;line-height:1.45}aside .gross a{text-decoration:none}aside p:last-child{margin:0}aside a{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}.t th,.t td{text-align:left;padding:9px 0;border-bottom:1px solid var(--linie);font-weight:400;vertical-align:top}.t td{text-align:right;font-weight:600;white-space:nowrap}
+.feld{margin-bottom:15px}.feld label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.feld input,.feld select,.feld textarea{width:100%;min-height:46px;font:16px/1.4 "Open Sans",Arial,sans-serif;padding:10px 11px;border:1px solid #8d8472;border-radius:3px;background:#fff;color:var(--text)}.feld textarea{min-height:90px;resize:vertical}
+.reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 16px}
+.haken{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.haken input{width:20px;height:20px;accent-color:#222;flex:none}
+.preis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;max-width:560px}.preis output{grid-column:1/-1;border-top:1px solid var(--linie);padding-top:12px;margin-bottom:14px}.preis output b{font-size:23px}
+@media(max-width:860px){.seite{grid-template-columns:minmax(0,1fr);gap:32px;padding:30px 0 44px}}
+@media(max-width:480px){.preis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!-- TAXI -->
+<section class="page" id="p-taxi"><div class="breite seite"><div>
+  <h1>Taxi- und Shuttleservice</h1>
+  <figure style="margin-bottom:20px"><img src="fahrzeuge.jpg" width="545" height="252" alt="Drei Fahrzeuge von Taxi Stöckner auf dem Hof"></figure>
+  <p>Wir fahren Sie in Lenggries und Umgebung und auf Wunsch auch weit darüber hinaus. Unter unseren beiden Nummern erreichen Sie uns rund um die Uhr.</p>
+  <ul><li>Nah- und Fernfahrten</li><li>Fahrten zum Flughafen und zum Bahnhof, auch mit Abholung</li><li>Großraumtaxi für bis zu acht Personen, bitte bei der Bestellung angeben</li><li>Shuttle für Messen, Betriebsfeiern und Familienfeste</li><li>Ausflugsfahrten</li><li>Kurierdienst und Besorgungen</li><li>Transport von Fahrrädern und Gepäck</li><li>Gutscheine zum Verschenken</li></ul>
+  <h2>Taxitarif</h2>
+  <table class="t"><tbody><tr><th>Grundpreis</th><td>5,30 €</td></tr><tr><th>Preis je Kilometer</th><td>2,70 €</td></tr><tr><th>Wartezeit je Stunde</th><td>38,00 €</td></tr><tr><th>Zuschlag Großraumtaxi ab dem 5. Fahrgast</th><td>8,00 €</td></tr><tr><th>Mindestfahrpreis</th><td>5,50 €</td></tr></tbody></table>
+  <p class="leise">Taxitarif des Landkreises Bad Tölz-Wolfratshausen, gültig seit 1. Dezember 2024. In Lenggries, Gaißach, Jachenau und Wackersberg ist die Anfahrt frei. Für Mietwagen, Flughafen und Fernfahrten machen wir Ihnen ein Angebot.</p>
+  <h2>Fahrpreis schätzen</h2>
+  <div class="preis"><div class="feld"><label for="prKm">Kilometer</label><input type="number" id="prKm" min="1" max="500" value="10" inputmode="numeric"></div><div class="feld"><label for="prPers">Fahrgäste</label><select id="prPers"><option value="1">1 bis 4</option><option value="5">5 bis 8</option></select></div><div class="feld"><label for="prWarte">Wartezeit</label><select id="prWarte"><option value="0">keine</option><option value="10">10 Minuten</option><option value="30">30 Minuten</option><option value="60">1 Stunde</option></select></div><output for="prKm prPers prWarte">Ungefähr <b id="prWert">32,30 €</b></output></div>
+  <p class="leise">Verbindlich ist der Betrag auf dem Taxameter.</p>
+  <h2>Unser Gebiet</h2>
+  <p>Lenggries mit Wegscheid, Winkl, Fleck, Obergries, Fall und Vorderriß, außerdem Brauneck, Gaißach, Wackersberg, Jachenau, Bad Tölz, Hinterriß und Eng.</p>
+</div>
+<aside><h2>Taxi rufen</h2><p class="gross"><a href="tel:+4980422536">08042 2536</a><br><a href="tel:+4980424447">08042 4447</a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
+
+<!-- KRANKENFAHRTEN -->
+<section class="page" id="p-krankenfahrten"><div class="breite seite"><div>
+  <h1>Krankenfahrten</h1>
+  <p>Wir holen Sie zu Hause ab, bringen Sie pünktlich zu Ihrem Termin und anschließend sicher wieder heim. Für Fahrgäste im Rollstuhl haben wir einen eigenen Bus. Bitte sagen Sie uns bei der Bestellung, dass Sie ihn brauchen.</p>
+  <ul><li>Fahrten zum Arzt und zu ambulanten Terminen</li><li>Dialysefahrten</li><li>Fahrten zur Bestrahlung und Chemotherapie</li><li>Fahrten zur Reha</li><li>Rollstuhlfahrten</li></ul>
+  <h2>Abrechnung mit der Krankenkasse</h2>
+  <p>Wir sind Vertragspartner mehrerer Krankenkassen und rechnen nach Rücksprache direkt mit Ihrer Kasse ab. Halten Sie bitte den Transportschein Ihrer Arztpraxis bereit. Ob die Kasse die Fahrt vorher genehmigen muss, besprechen wir gern am Telefon.</p>
+</div>
+<aside><h2>Taxi rufen</h2><p class="gross"><a href="tel:+4980422536">08042 2536</a><br><a href="tel:+4980424447">08042 4447</a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
+
+<!-- ANFRAGE -->
+<section class="page" id="p-anfrage"><div class="breite seite"><div>
+  <h1>Fahrt anfragen</h1>
+  <p>Für Fahrten in den nächsten Stunden rufen Sie uns bitte an.</p>
+  <form id="anfrageForm" autocomplete="on">
+    <div class="feld"><label for="aArt">Art der Fahrt</label><select id="aArt"><option>Taxifahrt</option><option>Flughafen oder Bahnhof</option><option>Krankenfahrt</option><option>Gruppe oder Veranstaltung</option><option>Kurier oder Besorgung</option></select></div>
+    <div class="reihe"><div class="feld"><label for="aTag">Datum</label><input type="date" id="aTag" required></div><div class="feld"><label for="aZeit">Abholzeit</label><input type="time" id="aZeit" required></div><div class="feld"><label for="aPers">Personen</label><input type="number" id="aPers" min="1" max="60" value="1" required></div></div>
+    <div class="reihe"><div class="feld"><label for="aVon">Abholadresse</label><input id="aVon" required maxlength="140"></div><div class="feld"><label for="aNach">Zieladresse</label><input id="aNach" required maxlength="140"></div></div>
+    <label class="haken"><input type="checkbox" id="aRueck">Rückfahrt gewünscht</label>
+    <label class="haken" style="margin-bottom:12px"><input type="checkbox" id="aRolli">Rollstuhlbus nötig</label>
+    <div class="reihe"><div class="feld"><label for="aName">Name</label><input id="aName" autocomplete="name" required maxlength="80"></div><div class="feld"><label for="aTel">Telefon</label><input type="tel" id="aTel" autocomplete="tel" required maxlength="40"></div></div>
+    <div class="feld"><label for="aText">Bemerkung (freiwillig)</label><textarea id="aText" maxlength="500"></textarea></div>
+    <button class="btn">Anfrage senden</button>
+    <p class="leise" style="margin-top:14px">Bitte keine Angaben zu Krankheiten eintragen. Im Entwurf wird die Anfrage nur in diesem Browser gespeichert.</p>
+  </form>
+  <div id="anfrageOk" hidden><p><b>Ihre Anfrage ist gespeichert.</b> Im Entwurf erscheint sie nur im Mitarbeiterbereich dieses Browsers und wird nicht verschickt.</p><button class="btn hell" id="anfrageNeu">Weitere Anfrage</button></div>
+</div>
+<aside><h2>Taxi rufen</h2><p class="gross"><a href="tel:+4980422536">08042 2536</a><br><a href="tel:+4980424447">08042 4447</a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
+
+<!-- WERKSTATT -->
+<section class="page" id="p-werkstatt"><div class="breite seite"><div>
+  <h1>Freie Werkstatt</h1>
+  <figure style="margin-bottom:20px"><img src="werkstatt.jpg" width="449" height="224" alt="Werkstatt von Andreas Stöckner in Lenggries"></figure>
+  <p>Den Kfz-Meisterbetrieb von Andreas Stöckner gibt es seit 1999. Wir reparieren Autos, Motorräder, Lkw und landwirtschaftliche Zugmaschinen. Als freie Werkstatt sind wir an keinen Hersteller gebunden und besorgen Ersatzteile für alle Fabrikate.</p>
+  <ul><li>Reparatur, Wartung und Inspektion</li><li>HU und AU: Montag, Mittwoch und Freitag ab 13 Uhr</li><li>Fehlerdiagnose</li><li>Bremsen, Stoßdämpfer, Fahrwerk und Auspuff</li><li>Reifen und Felgen in allen Größen</li><li>Klimaanlagen und Standheizungen</li><li>Unfallinstandsetzung und Autoglas</li><li>Ölwechsel</li><li>Zulassung von Neuwagen</li></ul>
+</div>
+<aside><h2>Werkstatt</h2><p class="gross"><a href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
+
+<!-- HYDRAULIK -->
+<section class="page" id="p-hydraulik"><div class="breite seite"><div>
+  <h1>Hydraulikservice</h1>
+  <p>Wir fertigen und reparieren Hoch- und Niederdruckschläuche, zum Beispiel für Holzspalter, Hacker, Bagger, Dampfstrahler und Landmaschinen.</p>
+  <ul><li>Hydraulikschläuche nach Maß</li><li>Verpressen von Hydraulikschläuchen</li><li>Reparatur von Schläuchen für Hochdruckreiniger</li><li>Reparatur und Abdichtung von Hydraulikzylindern</li><li>Dichtungssätze, etwa für Hydraulikzylinder oder den Interkrenn IK2500</li></ul>
+  <figure><img src="hydraulik.jpg" width="457" height="305" alt="Presse für Hydraulikschläuche in der Werkstatt"><figcaption>Unsere Schlauchpresse</figcaption></figure>
+</div>
+<aside><h2>Hydraulikservice</h2><p class="gross"><a href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:hydraulik@kfz-stoeckner.go1a.de">hydraulik@kfz-stoeckner.go1a.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
+
+<!-- MIETPARK -->
+<section class="page" id="p-mietpark"><div class="breite seite"><div>
+  <h1>Mietpark</h1>
+  <p>Seit 2009 können Sie bei uns Kleinbagger von New Holland mieten, dazu weitere Baumaschinen.</p>
+  <ul><li>Minibagger von 1,6 bis 5 Tonnen</li><li>Zubehör wie Hammer, Meißel und Wurzelratte</li><li>Radlader</li><li>Dumper</li><li>Rüttelplatte</li></ul>
+  <p>Preise und freie Termine erfahren Sie am Telefon.</p>
+  <img src="bagger.jpg" width="860" height="560" alt="Minibagger von New Holland" style="max-width:min(100%,520px)">
+</div>
+<aside><h2>Mietpark</h2><p class="gross"><a href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
+
+<!-- KONTAKT -->
+<section class="page" id="p-kontakt"><div class="breite" style="padding:44px 0 60px"><h1>Kontakt</h1><div class="drei" style="margin-top:22px">
+  <div><h2>Taxi und Shuttle</h2><p>Telefon <a href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447">08042 4447</a><br>Fax 08042 4490<br><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p><p>Rund um die Uhr</p></div>
+  <div><h2>Werkstatt, Hydraulik, Mietpark</h2><p>Telefon <a href="tel:+4980421593">08042 1593</a><br>Mobil <a href="tel:+491713229257">0171 3229257</a><br>Fax 08042 98243<br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und 13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p></div>
+  <div><h2>Adresse</h2><p>Andreas Stöckner<br>Scharfreiterstraße 38<br>83661 Lenggries</p><p><a href="https://www.openstreetmap.org/search?query=Scharfreiterstra%C3%9Fe%2038%2C%2083661%20Lenggries" target="_blank" rel="noopener">Auf der Karte ansehen</a></p></div>
+</div></div></section>
+
+<style>.recht{padding:44px 0 60px}.recht h3{margin-top:24px}.recht p{max-width:75ch}.ph{background:#fff0a3;padding:1px 5px}</style>
+<!-- IMPRESSUM -->
+<section class="page" id="p-impressum"><div class="breite recht"><h1>Impressum</h1>
+  <p class="ph">Gelb markierte Stellen müssen vor der Veröffentlichung ergänzt und geprüft werden.</p>
+  <h3>Anbieter</h3><p>Andreas Stöckner, Kfz-Meisterbetrieb, Taxi und Mietwagen<br>Scharfreiterstraße 38, 83661 Lenggries</p>
+  <h3>Kontakt</h3><p>Taxi: 08042 2536, info@shuttleservice-lenggries.de<br>Werkstatt: 08042 1593, service@kfz-stoeckner.de</p>
+  <h3>Umsatzsteuer-Identifikationsnummer</h3><p>DE 165215468</p>
+  <h3>Aufsichtsbehörde</h3><p>Landratsamt Bad Tölz-Wolfratshausen</p>
+  <h3>Handwerk</h3><p><span class="ph">Zuständige Handwerkskammer, Berufsbezeichnung und verleihender Staat ergänzen</span></p>
+  <h3>Verbraucherschlichtung</h3><p><span class="ph">Erklärung zur Teilnahme an Streitbeilegungsverfahren ergänzen</span></p>
+  <h3>Verantwortlich für den Inhalt</h3><p>Andreas Stöckner, Anschrift wie oben</p>
+  <h3>Bildnachweis</h3><p>Titelbild Lenggries: <a href="https://commons.wikimedia.org/wiki/File:Lenggries_GO-1.jpg" target="_blank" rel="noopener">„Lenggries GO-1“</a> von Gras-Ober, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, zugeschnitten.<br>Übrige Bilder: bisherige Websites von Andreas Stöckner. <span class="ph">Nutzungsrechte bestätigen</span></p>
+</div></section>
+
+<!-- DATENSCHUTZ -->
+<section class="page" id="p-datenschutz"><div class="breite recht"><h1>Datenschutz</h1>
+  <p class="ph">Textentwurf. Vor der Veröffentlichung an Hosting und Werkzeuge anpassen und rechtlich prüfen lassen.</p>
+  <h3>Verantwortlicher</h3><p>Andreas Stöckner, Scharfreiterstraße 38, 83661 Lenggries, Telefon 08042 2536, info@shuttleservice-lenggries.de</p>
+  <h3>Aufruf der Website</h3><p>Beim Aufruf verarbeitet der Webserver technisch nötige Daten wie IP-Adresse, Zeitpunkt und Browser, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). <span class="ph">Hoster und Speicherdauer ergänzen</span></p>
+  <h3>Keine Werbung, kein Tracking</h3><p>Die Website nutzt keine Analyse- oder Werbedienste. Schriften und Bilder liegen auf dem eigenen Server und werden nicht von Dritten geladen.</p>
+  <h3>Fahrtanfragen</h3><p>Name, Telefonnummer und Fahrtdaten verwenden wir nur, um Ihre Fahrt zu planen und durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). <span class="ph">Löschfrist ergänzen</span></p>
+  <h3>Mitarbeiterbereich</h3><p>Für die Anmeldung verarbeiten wir Name, Rolle und eine Prüfsumme des Passworts. Der Browser merkt sich die Sitzung, bis Sie sich abmelden.</p>
+  <h3>Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Beschweren können Sie sich beim Bayerischen Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.</p>
+</div></section>
+
+<style>
+.intern{padding:40px 0 60px}.panel{border:1px solid var(--linie);padding:24px;margin-bottom:22px}.panel h2{font-size:20px}.panel>p:last-child{margin-bottom:0}
+.zwei{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:start}@media(max-width:860px){.zwei{grid-template-columns:minmax(0,1fr);gap:20px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin:22px 0}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:15px/1.5 "Open Sans",Arial,sans-serif;color:var(--text);background:#fff;border:1px solid var(--linie);border-top:4px solid var(--gelb);padding:18px 20px;cursor:pointer}.tile:hover{background:var(--elfenbein)}.tile b{display:block;font-size:17px}.tile em{display:block;font-style:normal;font-weight:700;margin-top:8px}
+.demo{background:var(--elfenbein);padding:12px 15px}.demo code{font:600 15px "Open Sans",Arial,sans-serif}
+.err{min-height:1.6em;color:#a3180a;font-weight:600;margin-top:10px}.ok{color:#22632f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{min-height:44px;padding:6px 15px;font:600 15px "Open Sans",Arial,sans-serif;border:1px solid #8d8472;border-radius:3px;background:#fff;color:var(--text);cursor:pointer}.chips button.on{background:var(--gelb);border-color:var(--gelb)}
+.fahrt{display:grid;grid-template-columns:120px minmax(0,1fr) 180px;gap:20px;padding:16px 0;border-top:1px solid var(--linie)}
+.fahrt .wann{font-size:20px;font-weight:700;line-height:1.4}.fahrt .wann small{display:block;font-size:14px;font-weight:400}.fahrt.neu .wann::after{content:"Neu";display:inline-block;background:var(--gelb);font-size:13px;padding:0 8px;margin-top:5px}
+.fahrt select,.rv select,.rv input:not([type=checkbox]){min-height:44px;width:100%;font:15px "Open Sans",Arial,sans-serif;padding:7px 10px;border:1px solid #8d8472;border-radius:3px;background:#fff;color:var(--text)}
+.fahrt strong{display:block;overflow-wrap:anywhere}
+.text{background:none;border:0;padding:0;min-height:44px;font:15px "Open Sans",Arial,sans-serif;text-decoration:underline;color:var(--text);cursor:pointer}.text:disabled{color:#77705f;text-decoration:none;cursor:default}
+@media(max-width:700px){.fahrt{grid-template-columns:minmax(0,1fr);gap:8px}}
+.leiste{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.scroll{overflow-x:auto}.rv th,.rv td{padding:8px;text-align:left;border-bottom:1px solid var(--linie)}.rv .c{text-align:center}.rv input[type=checkbox]{width:20px;height:20px;accent-color:#222}.rv select{min-width:150px}.rv .name{min-width:130px;font-weight:600}
+#werkzeugRahmen{display:block;width:100%;height:80vh;border:1px solid var(--linie);background:#fff}
+</style>
+<!-- MITARBEITERBEREICH -->
+<section class="page" id="p-mitarbeiter"><div class="breite intern"><h1>Mitarbeiterbereich</h1>
+  <div id="vLogin" class="zwei">
+    <div class="panel"><h2>Anmelden</h2>
+      <p class="demo"><b>Demo-Zugänge:</b> <code>demo</code> (Administrator) oder <code>fahrer</code> (Fahrer), Passwort jeweils <code>demo1234</code></p>
+      <form id="loginForm">
+        <div class="feld"><label for="lName">Name</label><input id="lName" autocomplete="username" autocapitalize="none" required></div>
+        <div class="feld"><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+        <button class="btn">Anmelden</button><div class="err" id="lErr" role="alert"></div>
+      </form>
+    </div>
+    <div><p>Hier bearbeiten Mitarbeiter die Fahrtanfragen von der Website. Weitere Werkzeuge kommen später dazu. Jeder sieht nur, was für seine Rolle freigegeben ist.</p></div>
+  </div>
+
+  <div id="vDash" hidden>
+    <p>Angemeldet als <b id="dName"></b> (<span id="dRolle"></span>)</p>
+    <div class="tiles" id="kacheln"></div>
+  </div>
+
+  <div id="vWerkzeug" hidden>
+    <div class="leiste"><button class="btn hell" id="zurueck">Zurück zur Übersicht</button></div>
+    <div id="w-anfragen" hidden><div class="panel"><h2>Fahrtanfragen</h2><div class="chips" id="fFilter"></div><div id="fListe"></div><p class="leise" style="margin-top:14px">Einträge mit „Beispiel“ sind erfunden.</p></div></div>
+    <div id="w-benutzer" hidden>
+      <div class="panel demo"><b>Stand Entwurf:</b> Benutzer und Rollen werden nur in diesem Browser gespeichert. Das ist noch kein echter Schutz. Für den Betrieb braucht der Bereich eine Anmeldung über den Server.</div>
+      <div class="panel"><h2>Rollen und Rechte</h2><div class="scroll"><table class="rv" id="rvRollen"></table></div>
+        <form id="rvRolleForm" class="leiste rv" style="margin-top:14px"><input id="rvRolleName" aria-label="Name der neuen Rolle" placeholder="Neue Rolle, z. B. Buchhaltung" maxlength="40" required style="flex:1 1 220px;width:auto"><button class="btn hell">Rolle anlegen</button></form></div>
+      <div class="panel"><h2>Benutzer</h2><div class="scroll"><table class="rv" id="rvUser"></table></div>
+        <form id="rvUserForm" style="margin-top:16px"><div class="reihe"><div class="feld"><label for="nuName">Name</label><input id="nuName" maxlength="40" autocomplete="off" required></div><div class="feld"><label for="nuPass">Passwort (mind. 8 Zeichen)</label><input id="nuPass" type="password" minlength="8" autocomplete="new-password" required></div><div class="feld"><label for="nuRolle">Rolle</label><select id="nuRolle"></select></div></div><button class="btn hell">Benutzer anlegen</button></form>
+        <div class="err" id="rvMsg" role="status"></div></div>
+    </div>
+    <iframe id="werkzeugRahmen" title="Werkzeug" hidden></iframe>
+  </div>
+</div></section>
+</main>
+<style>
+footer{background:var(--elfenbein);border-top:1px solid var(--linie);font-size:14px;padding:26px 0 30px}footer .breite{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}footer a{display:inline-block;margin-left:16px}footer a:first-child{margin-left:0}
+.rufleiste{display:none}@media(max-width:700px){.rufleiste{display:flex;position:sticky;bottom:0;z-index:30;gap:10px;padding:9px 20px;background:#fff;border-top:1px solid var(--linie)}.rufleiste .btn{flex:1;text-align:center;padding-inline:8px}}
+</style>
+<footer><div class="breite"><span>Andreas Stöckner, Scharfreiterstraße 38, 83661 Lenggries</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span></div></footer>
+<div class="rufleiste" id="rufleiste"><a class="btn" id="rufNr" href="tel:+4980422536">08042 2536</a><a class="btn hell" id="rufAnfrage" href="#anfrage">Fahrt anfragen</a></div>
+
+<script>
+{
+/* ===== NEUE WERKZEUGE HIER EINTRAGEN =====
+   id: kurzer Name, zugleich das Recht in „Rollen und Rechte“
+   datei: HTML-Datei des Werkzeugs, wird im Mitarbeiterbereich geöffnet
+   Beispiel: { id:'dienstplan', name:'Dienstplan', text:'Wer fährt wann', datei:'dienstplan.html' } */
+const WERKZEUGE = [
+  { id:'anfragen', name:'Fahrtanfragen', text:'Anfragen von der Website bearbeiten' },
+  { id:'benutzer', name:'Benutzer und Rollen', text:'Zugänge und Rechte verwalten' }
+];
+const STANDARD = {
+  rollen:[
+    { id:'admin', name:'Administrator', rechte:[], fest:true },
+    { id:'zentrale', name:'Zentrale', rechte:['anfragen'] },
+    { id:'fahrer', name:'Fahrer', rechte:['anfragen'] },
+    { id:'werkstatt', name:'Werkstatt', rechte:[] }
+  ],
+  benutzer:[
+    { name:'demo', rolle:'admin', aktiv:true, hash:'9185c0cfbd525ad35e14fa04b4f51b26105f193c128a6981f883173658c0ba94' },
+    { name:'fahrer', rolle:'fahrer', aktiv:true, hash:'60bf62dc086906b267b865faf864bb50a9c1cec62d24d27344ee7113486ff1e4' }
+  ]
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const lesen = (k, sonst, ort = 'localStorage') => { try { return JSON.parse(window[ort].getItem(k)) ?? sonst; } catch { return sonst; } };
+const merken = (k, v, ort = 'localStorage') => { try { v === null ? window[ort].removeItem(k) : window[ort].setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const tagIso = (plus = 0) => { const d = new Date(); d.setDate(d.getDate() + plus); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+
+/* ---------- Seiten ---------- */
+const zeige = () => {
+  const p = $('p-' + location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  const bereichVon = { taxi:'taxi', krankenfahrten:'taxi', anfrage:'taxi', werkstatt:'werkstatt', hydraulik:'hydraulik', mietpark:'mietpark' }[p], werk = !!bereichVon && bereichVon !== 'taxi';
+  document.body.dataset.farbe = werk ? 'saw' : 'taxi'; document.querySelector('meta[name=theme-color]').content = werk ? '#003a80' : '#ffd500';
+  $('unterTaxi').hidden = bereichVon !== 'taxi'; $('telTaxi').hidden = werk; $('telWerk').hidden = !werk;
+  if (werk) $('telName').textContent = { werkstatt:'Werkstatt', hydraulik:'Hydraulikservice', mietpark:'Mietpark' }[bereichVon];
+  $('rufNr').textContent = werk ? '08042 1593' : '08042 2536'; $('rufNr').href = werk ? 'tel:+4980421593' : 'tel:+4980422536'; $('rufAnfrage').hidden = werk;
+  document.querySelectorAll('[data-nav] a').forEach(a => { const an = a.dataset.b ? a.dataset.b === bereichVon : a.hash === '#' + p; a.classList.toggle('on', an); an ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  $('rufleiste').hidden = p === 'mitarbeiter';
+  if (p === 'mitarbeiter') bereich();
+  scrollTo(0, 0);
+};
+addEventListener('hashchange', zeige);
+
+/* ---------- Fahrpreis: Taxitarif Landkreis Bad Tölz-Wolfratshausen seit 1.12.2024 ---------- */
+const TARIF = { grund:5.3, km:2.7, stunde:38, gross:8, min:5.5 };
+const euro = n => n.toLocaleString('de-DE', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' €';
+const preis = () => {
+  const km = Math.min(500, Math.max(0, +$('prKm').value || 0)), gross = $('prPers').value === '5', w = +$('prWarte').value;
+  const p = Math.max(TARIF.min, TARIF.grund + km * TARIF.km + w / 60 * TARIF.stunde) + (gross ? TARIF.gross : 0);
+  $('prWert').textContent = euro(p);
+};
+['prKm', 'prPers', 'prWarte'].forEach(i => $(i).addEventListener('input', preis));
+
+/* ---------- Fahrtanfragen ---------- */
+const F_KEY = 'stoeckner-anfragen', STATUS = { neu:'Neu', angenommen:'Angenommen', erledigt:'Erledigt', abgesagt:'Abgesagt' };
+let anfragen = lesen(F_KEY, null) || [
+  { id:'b1', bsp:1, status:'neu', art:'Flughafen oder Bahnhof', tag:tagIso(2), zeit:'04:45', von:'Musterweg 3, Lenggries', nach:'Flughafen München, Terminal 2', pers:4, rueck:true, name:'Familie Muster', tel:'01234 567890', text:'Vier große Koffer' },
+  { id:'b2', bsp:1, status:'neu', art:'Krankenfahrt', tag:tagIso(1), zeit:'07:30', von:'Beispielstraße 12, Gaißach', nach:'Klinik in Bad Tölz', pers:1, rueck:true, rolli:true, name:'Erika Beispiel', tel:'01234 567891', text:'' },
+  { id:'b3', bsp:1, status:'angenommen', art:'Gruppe oder Veranstaltung', tag:tagIso(5), zeit:'23:30', von:'Festhalle, Lenggries', nach:'Bad Tölz', pers:8, name:'Max Mustermann', tel:'01234 567892', text:'Großraumtaxi' }
+];
+let filter = 'offen';
+const fPasst = a => filter === 'alle' || (filter === 'offen' ? a.status === 'neu' || a.status === 'angenommen' : a.status === filter);
+const fZeichnen = () => {
+  $('fFilter').innerHTML = [['offen', 'Offen'], ['erledigt', 'Erledigt'], ['abgesagt', 'Abgesagt'], ['alle', 'Alle']].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? 'on' : ''}" aria-pressed="${k === filter}">${n}</button>`).join('');
+  const l = anfragen.filter(fPasst).sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
+  $('fListe').innerHTML = l.map(a => { const d = new Date(a.tag + 'T12:00');
+    return `<div class="fahrt ${a.status === 'neu' ? 'neu' : ''}"><div class="wann">${esc(a.zeit)}<small>${isNaN(d) ? esc(a.tag) : d.toLocaleDateString('de-DE', { weekday:'short', day:'numeric', month:'short' })}</small></div>
+    <div><strong>${esc(a.von)} → ${esc(a.nach)}</strong>${esc(a.art)}, ${esc(a.pers)} ${+a.pers === 1 ? 'Person' : 'Personen'}${a.rueck ? ', mit Rückfahrt' : ''}${a.rolli ? ', <b>Rollstuhlbus</b>' : ''}<br>${esc(a.name)}, <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g, ''))}">${esc(a.tel)}</a>${a.text ? '<br><span class="leise">' + esc(a.text) + '</span>' : ''}${a.bsp ? '<br><span class="leise">Beispiel</span>' : ''}</div>
+    <div><select data-st="${esc(a.id)}" aria-label="Status für ${esc(a.name)}">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}"${k === a.status ? ' selected' : ''}>${n}</option>`).join('')}</select><button class="text" data-weg="${esc(a.id)}">Löschen</button></div></div>`; }).join('') || '<p>Keine Anfragen in dieser Ansicht.</p>';
+};
+$('fFilter').addEventListener('click', e => { if (e.target.dataset.f) { filter = e.target.dataset.f; fZeichnen(); } });
+$('fListe').addEventListener('change', e => { const a = anfragen.find(x => x.id === e.target.dataset.st); if (a) { a.status = e.target.value; merken(F_KEY, anfragen); fZeichnen(); } });
+$('fListe').addEventListener('click', e => { const b = e.target, id = b.dataset.weg; if (!id) return;
+  if (!b.dataset.sicher) { b.dataset.sicher = 1; b.textContent = 'Wirklich löschen?'; return; }
+  anfragen = anfragen.filter(a => a.id !== id); merken(F_KEY, anfragen); fZeichnen(); });
+$('aTag').min = tagIso();
+$('anfrageForm').addEventListener('submit', e => { e.preventDefault(); const w = i => $(i).value.trim();
+  anfragen.push({ id:'a' + Date.now(), status:'neu', art:w('aArt'), tag:w('aTag'), zeit:w('aZeit'), von:w('aVon'), nach:w('aNach'), pers:+w('aPers'), rueck:$('aRueck').checked, rolli:$('aRolli').checked, name:w('aName'), tel:w('aTel'), text:w('aText') });
+  merken(F_KEY, anfragen); e.target.reset(); e.target.hidden = true; $('anfrageOk').hidden = false; scrollTo(0, 0); });
+$('anfrageNeu').addEventListener('click', () => { $('anfrageForm').hidden = false; $('anfrageOk').hidden = true; });
+
+/* ---------- Anmeldung, Rollen, Kacheln ---------- */
+const C_KEY = 'stoeckner-benutzer', S_KEY = 'stoeckner-sitzung';
+let cfg = lesen(C_KEY, null) || structuredClone(STANDARD), ich = lesen(S_KEY, null, 'sessionStorage'), offen = null;
+const benutzer = () => cfg.benutzer.find(u => u.name === ich && u.aktiv), rolle = id => cfg.rollen.find(r => r.id === id);
+const darf = id => { const r = rolle(benutzer()?.rolle); return !!r && (r.fest || r.rechte.includes(id)); };
+function bereich() {
+  const u = benutzer(); if (!u) offen = null; if (offen && !darf(offen)) offen = null;
+  $('vLogin').hidden = !!u; $('abmelden').hidden = !u; $('vDash').hidden = !u || !!offen; $('vWerkzeug').hidden = !offen;
+  if (!u) return;
+  $('dName').textContent = u.name; $('dRolle').textContent = rolle(u.rolle)?.name || 'Mitarbeiter';
+  const neu = anfragen.filter(a => a.status === 'neu').length, l = WERKZEUGE.filter(w => darf(w.id));
+  $('kacheln').innerHTML = l.map(w => `<button class="tile" data-w="${esc(w.id)}"><b>${esc(w.name)}</b>${esc(w.text)}${w.id === 'anfragen' && neu ? `<em>${neu} neu</em>` : ''}</button>`).join('') || '<p>Für diese Rolle ist noch kein Werkzeug freigegeben.</p>';
+  if (!offen) return;
+  const w = WERKZEUGE.find(x => x.id === offen);
+  $('w-anfragen').hidden = offen !== 'anfragen'; $('w-benutzer').hidden = offen !== 'benutzer'; $('werkzeugRahmen').hidden = !w.datei;
+  if (w.datei) { if ($('werkzeugRahmen').getAttribute('src') !== w.datei) $('werkzeugRahmen').src = w.datei; }
+  else if (offen === 'anfragen') fZeichnen(); else rvZeichnen();
+}
+$('kacheln').addEventListener('click', e => { const k = e.target.closest('[data-w]'); if (k) { offen = k.dataset.w; bereich(); scrollTo(0, 0); } });
+$('zurueck').addEventListener('click', () => { offen = null; bereich(); });
+$('abmelden').addEventListener('click', () => { ich = null; offen = null; merken(S_KEY, null, 'sessionStorage'); bereich(); location.hash = 'mitarbeiter'; });
+$('loginForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('lName').value.trim().toLowerCase(), h = await hash(n + '|' + $('lPass').value);
+  const u = cfg.benutzer.find(x => x.name.toLowerCase() === n && x.hash === h); $('lPass').value = '';
+  if (!u || !u.aktiv) { $('lErr').textContent = u ? 'Dieser Zugang ist gesperrt.' : 'Name oder Passwort stimmt nicht.'; return; }
+  $('lErr').textContent = ''; ich = u.name; merken(S_KEY, ich, 'sessionStorage'); bereich(); });
+
+/* ---------- Benutzer und Rollen ---------- */
+const melde = (t, ok) => { $('rvMsg').textContent = t; $('rvMsg').classList.toggle('ok', !!ok); };
+const sichern = t => { const ok = merken(C_KEY, cfg); melde(ok ? t : 'Der Browser erlaubt hier kein Speichern.', ok); bereich(); };
+const adminBleibt = l => l.some(u => u.aktiv && u.rolle === 'admin');
+function rvZeichnen() {
+  $('rvRollen').innerHTML = '<thead><tr><th>Rolle</th>' + WERKZEUGE.map(w => `<th class="c">${esc(w.name)}</th>`).join('') + '<th></th></tr></thead><tbody>' + cfg.rollen.map(r => { const n = cfg.benutzer.filter(u => u.rolle === r.id).length;
+    return `<tr><td class="name">${esc(r.name)}</td>` + WERKZEUGE.map(w => `<td class="c"><input type="checkbox" data-r="${esc(r.id)}" data-w="${esc(w.id)}" aria-label="${esc(r.name + ': ' + w.name)}"${r.fest || r.rechte.includes(w.id) ? ' checked' : ''}${r.fest ? ' disabled' : ''}></td>`).join('') + `<td>${r.fest ? '' : `<button class="text" data-rweg="${esc(r.id)}"${n ? ' disabled' : ''}>${n ? 'In Benutzung' : 'Löschen'}</button>`}</td></tr>`; }).join('') + '</tbody>';
+  const opt = s => cfg.rollen.map(r => `<option value="${esc(r.id)}"${r.id === s ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
+  $('rvUser').innerHTML = '<thead><tr><th>Name</th><th>Rolle</th><th class="c">Aktiv</th><th></th></tr></thead><tbody>' + cfg.benutzer.map((u, i) => `<tr><td class="name">${esc(u.name)}</td><td><select data-ur="${i}" aria-label="Rolle von ${esc(u.name)}">${opt(u.rolle)}</select></td><td class="c"><input type="checkbox" data-ua="${i}" aria-label="${esc(u.name)} aktiv"${u.aktiv ? ' checked' : ''}></td><td><button class="text" data-uweg="${i}">Löschen</button></td></tr>`).join('') + '</tbody>';
+  const v = $('nuRolle').value; $('nuRolle').innerHTML = opt(v || 'fahrer');
+}
+$('w-benutzer').addEventListener('change', e => { const d = e.target.dataset;
+  if (d.r) { const r = rolle(d.r); r.rechte = r.rechte.filter(x => x !== d.w); if (e.target.checked) r.rechte.push(d.w); return sichern('Rechte gespeichert.'); }
+  const i = d.ur ?? d.ua; if (i === undefined) return;
+  const l = structuredClone(cfg.benutzer); d.ur !== undefined ? l[i].rolle = e.target.value : l[i].aktiv = e.target.checked;
+  if (!adminBleibt(l)) { rvZeichnen(); return melde('Ein aktiver Administrator muss bleiben.'); }
+  cfg.benutzer = l; sichern('Benutzer gespeichert.'); });
+$('w-benutzer').addEventListener('click', e => { const b = e.target, d = b.dataset; if (d.rweg === undefined && d.uweg === undefined) return;
+  if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich löschen?'; return; }
+  if (d.rweg) { cfg.rollen = cfg.rollen.filter(r => r.id !== d.rweg); return sichern('Rolle gelöscht.'); }
+  const l = cfg.benutzer.filter((u, i) => i !== +d.uweg); if (!adminBleibt(l)) { rvZeichnen(); return melde('Ein aktiver Administrator muss bleiben.'); }
+  cfg.benutzer = l; sichern('Benutzer gelöscht.'); });
+$('rvRolleForm').addEventListener('submit', e => { e.preventDefault(); const n = $('rvRolleName').value.trim(); if (!n) return;
+  cfg.rollen.push({ id:'r' + Date.now(), name:n, rechte:[] }); e.target.reset(); sichern('Rolle angelegt.'); });
+$('rvUserForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('nuName').value.trim(), p = $('nuPass').value; if (!n) return;
+  if (cfg.benutzer.some(u => u.name.toLowerCase() === n.toLowerCase())) return melde('Diesen Namen gibt es schon.');
+  cfg.benutzer.push({ name:n, rolle:$('nuRolle').value, aktiv:true, hash:await hash(n.toLowerCase() + '|' + p) }); $('nuName').value = $('nuPass').value = ''; sichern('Benutzer angelegt.'); });
+
+preis(); zeige();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
