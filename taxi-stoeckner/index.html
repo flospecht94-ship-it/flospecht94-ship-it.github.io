@@ -33,28 +33,29 @@ a{color:var(--link)}a:hover{text-decoration-thickness:2px}:focus-visible{outline
 .oben{background:var(--elfenbein);border-bottom:1px solid var(--linie);font-size:14px}.oben .breite{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}
 .oben span{padding:6px 0;color:var(--leise)}.oben nav{display:flex;gap:22px}.oben a,.oben button{min-height:36px;padding:6px 0;font:600 14px/1.7 "Open Sans",Arial,sans-serif;color:#222;text-decoration:none;background:none;border:0;cursor:pointer}
 .oben a:hover,.oben button:hover,.oben a.on{text-decoration:underline;text-underline-offset:4px}
-.kopf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:30px;padding:18px 0}
-.kopf>a img{width:auto;height:88px}.kopf>a:last-child{justify-self:end}
-.kopf .mitte{text-align:center;line-height:1.35}.kopf .name{font-weight:700;font-size:18px;margin-bottom:5px}
-.kopf .tel{font-size:15px;color:var(--leise)}.kopf .tel a{font-size:25px;font-weight:700;text-decoration:none;white-space:nowrap}.kopf .tel div{white-space:nowrap}
+.kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 0}
+.haelfte{display:flex;align-items:center;gap:26px}.haelfte+.haelfte{justify-content:flex-end;border-left:1px solid var(--linie)}
+.haelfte img{width:auto;height:84px}
+.nr{font-size:14px;line-height:1.4;color:#55534c}.nr b{display:block;font-size:15px;color:#222}
+.ruf{display:inline-block;padding:4px 14px 5px;margin:4px 0;border-radius:3px;font-size:22px;font-weight:700;line-height:1.4;white-space:nowrap;text-decoration:none}
+.ruf.taxi{background:#ffd500;color:#222}.ruf.taxi:hover{background:#efc600}.ruf.werk{background:#003a80;color:#fff}.ruf.werk:hover{background:#0d4f9f}
 .bereiche{background:var(--leiste)}.oben,.bereiche,aside{transition:background-color .25s}.bereiche .breite{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .bereiche a{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 6px;font-size:18px;font-weight:700;text-align:center;text-decoration:none;color:var(--leiste-text);border-right:1px solid var(--leiste-linie)}.bereiche a:first-child{border-left:1px solid var(--leiste-linie)}
 .bereiche a:hover{background:var(--leiste-hell)}.bereiche a.on{background:#fff;color:var(--titel);border-color:#fff}
 body[data-farbe=saw] .bereiche a.on{box-shadow:inset 0 5px #d6007a}body[data-farbe=saw] .seite h1{padding-bottom:10px;border-bottom:3px solid #d6007a}body[data-farbe=saw] li::marker{color:#d6007a}
 .unter{border-bottom:1px solid var(--linie)}.unter .breite{display:flex;gap:30px;overflow-x:auto}.unter a{flex:none;padding:12px 0;min-height:48px;font-weight:600;font-size:15px;text-decoration:none}.unter a:hover{text-decoration:underline;text-underline-offset:5px}.unter a.on{box-shadow:inset 0 -3px var(--gelb)}
-@media(max-width:700px){.oben span{width:100%;font-size:13px;line-height:1.4;padding-bottom:0}.kopf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:14px 0}.kopf>a img{width:100%;height:auto;max-width:210px}.kopf .mitte{display:none}
+@media(max-width:700px){.oben span{width:100%;font-size:13px;line-height:1.4;padding-bottom:0}.kopf{padding:14px 0}.haelfte,.haelfte+.haelfte{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding-right:14px}.haelfte+.haelfte{padding:0 0 0 14px}.haelfte>a{height:54px;display:flex;align-items:center;order:1}.haelfte img{width:100%;height:auto;max-height:54px;object-fit:contain;object-position:left}.haelfte .nr{order:2;font-size:12.500px}.nr b{font-size:14px}.ruf{font-size:17px;padding:7px 10px}
 .bereiche .breite{width:100%}.bereiche a{font-size:14px;min-height:52px;padding:6px 2px}.bereiche i{display:none}.unter .breite{gap:20px}.unter a{font-size:14px}}
-@media(min-width:701px) and (max-width:960px){.kopf{gap:18px}.kopf>a img{height:62px}.kopf .tel a{font-size:20px}}
+@media(min-width:701px) and (max-width:960px){.haelfte{gap:14px}.haelfte img{height:50px}.ruf{font-size:17px;padding:4px 10px}.nr{font-size:13px}}
 .bereiche i{font-style:normal;white-space:pre}
 </style>
-<div class="oben"><div class="breite"><span>Entwurf, nicht die offizielle Website. Es wird nichts verschickt.</span><nav aria-label="Service" data-nav><a href="#start">Start</a><a href="#kontakt">Kontakt</a><a href="#mitarbeiter">Mitarbeiter</a><button id="abmelden" hidden>Abmelden</button></nav></div></div>
+<div class="oben"><div class="breite"><span><b>Andreas Stöckner, Lenggries.</b> Entwurf, nicht die offizielle Website. Es wird nichts verschickt.</span><nav aria-label="Service" data-nav><a href="#start">Start</a><a href="#kontakt">Kontakt</a><a href="#mitarbeiter">Mitarbeiter</a><button id="abmelden" hidden>Abmelden</button></nav></div></div>
 <header>
   <div class="breite kopf">
-    <a href="#taxi"><img src="logo-hell.png" width="757" height="246" alt="Taxi + Shuttle Service"></a>
-    <div class="mitte"><div class="name">Andreas Stöckner, Lenggries</div>
-      <div class="tel" id="telTaxi">Taxi, Tag und Nacht<div><a href="tel:+4980422536">08042 2536</a> oder <a href="tel:+4980424447">4447</a></div></div>
-      <div class="tel" id="telWerk" hidden><span id="telName">Werkstatt</span><div><a href="tel:+4980421593">08042 1593</a></div></div></div>
-    <a href="#werkstatt"><img src="logo-saw.png" width="700" height="254" alt="SAW Stöckner Andreas, Elektro-Mechanische-Werkstätten"></a>
+    <div class="haelfte"><a href="#taxi"><img src="logo-hell.png" width="757" height="246" alt="Taxi + Shuttle Service"></a>
+      <div class="nr"><b>Taxi</b><a class="ruf taxi" href="tel:+4980422536">08042 2536</a><br>Tag und Nacht, auch 08042 4447</div></div>
+    <div class="haelfte"><div class="nr"><b>Werkstatt</b><a class="ruf werk" href="tel:+4980421593">08042 1593</a><br>auch Hydraulik und Mietpark</div>
+      <a href="#werkstatt" class="sawlogo"><img src="logo-saw.png" width="700" height="254" alt="SAW Stöckner Andreas, Elektro-Mechanische-Werkstätten"></a></div>
   </div>
   <nav class="bereiche" aria-label="Bereiche" data-nav><div class="breite"><a href="#taxi" data-b="taxi"><span>Taxi<i> &amp; Shuttle</i></span></a><a href="#werkstatt" data-b="werkstatt">Werkstatt</a><a href="#hydraulik" data-b="hydraulik">Hydraulik</a><a href="#mietpark" data-b="mietpark">Mietpark</a></div></nav>
   <nav class="unter" id="unterTaxi" aria-label="Taxi und Shuttle" data-nav hidden><div class="breite"><a href="#taxi">Leistungen und Preise</a><a href="#krankenfahrten">Krankenfahrten</a><a href="#anfrage">Fahrt anfragen</a></div></nav>
@@ -83,10 +84,10 @@ figure{margin:0}figcaption{font-size:14px;color:var(--leise);margin-top:7px}
     <p>Bitte wählen Sie den Bereich, zu dem Sie möchten.</p>
   </div></div></div>
   <div class="breite wahl">
-    <a href="#taxi"><img src="fahrzeuge.jpg" alt="Fahrzeuge von Taxi Stöckner"><h2>Taxi &amp; Shuttle</h2><p>Taxifahrten, Krankenfahrten und Flughafentransfer, rund um die Uhr.</p><b>08042 2536</b></a>
-    <a href="#werkstatt" class="saw"><img src="werkstatt.jpg" alt="Werkstatt von Andreas Stöckner mit Schild" style="object-position:0 50%"><h2>Werkstatt</h2><p>Freier Kfz-Meisterbetrieb für alle Marken, mit HU und AU.</p><b>08042 1593</b></a>
-    <a href="#hydraulik" class="saw"><img src="hydraulik.jpg" alt="Presse für Hydraulikschläuche"><h2>Hydraulik</h2><p>Hydraulikschläuche nach Maß und Reparatur von Zylindern.</p><b>08042 1593</b></a>
-    <a href="#mietpark" class="saw"><img src="bagger.jpg" alt="Minibagger" style="object-fit:contain;padding:8px"><h2>Mietpark</h2><p>Minibagger, Radlader, Dumper und Rüttelplatte zum Mieten.</p><b>08042 1593</b></a>
+    <a href="#taxi"><img src="fahrzeuge.jpg" alt="Fahrzeuge von Taxi Stöckner"><h2>Taxi &amp; Shuttle</h2><p>Taxifahrten, Krankenfahrten und Flughafentransfer, rund um die Uhr.</p><b>Taxi 08042 2536</b></a>
+    <a href="#werkstatt" class="saw"><img src="werkstatt.jpg" alt="Werkstatt von Andreas Stöckner mit Schild" style="object-position:0 50%"><h2>Werkstatt</h2><p>Freier Kfz-Meisterbetrieb für alle Marken, mit HU und AU.</p><b>Werkstatt 08042 1593</b></a>
+    <a href="#hydraulik" class="saw"><img src="hydraulik.jpg" alt="Presse für Hydraulikschläuche"><h2>Hydraulik</h2><p>Hydraulikschläuche nach Maß und Reparatur von Zylindern.</p><b>Werkstatt 08042 1593</b></a>
+    <a href="#mietpark" class="saw"><img src="bagger.jpg" alt="Minibagger" style="object-fit:contain;padding:8px"><h2>Mietpark</h2><p>Minibagger, Radlader, Dumper und Rüttelplatte zum Mieten.</p><b>Werkstatt 08042 1593</b></a>
   </div>
   <div class="block ton"><div class="breite bildtext">
     <div>
@@ -130,7 +131,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   <h2>Unser Gebiet</h2>
   <p>Lenggries mit Wegscheid, Winkl, Fleck, Obergries, Fall und Vorderriß, außerdem Brauneck, Gaißach, Wackersberg, Jachenau, Bad Tölz, Hinterriß und Eng.</p>
 </div>
-<aside><h2>Taxi rufen</h2><p class="gross"><a href="tel:+4980422536">08042 2536</a><br><a href="tel:+4980424447">08042 4447</a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
+<aside><h2>Taxi rufen</h2><p><a class="ruf taxi" href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447"><b>08042 4447</b></a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
 
 <!-- KRANKENFAHRTEN -->
 <section class="page" id="p-krankenfahrten"><div class="breite seite"><div>
@@ -140,7 +141,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   <h2>Abrechnung mit der Krankenkasse</h2>
   <p>Wir sind Vertragspartner mehrerer Krankenkassen und rechnen nach Rücksprache direkt mit Ihrer Kasse ab. Halten Sie bitte den Transportschein Ihrer Arztpraxis bereit. Ob die Kasse die Fahrt vorher genehmigen muss, besprechen wir gern am Telefon.</p>
 </div>
-<aside><h2>Taxi rufen</h2><p class="gross"><a href="tel:+4980422536">08042 2536</a><br><a href="tel:+4980424447">08042 4447</a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
+<aside><h2>Taxi rufen</h2><p><a class="ruf taxi" href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447"><b>08042 4447</b></a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
 
 <!-- ANFRAGE -->
 <section class="page" id="p-anfrage"><div class="breite seite"><div>
@@ -159,7 +160,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   </form>
   <div id="anfrageOk" hidden><p><b>Ihre Anfrage ist gespeichert.</b> Im Entwurf erscheint sie nur im Mitarbeiterbereich dieses Browsers und wird nicht verschickt.</p><button class="btn hell" id="anfrageNeu">Weitere Anfrage</button></div>
 </div>
-<aside><h2>Taxi rufen</h2><p class="gross"><a href="tel:+4980422536">08042 2536</a><br><a href="tel:+4980424447">08042 4447</a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
+<aside><h2>Taxi rufen</h2><p><a class="ruf taxi" href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447"><b>08042 4447</b></a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
 
 <!-- WERKSTATT -->
 <section class="page" id="p-werkstatt"><div class="breite seite"><div>
@@ -168,7 +169,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   <p>Den Kfz-Meisterbetrieb von Andreas Stöckner gibt es seit 1999. Wir reparieren Autos, Motorräder, Lkw und landwirtschaftliche Zugmaschinen. Als freie Werkstatt sind wir an keinen Hersteller gebunden und besorgen Ersatzteile für alle Fabrikate.</p>
   <ul><li>Reparatur, Wartung und Inspektion</li><li>HU und AU: Montag, Mittwoch und Freitag ab 13 Uhr</li><li>Fehlerdiagnose</li><li>Bremsen, Stoßdämpfer, Fahrwerk und Auspuff</li><li>Reifen und Felgen in allen Größen</li><li>Klimaanlagen und Standheizungen</li><li>Unfallinstandsetzung und Autoglas</li><li>Ölwechsel</li><li>Zulassung von Neuwagen</li></ul>
 </div>
-<aside><h2>Werkstatt</h2><p class="gross"><a href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
+<aside><h2>Werkstatt</h2><p><a class="ruf werk" href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
 
 <!-- HYDRAULIK -->
 <section class="page" id="p-hydraulik"><div class="breite seite"><div>
@@ -177,7 +178,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   <ul><li>Hydraulikschläuche nach Maß</li><li>Verpressen von Hydraulikschläuchen</li><li>Reparatur von Schläuchen für Hochdruckreiniger</li><li>Reparatur und Abdichtung von Hydraulikzylindern</li><li>Dichtungssätze, etwa für Hydraulikzylinder oder den Interkrenn IK2500</li></ul>
   <figure><img src="hydraulik.jpg" width="457" height="305" alt="Presse für Hydraulikschläuche in der Werkstatt"><figcaption>Unsere Schlauchpresse</figcaption></figure>
 </div>
-<aside><h2>Hydraulikservice</h2><p class="gross"><a href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:hydraulik@kfz-stoeckner.go1a.de">hydraulik@kfz-stoeckner.go1a.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
+<aside><h2>Hydraulikservice</h2><p><a class="ruf werk" href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:hydraulik@kfz-stoeckner.go1a.de">hydraulik@kfz-stoeckner.go1a.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
 
 <!-- MIETPARK -->
 <section class="page" id="p-mietpark"><div class="breite seite"><div>
@@ -187,12 +188,12 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   <p>Preise und freie Termine erfahren Sie am Telefon.</p>
   <img src="bagger.jpg" width="860" height="560" alt="Minibagger von New Holland" style="max-width:min(100%,520px)">
 </div>
-<aside><h2>Mietpark</h2><p class="gross"><a href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
+<aside><h2>Mietpark</h2><p><a class="ruf werk" href="tel:+4980421593">08042 1593</a></p><p>Mobil <a href="tel:+491713229257">0171 3229257</a><br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und<br>13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p><p>Scharfreiterstraße 38<br>83661 Lenggries</p></aside></div></section>
 
 <!-- KONTAKT -->
 <section class="page" id="p-kontakt"><div class="breite" style="padding:44px 0 60px"><h1>Kontakt</h1><div class="drei" style="margin-top:22px">
-  <div><h2>Taxi und Shuttle</h2><p>Telefon <a href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447">08042 4447</a><br>Fax 08042 4490<br><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p><p>Rund um die Uhr</p></div>
-  <div><h2>Werkstatt, Hydraulik, Mietpark</h2><p>Telefon <a href="tel:+4980421593">08042 1593</a><br>Mobil <a href="tel:+491713229257">0171 3229257</a><br>Fax 08042 98243<br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und 13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p></div>
+  <div><h2>Taxi und Shuttle</h2><p><a class="ruf taxi" href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447">08042 4447</a><br>Fax 08042 4490<br><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p><p>Rund um die Uhr</p></div>
+  <div><h2>Werkstatt, Hydraulik, Mietpark</h2><p><a class="ruf werk" href="tel:+4980421593">08042 1593</a><br>Mobil <a href="tel:+491713229257">0171 3229257</a><br>Fax 08042 98243<br><a href="mailto:service@kfz-stoeckner.de">service@kfz-stoeckner.de</a></p><p>Mo–Fr 7:30–12:00 und 13:00–18:00 Uhr<br>Sa 7:30–15:00 Uhr</p></div>
   <div><h2>Adresse</h2><p>Andreas Stöckner<br>Scharfreiterstraße 38<br>83661 Lenggries</p><p><a href="https://www.openstreetmap.org/search?query=Scharfreiterstra%C3%9Fe%2038%2C%2083661%20Lenggries" target="_blank" rel="noopener">Auf der Karte ansehen</a></p></div>
 </div></div></section>
 
@@ -235,38 +236,56 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
 .fahrt strong{display:block;overflow-wrap:anywhere}
 .text{background:none;border:0;padding:0;min-height:44px;font:15px "Open Sans",Arial,sans-serif;text-decoration:underline;color:var(--text);cursor:pointer}.text:disabled{color:#77705f;text-decoration:none;cursor:default}
 @media(max-width:700px){.fahrt{grid-template-columns:minmax(0,1fr);gap:8px}}
-.leiste{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.scroll{overflow-x:auto}.rv th,.rv td{padding:8px;text-align:left;border-bottom:1px solid var(--linie)}.rv .c{text-align:center}.rv input[type=checkbox]{width:20px;height:20px;accent-color:#222}.rv select{min-width:150px}.rv .name{min-width:130px;font-weight:600}
-#werkzeugRahmen{display:block;width:100%;height:80vh;border:1px solid var(--linie);background:#fff}
+.rv td .text{margin-right:14px}.leiste{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.scroll{overflow-x:auto}.rv th,.rv td{padding:8px;text-align:left;border-bottom:1px solid var(--linie)}.rv .c{text-align:center}.rv input[type=checkbox]{width:20px;height:20px;accent-color:#222}.rv select{min-width:150px}.rv .name{min-width:130px;font-weight:600}
+#werkzeugRahmen{display:block;width:100%;height:80vh;border:0;background:#fff}
 </style>
 <!-- MITARBEITERBEREICH -->
 <section class="page" id="p-mitarbeiter"><div class="breite intern"><h1>Mitarbeiterbereich</h1>
   <div id="vLogin" class="zwei">
     <div class="panel"><h2>Anmelden</h2>
-      <p class="demo"><b>Demo-Zugänge:</b> <code>demo</code> (Administrator) oder <code>fahrer</code> (Fahrer), Passwort jeweils <code>demo1234</code></p>
+      <p class="demo"><b>Demo-Zugänge:</b> <code>demo</code> (Administrator), <code>leitung</code> (Leitende Mitarbeiter), <code>fahrer</code> (Fahrer). Passwort jeweils <code>demo1234</code></p>
       <form id="loginForm">
         <div class="feld"><label for="lName">Name</label><input id="lName" autocomplete="username" autocapitalize="none" required></div>
         <div class="feld"><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+        <label class="haken" style="margin-bottom:10px"><input type="checkbox" id="lBleiben">Auf diesem Gerät angemeldet bleiben</label>
         <button class="btn">Anmelden</button><div class="err" id="lErr" role="alert"></div>
       </form>
     </div>
-    <div><p>Hier bearbeiten Mitarbeiter die Fahrtanfragen von der Website. Weitere Werkzeuge kommen später dazu. Jeder sieht nur, was für seine Rolle freigegeben ist.</p></div>
+    <div><h2>Was hier zu finden ist</h2><ul><li><b>Fahrtanfragen:</b> Anfragen von der Website annehmen oder absagen</li><li><b>Angenommene Fahrten:</b> Übersicht für die Fahrer</li><li><b>Barumsatzlisten und HPT-Fahrtenliste:</b> für leitende Mitarbeiter</li><li><b>Benutzer und Rollen:</b> Zugänge und Rechte verwalten</li></ul><p>Jeder sieht nur, was für seine Rolle freigegeben ist.</p></div>
+  </div>
+
+  <div id="vPasswort" hidden>
+    <div class="panel" style="max-width:480px"><h2>Eigenes Passwort festlegen</h2>
+      <p id="pwText"></p>
+      <form id="pwForm">
+        <div class="feld"><label for="pwNeu1">Neues Passwort</label><input id="pwNeu1" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="feld"><label for="pwNeu2">Neues Passwort wiederholen</label><input id="pwNeu2" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn">Passwort speichern</button> <button type="button" class="btn hell" id="pwAbbruch">Abbrechen</button><div class="err" id="pwErr" role="alert"></div>
+      </form></div>
   </div>
 
   <div id="vDash" hidden>
     <p>Angemeldet als <b id="dName"></b> (<span id="dRolle"></span>)</p>
     <div class="tiles" id="kacheln"></div>
+    <p><button class="text" id="pwAendern">Mein Passwort ändern</button> <span class="ok" id="dMsg" role="status"></span></p>
   </div>
 
   <div id="vWerkzeug" hidden>
     <div class="leiste"><button class="btn hell" id="zurueck">Zurück zur Übersicht</button></div>
     <div id="w-anfragen" hidden><div class="panel"><h2>Fahrtanfragen</h2><div class="chips" id="fFilter"></div><div id="fListe"></div><p class="leise" style="margin-top:14px">Einträge mit „Beispiel“ sind erfunden.</p></div></div>
+    <div id="w-fahrten" hidden><div class="panel"><h2>Angenommene Fahrten</h2><div id="faListe"></div></div></div>
+    <div id="w-vorbereitet" hidden><div class="panel"><h2 id="vbTitel"></h2><p>Dieses Werkzeug ist schon als Bereich angelegt und wird noch eingefügt.</p></div></div>
     <div id="w-benutzer" hidden>
       <div class="panel demo"><b>Stand Entwurf:</b> Benutzer und Rollen werden nur in diesem Browser gespeichert. Das ist noch kein echter Schutz. Für den Betrieb braucht der Bereich eine Anmeldung über den Server.</div>
       <div class="panel"><h2>Rollen und Rechte</h2><div class="scroll"><table class="rv" id="rvRollen"></table></div>
-        <form id="rvRolleForm" class="leiste rv" style="margin-top:14px"><input id="rvRolleName" aria-label="Name der neuen Rolle" placeholder="Neue Rolle, z. B. Buchhaltung" maxlength="40" required style="flex:1 1 220px;width:auto"><button class="btn hell">Rolle anlegen</button></form></div>
+        <form id="rvRolleForm" class="leiste rv" style="margin-top:14px"><input id="rvRolleName" aria-label="Name der neuen Rolle" placeholder="Neue Rolle, z. B. Buchhaltung" maxlength="40" required style="flex:1 1 220px;width:auto"><button class="btn hell">Rolle anlegen</button></form>
+        <p class="leise">Den Namen einer Rolle können Sie direkt in der Tabelle ändern. „Administrator“ hat immer alle Rechte.</p></div>
       <div class="panel"><h2>Benutzer</h2><div class="scroll"><table class="rv" id="rvUser"></table></div>
-        <form id="rvUserForm" style="margin-top:16px"><div class="reihe"><div class="feld"><label for="nuName">Name</label><input id="nuName" maxlength="40" autocomplete="off" required></div><div class="feld"><label for="nuPass">Passwort (mind. 8 Zeichen)</label><input id="nuPass" type="password" minlength="8" autocomplete="new-password" required></div><div class="feld"><label for="nuRolle">Rolle</label><select id="nuRolle"></select></div></div><button class="btn hell">Benutzer anlegen</button></form>
-        <div class="err" id="rvMsg" role="status"></div></div>
+        <form id="rvUserForm" style="margin-top:16px"><div class="reihe"><div class="feld"><label for="nuName">Name</label><input id="nuName" maxlength="40" autocomplete="off" required></div><div class="feld"><label for="nuRolle">Rolle</label><select id="nuRolle"></select></div></div><button class="btn hell">Benutzer anlegen</button></form>
+        <p class="leise" style="margin-top:12px">Neue Benutzer bekommen ein Einmal-Passwort. Bei der ersten Anmeldung legen sie ihr eigenes fest.</p>
+        <div class="demo" id="rvEinmal" hidden></div>
+        <div class="err" id="rvMsg" role="status"></div>
+        <button class="text" id="rvReset">Auf Ausgangszustand zurücksetzen</button></div>
     </div>
     <iframe id="werkzeugRahmen" title="Werkzeug" hidden></iframe>
   </div>
@@ -274,10 +293,10 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
 </main>
 <style>
 footer{background:var(--elfenbein);border-top:1px solid var(--linie);font-size:14px;padding:26px 0 30px}footer .breite{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}footer a{display:inline-block;margin-left:16px}footer a:first-child{margin-left:0}
-.rufleiste{display:none}@media(max-width:700px){.rufleiste{display:flex;position:sticky;bottom:0;z-index:30;gap:10px;padding:9px 20px;background:#fff;border-top:1px solid var(--linie)}.rufleiste .btn{flex:1;text-align:center;padding-inline:8px}}
+.rufleiste{display:none}@media(max-width:700px){.rufleiste{display:flex;position:sticky;bottom:0;z-index:30;gap:10px;padding:9px 20px;background:#fff;border-top:1px solid var(--linie)}.rufleiste>*{flex:1;text-align:center;padding:5px 8px!important;margin:0!important;font-size:17px!important}.rufleiste small{display:block;font-size:12px;font-weight:400;line-height:1.2}.rufleiste .btn{display:flex;align-items:center;justify-content:center}}
 </style>
 <footer><div class="breite"><span>Andreas Stöckner, Scharfreiterstraße 38, 83661 Lenggries</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span></div></footer>
-<div class="rufleiste" id="rufleiste"><a class="btn" id="rufNr" href="tel:+4980422536">08042 2536</a><a class="btn hell" id="rufAnfrage" href="#anfrage">Fahrt anfragen</a></div>
+<div class="rufleiste" id="rufleiste"><a class="ruf taxi" id="rufTaxi" href="tel:+4980422536"><small>Taxi</small>08042 2536</a><a class="ruf werk" id="rufWerk" href="tel:+4980421593" hidden><small>Werkstatt</small>08042 1593</a><a class="btn hell" id="rufAnfrage" href="#anfrage" hidden>Fahrt anfragen</a></div>
 
 <script>
 {
@@ -286,18 +305,23 @@ footer{background:var(--elfenbein);border-top:1px solid var(--linie);font-size:1
    datei: HTML-Datei des Werkzeugs, wird im Mitarbeiterbereich geöffnet
    Beispiel: { id:'dienstplan', name:'Dienstplan', text:'Wer fährt wann', datei:'dienstplan.html' } */
 const WERKZEUGE = [
-  { id:'anfragen', name:'Fahrtanfragen', text:'Anfragen von der Website bearbeiten' },
+  { id:'anfragen', name:'Fahrtanfragen', text:'Anfragen von der Website annehmen oder absagen' },
+  { id:'fahrten', name:'Angenommene Fahrten', text:'Wer wann und wo abgeholt wird' },
+  { id:'barumsatz', name:'Barumsatzlisten', text:'Barumsatzlisten und HPT-Fahrtenliste', datei:'barumsatz.html' },
   { id:'benutzer', name:'Benutzer und Rollen', text:'Zugänge und Rechte verwalten' }
 ];
 const STANDARD = {
+  version:2,
   rollen:[
     { id:'admin', name:'Administrator', rechte:[], fest:true },
-    { id:'zentrale', name:'Zentrale', rechte:['anfragen'] },
-    { id:'fahrer', name:'Fahrer', rechte:['anfragen'] },
+    { id:'leitung', name:'Leitende Mitarbeiter', rechte:['anfragen', 'fahrten', 'barumsatz'] },
+    { id:'zentrale', name:'Taxizentrale', rechte:['anfragen', 'fahrten'] },
+    { id:'fahrer', name:'Fahrer', rechte:['fahrten'] },
     { id:'werkstatt', name:'Werkstatt', rechte:[] }
   ],
   benutzer:[
     { name:'demo', rolle:'admin', aktiv:true, hash:'9185c0cfbd525ad35e14fa04b4f51b26105f193c128a6981f883173658c0ba94' },
+    { name:'leitung', rolle:'leitung', aktiv:true, hash:'9d948352fc6fec445e8b0ad5f3d17ffc36734ee38be76bc686a784842cb64aeb' },
     { name:'fahrer', rolle:'fahrer', aktiv:true, hash:'60bf62dc086906b267b865faf864bb50a9c1cec62d24d27344ee7113486ff1e4' }
   ]
 };
@@ -314,9 +338,8 @@ const zeige = () => {
   document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
   const bereichVon = { taxi:'taxi', krankenfahrten:'taxi', anfrage:'taxi', werkstatt:'werkstatt', hydraulik:'hydraulik', mietpark:'mietpark' }[p], werk = !!bereichVon && bereichVon !== 'taxi';
   document.body.dataset.farbe = werk ? 'saw' : 'taxi'; document.querySelector('meta[name=theme-color]').content = werk ? '#003a80' : '#ffd500';
-  $('unterTaxi').hidden = bereichVon !== 'taxi'; $('telTaxi').hidden = werk; $('telWerk').hidden = !werk;
-  if (werk) $('telName').textContent = { werkstatt:'Werkstatt', hydraulik:'Hydraulikservice', mietpark:'Mietpark' }[bereichVon];
-  $('rufNr').textContent = werk ? '08042 1593' : '08042 2536'; $('rufNr').href = werk ? 'tel:+4980421593' : 'tel:+4980422536'; $('rufAnfrage').hidden = werk;
+  $('unterTaxi').hidden = bereichVon !== 'taxi';
+  $('rufTaxi').hidden = werk; $('rufWerk').hidden = !werk && p !== 'start' && p !== 'kontakt'; $('rufAnfrage').hidden = bereichVon !== 'taxi';
   document.querySelectorAll('[data-nav] a').forEach(a => { const an = a.dataset.b ? a.dataset.b === bereichVon : a.hash === '#' + p; a.classList.toggle('on', an); an ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   $('rufleiste').hidden = p === 'mitarbeiter';
   if (p === 'mitarbeiter') bereich();
@@ -343,14 +366,19 @@ let anfragen = lesen(F_KEY, null) || [
 ];
 let filter = 'offen';
 const fPasst = a => filter === 'alle' || (filter === 'offen' ? a.status === 'neu' || a.status === 'angenommen' : a.status === filter);
+const fWann = a => { const d = new Date(a.tag + 'T12:00'); return `<div class="wann">${esc(a.zeit)}<small>${isNaN(d) ? esc(a.tag) : d.toLocaleDateString('de-DE', { weekday:'short', day:'numeric', month:'short' })}</small></div>`; };
+const fText = a => `<div><strong>${esc(a.von)} → ${esc(a.nach)}</strong>${esc(a.art)}, ${esc(a.pers)} ${+a.pers === 1 ? 'Person' : 'Personen'}${a.rueck ? ', mit Rückfahrt' : ''}${a.rolli ? ', <b>Rollstuhlbus</b>' : ''}<br>${esc(a.name)}, <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g, ''))}">${esc(a.tel)}</a>${a.text ? '<br><span class="leise">' + esc(a.text) + '</span>' : ''}${a.bsp ? '<br><span class="leise">Beispiel</span>' : ''}</div>`;
 const fZeichnen = () => {
   $('fFilter').innerHTML = [['offen', 'Offen'], ['erledigt', 'Erledigt'], ['abgesagt', 'Abgesagt'], ['alle', 'Alle']].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? 'on' : ''}" aria-pressed="${k === filter}">${n}</button>`).join('');
   const l = anfragen.filter(fPasst).sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
-  $('fListe').innerHTML = l.map(a => { const d = new Date(a.tag + 'T12:00');
-    return `<div class="fahrt ${a.status === 'neu' ? 'neu' : ''}"><div class="wann">${esc(a.zeit)}<small>${isNaN(d) ? esc(a.tag) : d.toLocaleDateString('de-DE', { weekday:'short', day:'numeric', month:'short' })}</small></div>
-    <div><strong>${esc(a.von)} → ${esc(a.nach)}</strong>${esc(a.art)}, ${esc(a.pers)} ${+a.pers === 1 ? 'Person' : 'Personen'}${a.rueck ? ', mit Rückfahrt' : ''}${a.rolli ? ', <b>Rollstuhlbus</b>' : ''}<br>${esc(a.name)}, <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g, ''))}">${esc(a.tel)}</a>${a.text ? '<br><span class="leise">' + esc(a.text) + '</span>' : ''}${a.bsp ? '<br><span class="leise">Beispiel</span>' : ''}</div>
-    <div><select data-st="${esc(a.id)}" aria-label="Status für ${esc(a.name)}">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}"${k === a.status ? ' selected' : ''}>${n}</option>`).join('')}</select><button class="text" data-weg="${esc(a.id)}">Löschen</button></div></div>`; }).join('') || '<p>Keine Anfragen in dieser Ansicht.</p>';
+  $('fListe').innerHTML = l.map(a => `<div class="fahrt ${a.status === 'neu' ? 'neu' : ''}">${fWann(a)}${fText(a)}
+    <div><select data-st="${esc(a.id)}" aria-label="Status für ${esc(a.name)}">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}"${k === a.status ? ' selected' : ''}>${n}</option>`).join('')}</select><button class="text" data-weg="${esc(a.id)}">Löschen</button></div></div>`).join('') || '<p>Keine Anfragen in dieser Ansicht.</p>';
 };
+const faZeichnen = () => {
+  const l = anfragen.filter(a => a.status === 'angenommen').sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
+  $('faListe').innerHTML = l.map(a => `<div class="fahrt">${fWann(a)}${fText(a)}<div><button class="btn hell" data-fertig="${esc(a.id)}">Erledigt</button></div></div>`).join('') || '<p>Zurzeit sind keine Fahrten angenommen.</p>';
+};
+$('faListe').addEventListener('click', e => { const a = anfragen.find(x => x.id === e.target.dataset.fertig); if (a) { a.status = 'erledigt'; merken(F_KEY, anfragen); faZeichnen(); } });
 $('fFilter').addEventListener('click', e => { if (e.target.dataset.f) { filter = e.target.dataset.f; fZeichnen(); } });
 $('fListe').addEventListener('change', e => { const a = anfragen.find(x => x.id === e.target.dataset.st); if (a) { a.status = e.target.value; merken(F_KEY, anfragen); fZeichnen(); } });
 $('fListe').addEventListener('click', e => { const b = e.target, id = b.dataset.weg; if (!id) return;
@@ -364,29 +392,46 @@ $('anfrageNeu').addEventListener('click', () => { $('anfrageForm').hidden = fals
 
 /* ---------- Anmeldung, Rollen, Kacheln ---------- */
 const C_KEY = 'stoeckner-benutzer', S_KEY = 'stoeckner-sitzung';
-let cfg = lesen(C_KEY, null) || structuredClone(STANDARD), ich = lesen(S_KEY, null, 'sessionStorage'), offen = null;
+let cfg = lesen(C_KEY, null) || structuredClone(STANDARD), offen = null, pwOffen = false;
+let ich = lesen(S_KEY, null, 'sessionStorage') || lesen(S_KEY, null);
+if (cfg.version !== 2) { /* ältere Speicherstände: neue Standardrollen übernehmen, eigene Rollen und Benutzer behalten */
+  const da = id => STANDARD.rollen.some(r => r.id === id), alt = structuredClone(cfg);
+  cfg = structuredClone(STANDARD); cfg.rollen.push(...alt.rollen.filter(r => !da(r.id)));
+  cfg.benutzer = [...alt.benutzer, ...cfg.benutzer.filter(u => !alt.benutzer.some(x => x.name.toLowerCase() === u.name))];
+}
 const benutzer = () => cfg.benutzer.find(u => u.name === ich && u.aktiv), rolle = id => cfg.rollen.find(r => r.id === id);
-const darf = id => { const r = rolle(benutzer()?.rolle); return !!r && (r.fest || r.rechte.includes(id)); };
+const darf = id => { const u = benutzer(), r = rolle(u?.rolle); return !!r && !u.einmal && (r.fest || r.rechte.includes(id)); };
 function bereich() {
-  const u = benutzer(); if (!u) offen = null; if (offen && !darf(offen)) offen = null;
-  $('vLogin').hidden = !!u; $('abmelden').hidden = !u; $('vDash').hidden = !u || !!offen; $('vWerkzeug').hidden = !offen;
+  const u = benutzer(); if (!u) { offen = null; pwOffen = false; } if (offen && !darf(offen)) offen = null;
+  const pw = !!u && (!!u.einmal || pwOffen);
+  $('vLogin').hidden = !!u; $('abmelden').hidden = !u; $('vPasswort').hidden = !pw; $('vDash').hidden = !u || pw || !!offen; $('vWerkzeug').hidden = pw || !offen;
   if (!u) return;
+  if (pw) { $('pwText').textContent = u.einmal ? 'Sie haben sich mit einem Einmal-Passwort angemeldet. Bitte legen Sie jetzt Ihr eigenes Passwort mit mindestens 8 Zeichen fest.' : 'Das neue Passwort braucht mindestens 8 Zeichen.'; $('pwAbbruch').hidden = !!u.einmal; return; }
   $('dName').textContent = u.name; $('dRolle').textContent = rolle(u.rolle)?.name || 'Mitarbeiter';
-  const neu = anfragen.filter(a => a.status === 'neu').length, l = WERKZEUGE.filter(w => darf(w.id));
-  $('kacheln').innerHTML = l.map(w => `<button class="tile" data-w="${esc(w.id)}"><b>${esc(w.name)}</b>${esc(w.text)}${w.id === 'anfragen' && neu ? `<em>${neu} neu</em>` : ''}</button>`).join('') || '<p>Für diese Rolle ist noch kein Werkzeug freigegeben.</p>';
+  const zahl = { anfragen:[anfragen.filter(a => a.status === 'neu').length, 'neu'], fahrten:[anfragen.filter(a => a.status === 'angenommen').length, 'offen'] };
+  $('kacheln').innerHTML = WERKZEUGE.filter(w => darf(w.id)).map(w => `<button class="tile" data-w="${esc(w.id)}"><b>${esc(w.name)}</b>${esc(w.text)}${zahl[w.id]?.[0] ? `<em>${zahl[w.id].join(' ')}</em>` : ''}${w.datei === '' ? '<em>In Vorbereitung</em>' : ''}</button>`).join('') || '<p>Für diese Rolle ist noch kein Werkzeug freigegeben.</p>';
   if (!offen) return;
   const w = WERKZEUGE.find(x => x.id === offen);
-  $('w-anfragen').hidden = offen !== 'anfragen'; $('w-benutzer').hidden = offen !== 'benutzer'; $('werkzeugRahmen').hidden = !w.datei;
-  if (w.datei) { if ($('werkzeugRahmen').getAttribute('src') !== w.datei) $('werkzeugRahmen').src = w.datei; }
-  else if (offen === 'anfragen') fZeichnen(); else rvZeichnen();
+  for (const i of ['anfragen', 'fahrten', 'benutzer']) $('w-' + i).hidden = offen !== i;
+  $('w-vorbereitet').hidden = w.datei !== ''; $('vbTitel').textContent = w.name; $('werkzeugRahmen').hidden = !w.datei;
+  if (w.datei) { if ($('werkzeugRahmen').getAttribute('src') !== w.datei) $('werkzeugRahmen').src = w.datei; $('werkzeugRahmen').title = w.name; }
+  else if (offen === 'anfragen') fZeichnen(); else if (offen === 'fahrten') faZeichnen(); else if (offen === 'benutzer') rvZeichnen();
 }
-$('kacheln').addEventListener('click', e => { const k = e.target.closest('[data-w]'); if (k) { offen = k.dataset.w; bereich(); scrollTo(0, 0); } });
+$('kacheln').addEventListener('click', e => { const k = e.target.closest('[data-w]'); if (k) { offen = k.dataset.w; $('dMsg').textContent = ''; $('rvEinmal').hidden = true; $('rvMsg').textContent = ''; bereich(); scrollTo(0, 0); } });
+/* Rahmen so hoch wie das Werkzeug, damit nur die Seite scrollt */
+$('werkzeugRahmen').addEventListener('load', () => { try { const f = $('werkzeugRahmen'), d = f.contentDocument, h = () => { if (d.body?.offsetHeight) f.style.height = Math.max(600, d.body.offsetHeight + 24) + 'px'; }; new ResizeObserver(h).observe(d.body); h(); } catch { } });
 $('zurueck').addEventListener('click', () => { offen = null; bereich(); });
-$('abmelden').addEventListener('click', () => { ich = null; offen = null; merken(S_KEY, null, 'sessionStorage'); bereich(); location.hash = 'mitarbeiter'; });
+$('abmelden').addEventListener('click', () => { ich = null; merken(S_KEY, null, 'sessionStorage'); merken(S_KEY, null); $('werkzeugRahmen').removeAttribute('src'); $('dMsg').textContent = ''; bereich(); location.hash = 'mitarbeiter'; });
 $('loginForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('lName').value.trim().toLowerCase(), h = await hash(n + '|' + $('lPass').value);
   const u = cfg.benutzer.find(x => x.name.toLowerCase() === n && x.hash === h); $('lPass').value = '';
   if (!u || !u.aktiv) { $('lErr').textContent = u ? 'Dieser Zugang ist gesperrt.' : 'Name oder Passwort stimmt nicht.'; return; }
-  $('lErr').textContent = ''; ich = u.name; merken(S_KEY, ich, 'sessionStorage'); bereich(); });
+  $('lErr').textContent = ''; ich = u.name; merken(S_KEY, ich, 'sessionStorage'); if ($('lBleiben').checked) merken(S_KEY, ich); bereich(); });
+$('pwAendern').addEventListener('click', () => { pwOffen = true; $('dMsg').textContent = ''; $('pwErr').textContent = ''; bereich(); });
+$('pwAbbruch').addEventListener('click', () => { pwOffen = false; $('pwForm').reset(); bereich(); });
+$('pwForm').addEventListener('submit', async e => { e.preventDefault(); const u = benutzer(), p = $('pwNeu1').value;
+  if (p !== $('pwNeu2').value) { $('pwErr').textContent = 'Die beiden Passwörter sind verschieden.'; return; }
+  const h = await hash(u.name.toLowerCase() + '|' + p); if (h === u.hash) { $('pwErr').textContent = 'Bitte ein anderes Passwort als das bisherige wählen.'; return; }
+  u.hash = h; delete u.einmal; pwOffen = false; e.target.reset(); $('pwErr').textContent = ''; const ok = merken(C_KEY, cfg); bereich(); $('dMsg').textContent = ok ? 'Passwort gespeichert.' : 'Der Browser erlaubt hier kein Speichern.'; });
 
 /* ---------- Benutzer und Rollen ---------- */
 const melde = (t, ok) => { $('rvMsg').textContent = t; $('rvMsg').classList.toggle('ok', !!ok); };
@@ -394,27 +439,33 @@ const sichern = t => { const ok = merken(C_KEY, cfg); melde(ok ? t : 'Der Browse
 const adminBleibt = l => l.some(u => u.aktiv && u.rolle === 'admin');
 function rvZeichnen() {
   $('rvRollen').innerHTML = '<thead><tr><th>Rolle</th>' + WERKZEUGE.map(w => `<th class="c">${esc(w.name)}</th>`).join('') + '<th></th></tr></thead><tbody>' + cfg.rollen.map(r => { const n = cfg.benutzer.filter(u => u.rolle === r.id).length;
-    return `<tr><td class="name">${esc(r.name)}</td>` + WERKZEUGE.map(w => `<td class="c"><input type="checkbox" data-r="${esc(r.id)}" data-w="${esc(w.id)}" aria-label="${esc(r.name + ': ' + w.name)}"${r.fest || r.rechte.includes(w.id) ? ' checked' : ''}${r.fest ? ' disabled' : ''}></td>`).join('') + `<td>${r.fest ? '' : `<button class="text" data-rweg="${esc(r.id)}"${n ? ' disabled' : ''}>${n ? 'In Benutzung' : 'Löschen'}</button>`}</td></tr>`; }).join('') + '</tbody>';
+    return `<tr><td class="name">${r.fest ? esc(r.name) : `<input data-rn="${esc(r.id)}" value="${esc(r.name)}" maxlength="40" aria-label="Name der Rolle">`}</td>` + WERKZEUGE.map(w => `<td class="c"><input type="checkbox" data-r="${esc(r.id)}" data-w="${esc(w.id)}" aria-label="${esc(r.name + ': ' + w.name)}"${r.fest || r.rechte.includes(w.id) ? ' checked' : ''}${r.fest ? ' disabled' : ''}></td>`).join('') + `<td>${r.fest ? '' : `<button class="text" data-rweg="${esc(r.id)}"${n ? ' disabled' : ''}>${n ? 'In Benutzung' : 'Löschen'}</button>`}</td></tr>`; }).join('') + '</tbody>';
   const opt = s => cfg.rollen.map(r => `<option value="${esc(r.id)}"${r.id === s ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
-  $('rvUser').innerHTML = '<thead><tr><th>Name</th><th>Rolle</th><th class="c">Aktiv</th><th></th></tr></thead><tbody>' + cfg.benutzer.map((u, i) => `<tr><td class="name">${esc(u.name)}</td><td><select data-ur="${i}" aria-label="Rolle von ${esc(u.name)}">${opt(u.rolle)}</select></td><td class="c"><input type="checkbox" data-ua="${i}" aria-label="${esc(u.name)} aktiv"${u.aktiv ? ' checked' : ''}></td><td><button class="text" data-uweg="${i}">Löschen</button></td></tr>`).join('') + '</tbody>';
+  $('rvUser').innerHTML = '<thead><tr><th>Name</th><th>Rolle</th><th class="c">Aktiv</th><th></th></tr></thead><tbody>' + cfg.benutzer.map((u, i) => `<tr><td class="name">${esc(u.name)}${u.einmal ? '<br><span class="leise">Einmal-Passwort</span>' : ''}</td><td><select data-ur="${i}" aria-label="Rolle von ${esc(u.name)}">${opt(u.rolle)}</select></td><td class="c"><input type="checkbox" data-ua="${i}" aria-label="${esc(u.name)} aktiv"${u.aktiv ? ' checked' : ''}></td><td><button class="text" data-upw="${i}">Neues Einmal-Passwort</button><button class="text" data-uweg="${i}">Löschen</button></td></tr>`).join('') + '</tbody>';
   const v = $('nuRolle').value; $('nuRolle').innerHTML = opt(v || 'fahrer');
 }
 $('w-benutzer').addEventListener('change', e => { const d = e.target.dataset;
   if (d.r) { const r = rolle(d.r); r.rechte = r.rechte.filter(x => x !== d.w); if (e.target.checked) r.rechte.push(d.w); return sichern('Rechte gespeichert.'); }
+  if (d.rn) { const n = e.target.value.trim(); if (!n) return rvZeichnen(); rolle(d.rn).name = n; return sichern('Rolle umbenannt.'); }
   const i = d.ur ?? d.ua; if (i === undefined) return;
   const l = structuredClone(cfg.benutzer); d.ur !== undefined ? l[i].rolle = e.target.value : l[i].aktiv = e.target.checked;
   if (!adminBleibt(l)) { rvZeichnen(); return melde('Ein aktiver Administrator muss bleiben.'); }
   cfg.benutzer = l; sichern('Benutzer gespeichert.'); });
-$('w-benutzer').addEventListener('click', e => { const b = e.target, d = b.dataset; if (d.rweg === undefined && d.uweg === undefined) return;
+const einmal = async u => { const z = 'abcdefghkmnpqrstuvwxyz23456789', t = [...crypto.getRandomValues(new Uint8Array(10))].map(x => z[x % z.length]).join('');
+  u.hash = await hash(u.name.toLowerCase() + '|' + t); u.einmal = true; $('rvEinmal').hidden = false; $('rvEinmal').innerHTML = `Einmal-Passwort für <b>${esc(u.name)}</b>: <code>${t}</code><br>Bitte jetzt weitergeben, es wird nur einmal angezeigt.`; };
+$('w-benutzer').addEventListener('click', async e => { const b = e.target, d = b.dataset;
+  if (d.upw !== undefined) { const u = cfg.benutzer[+d.upw]; if (u.name === ich) return melde('Das eigene Passwort ändern Sie in der Übersicht.'); if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich neu vergeben?'; return; } await einmal(u); return sichern('Altes Passwort ist ungültig.'); }
+  if (b.id === 'rvReset') { if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich alles zurücksetzen?'; return; } delete d.sicher; b.textContent = 'Auf Ausgangszustand zurücksetzen'; cfg = structuredClone(STANDARD); $('rvEinmal').hidden = true; return sichern('Rollen und Benutzer sind zurückgesetzt.'); }
+  if (d.rweg === undefined && d.uweg === undefined) return;
   if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich löschen?'; return; }
   if (d.rweg) { cfg.rollen = cfg.rollen.filter(r => r.id !== d.rweg); return sichern('Rolle gelöscht.'); }
   const l = cfg.benutzer.filter((u, i) => i !== +d.uweg); if (!adminBleibt(l)) { rvZeichnen(); return melde('Ein aktiver Administrator muss bleiben.'); }
   cfg.benutzer = l; sichern('Benutzer gelöscht.'); });
 $('rvRolleForm').addEventListener('submit', e => { e.preventDefault(); const n = $('rvRolleName').value.trim(); if (!n) return;
   cfg.rollen.push({ id:'r' + Date.now(), name:n, rechte:[] }); e.target.reset(); sichern('Rolle angelegt.'); });
-$('rvUserForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('nuName').value.trim(), p = $('nuPass').value; if (!n) return;
+$('rvUserForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('nuName').value.trim(); if (!n) return;
   if (cfg.benutzer.some(u => u.name.toLowerCase() === n.toLowerCase())) return melde('Diesen Namen gibt es schon.');
-  cfg.benutzer.push({ name:n, rolle:$('nuRolle').value, aktiv:true, hash:await hash(n.toLowerCase() + '|' + p) }); $('nuName').value = $('nuPass').value = ''; sichern('Benutzer angelegt.'); });
+  const u = { name:n, rolle:$('nuRolle').value, aktiv:true }; await einmal(u); cfg.benutzer.push(u); $('nuName').value = ''; sichern('Benutzer angelegt.'); });
 
 preis(); zeige();
 }
