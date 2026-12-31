@@ -49,7 +49,7 @@ body[data-farbe=saw] .bereiche a.on{box-shadow:inset 0 5px #d6007a}body[data-far
 @media(min-width:701px) and (max-width:960px){.haelfte{gap:14px}.haelfte img{height:50px}.ruf{font-size:17px;padding:4px 10px}.nr{font-size:13px}}
 .bereiche i{font-style:normal;white-space:pre}
 </style>
-<div class="oben"><div class="breite"><span><b>Andreas Stöckner, Lenggries.</b> Entwurf, nicht die offizielle Website. Es wird nichts verschickt.</span><nav aria-label="Service" data-nav><a href="#start">Start</a><a href="#kontakt">Kontakt</a><a href="#mitarbeiter">Mitarbeiter</a><button id="abmelden" hidden>Abmelden</button></nav></div></div>
+<div class="oben"><div class="breite"><span><b>Andreas Stöckner, Lenggries.</b> Entwurf, nicht die offizielle Website. <span class="nurDemo" style="padding:0">Es wird nichts verschickt.</span></span><nav aria-label="Service" data-nav><a href="#start">Start</a><a href="#kontakt">Kontakt</a><a href="#mitarbeiter">Mitarbeiter</a><button id="abmelden" hidden>Abmelden</button></nav></div></div>
 <header>
   <div class="breite kopf">
     <div class="haelfte"><a href="#taxi"><img src="logo-hell.png" width="757" height="246" alt="Taxi + Shuttle Service"></a>
@@ -156,9 +156,10 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
     <div class="reihe"><div class="feld"><label for="aName">Name</label><input id="aName" autocomplete="name" required maxlength="80"></div><div class="feld"><label for="aTel">Telefon</label><input type="tel" id="aTel" autocomplete="tel" required maxlength="40"></div></div>
     <div class="feld"><label for="aText">Bemerkung (freiwillig)</label><textarea id="aText" maxlength="500"></textarea></div>
     <button class="btn">Anfrage senden</button>
-    <p class="leise" style="margin-top:14px">Bitte keine Angaben zu Krankheiten eintragen. Im Entwurf wird die Anfrage nur in diesem Browser gespeichert.</p>
+    <p class="leise" style="margin-top:14px">Bitte keine Angaben zu Krankheiten eintragen.<span id="anfrageLeise"> Im Entwurf wird die Anfrage nur in diesem Browser gespeichert.</span></p>
+    <div class="err" id="aErr" role="alert"></div><input id="aWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   </form>
-  <div id="anfrageOk" hidden><p><b>Ihre Anfrage ist gespeichert.</b> Im Entwurf erscheint sie nur im Mitarbeiterbereich dieses Browsers und wird nicht verschickt.</p><button class="btn hell" id="anfrageNeu">Weitere Anfrage</button></div>
+  <div id="anfrageOk" hidden><p class="nurServer" hidden><b>Vielen Dank, Ihre Anfrage ist bei uns.</b> Wir rufen Sie zurück und bestätigen die Fahrt. Erst dann ist sie fest gebucht.</p><p class="nurDemo"><b>Ihre Anfrage ist gespeichert.</b> Im Entwurf erscheint sie nur im Mitarbeiterbereich dieses Browsers und wird nicht verschickt.</p><button class="btn hell" id="anfrageNeu">Weitere Anfrage</button></div>
 </div>
 <aside><h2>Taxi rufen</h2><p><a class="ruf taxi" href="tel:+4980422536">08042 2536</a><br>oder <a href="tel:+4980424447"><b>08042 4447</b></a></p><p>Rund um die Uhr</p><p><a href="mailto:info@shuttleservice-lenggries.de">info@shuttleservice-lenggries.de</a></p></aside></div></section>
 
@@ -218,7 +219,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   <h3>Aufruf der Website</h3><p>Beim Aufruf verarbeitet der Webserver technisch nötige Daten wie IP-Adresse, Zeitpunkt und Browser, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). <span class="ph">Hoster und Speicherdauer ergänzen</span></p>
   <h3>Keine Werbung, kein Tracking</h3><p>Die Website nutzt keine Analyse- oder Werbedienste. Schriften und Bilder liegen auf dem eigenen Server und werden nicht von Dritten geladen.</p>
   <h3>Fahrtanfragen</h3><p>Name, Telefonnummer und Fahrtdaten verwenden wir nur, um Ihre Fahrt zu planen und durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). <span class="ph">Löschfrist ergänzen</span></p>
-  <h3>Mitarbeiterbereich</h3><p>Für die Anmeldung verarbeiten wir Name, Rolle und eine Prüfsumme des Passworts. Der Browser merkt sich die Sitzung, bis Sie sich abmelden.</p>
+  <h3>Mitarbeiterbereich und Fahrdienst-App</h3><p>Für die Anmeldung verarbeiten wir Name, Rolle und eine Prüfsumme des Passworts. Der Browser merkt sich die Sitzung, bis Sie sich abmelden. Schalten Mitarbeiter Mitteilungen ein, weckt der Dienst des Handyherstellers (Apple, Google oder Mozilla) das Gerät. Kundendaten gehen dabei nicht an diese Dienste, die App holt sie direkt von unserem Server.</p>
   <h3>Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Beschweren können Sie sich beim Bayerischen Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.</p>
 </div></section>
 
@@ -243,7 +244,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
 <section class="page" id="p-mitarbeiter"><div class="breite intern"><h1>Mitarbeiterbereich</h1>
   <div id="vLogin" class="zwei">
     <div class="panel"><h2>Anmelden</h2>
-      <p class="demo"><b>Demo-Zugänge:</b> <code>demo</code> (Administrator), <code>leitung</code> (Leitende Mitarbeiter), <code>fahrer</code> (Fahrer). Passwort jeweils <code>demo1234</code></p>
+      <p class="demo nurDemo"><b>Demo-Zugänge:</b> <code>demo</code> (Administrator), <code>leitung</code> (Leitende Mitarbeiter), <code>fahrer</code> (Fahrer). Passwort jeweils <code>demo1234</code></p>
       <form id="loginForm">
         <div class="feld"><label for="lName">Name</label><input id="lName" autocomplete="username" autocapitalize="none" required></div>
         <div class="feld"><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" required></div>
@@ -251,8 +252,11 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
         <button class="btn">Anmelden</button><div class="err" id="lErr" role="alert"></div>
       </form>
     </div>
-    <div><h2>Was hier zu finden ist</h2><ul><li><b>Fahrtanfragen:</b> Anfragen von der Website annehmen oder absagen</li><li><b>Angenommene Fahrten:</b> Übersicht für die Fahrer</li><li><b>Barumsatzlisten und HPT-Fahrtenliste:</b> für leitende Mitarbeiter</li><li><b>Benutzer und Rollen:</b> Zugänge und Rechte verwalten</li></ul><p>Jeder sieht nur, was für seine Rolle freigegeben ist.</p></div>
+    <div><h2>Was hier zu finden ist</h2><ul><li><b>Fahrtanfragen:</b> Anfragen annehmen und Fahrten aus Anrufen anlegen</li><li><b>Angenommene Fahrten:</b> Übersicht für die Fahrer</li><li><b>Fahrdienstleitung:</b> wer gerade zuständig ist, dazu die App fürs Handy</li><li><b>Barumsatzlisten und HPT-Fahrtenliste:</b> für leitende Mitarbeiter</li><li><b>Benutzer und Rollen:</b> Zugänge und Rechte verwalten</li></ul><p>Jeder sieht nur, was für seine Rolle freigegeben ist.</p></div>
   </div>
+
+  <div id="vEinrichten" hidden><div class="panel" style="max-width:480px"><h2>Mitarbeiterbereich einrichten</h2><p>Legen Sie den ersten Zugang als Administrator an. Der Einrichtungscode steht in der Datei einstellungen.php.</p>
+    <form id="einForm"><div class="feld"><label for="eCode">Einrichtungscode</label><input id="eCode" type="password" autocomplete="off" required></div><div class="feld"><label for="eName">Ihr Name</label><input id="eName" maxlength="40" autocomplete="username" required></div><div class="feld"><label for="ePw">Passwort (mindestens 8 Zeichen)</label><input id="ePw" type="password" minlength="8" autocomplete="new-password" required></div><button class="btn">Einrichten</button><div class="err" id="eErr" role="alert"></div></form></div></div>
 
   <div id="vPasswort" hidden>
     <div class="panel" style="max-width:480px"><h2>Eigenes Passwort festlegen</h2>
@@ -271,12 +275,27 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
   </div>
 
   <div id="vWerkzeug" hidden>
-    <div class="leiste"><button class="btn hell" id="zurueck">Zurück zur Übersicht</button></div>
-    <div id="w-anfragen" hidden><div class="panel"><h2>Fahrtanfragen</h2><div class="chips" id="fFilter"></div><div id="fListe"></div><p class="leise" style="margin-top:14px">Einträge mit „Beispiel“ sind erfunden.</p></div></div>
+    <div class="leiste"><button class="btn hell" id="zurueck">Zurück zur Übersicht</button><div class="err" id="wMsg" role="status" style="align-self:center;margin:0"></div></div>
+    <div id="w-anfragen" hidden><p id="tAuf"><button class="btn" id="tKnopf">Fahrt anlegen (Anruf)</button></p>
+      <form class="panel" id="tForm" hidden><h2>Fahrt anlegen</h2>
+        <div class="reihe"><div class="feld"><label for="tName">Name</label><input id="tName" autocomplete="off" maxlength="80" required></div><div class="feld"><label for="tTel">Telefon</label><input id="tTel" type="tel" autocomplete="off" maxlength="40" required></div></div>
+        <div class="reihe"><div class="feld"><label for="tVon">Abholadresse</label><input id="tVon" autocomplete="off" maxlength="140" required></div><div class="feld"><label for="tNach">Zieladresse</label><input id="tNach" autocomplete="off" maxlength="140" required></div></div>
+        <div class="reihe"><div class="feld"><label for="tTag">Datum</label><input id="tTag" type="date" required></div><div class="feld"><label for="tZeit">Abholzeit</label><input id="tZeit" type="time" required></div><div class="feld"><label for="tPers">Personen</label><input id="tPers" type="number" min="1" max="60" value="1" required></div><div class="feld"><label for="tArt">Art der Fahrt</label><select id="tArt"><option>Taxifahrt</option><option>Flughafen oder Bahnhof</option><option>Krankenfahrt</option><option>Gruppe oder Veranstaltung</option><option>Kurier oder Besorgung</option></select></div></div>
+        <div class="feld"><label for="tText">Bemerkung (freiwillig)</label><input id="tText" autocomplete="off" maxlength="500"></div>
+        <div class="leiste" style="gap:4px 26px"><label class="haken"><input type="checkbox" id="tRueck">Mit Rückfahrt</label><label class="haken"><input type="checkbox" id="tRolli">Rollstuhlbus nötig</label><label class="haken"><input type="checkbox" id="tJa" checked>Dem Kunden schon zugesagt</label></div>
+        <button class="btn">Fahrt speichern</button> <button type="button" class="btn hell" id="tZu">Abbrechen</button></form>
+      <div class="panel"><h2>Fahrtanfragen</h2><div class="chips" id="fFilter"></div><div id="fListe"></div><p class="leise" style="margin-top:14px">Einträge mit „Beispiel“ sind erfunden.</p></div></div>
     <div id="w-fahrten" hidden><div class="panel"><h2>Angenommene Fahrten</h2><div id="faListe"></div></div></div>
-    <div id="w-vorbereitet" hidden><div class="panel"><h2 id="vbTitel"></h2><p>Dieses Werkzeug ist schon als Bereich angelegt und wird noch eingefügt.</p></div></div>
+    <div id="w-dienst" hidden>
+      <div class="panel"><h2>Fahrdienstleitung</h2><p class="leise" style="margin:0">Zurzeit zuständig</p><p style="font-size:24px;font-weight:700;margin:0" id="dJetzt"></p><p id="dSeit"></p>
+        <p class="demo" id="dWarn" hidden><b>Achtung:</b> Bei dieser Person sind auf keinem Gerät Mitteilungen eingeschaltet. Neue Fahrten gehen deshalb an alle anderen Berechtigten.</p>
+        <form id="dForm" class="leiste rv"><select id="dWer" aria-label="Neue Fahrdienstleitung" style="flex:0 1 280px;width:auto"></select><button class="btn">Als zuständig einteilen</button></form><button class="btn hell" id="dEnde">Dienst beenden</button></div>
+      <div class="panel"><h2>App fürs Handy</h2><p>Wer zuständig ist, bekommt jede neue Fahrt als Mitteilung aufs Handy. Diese Adresse am Handy öffnen: <a id="appLink"></a></p>
+        <ul><li><b>iPhone:</b> in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Nötig ist iOS 16.4 oder neuer.</li><li><b>Android:</b> in Chrome auf „Als App auf dem Handy installieren“ tippen.</li><li>App öffnen, anmelden und „Mitteilungen einschalten“ wählen.</li></ul>
+        <p class="demo nurDemo"><b>Stand Entwurf:</b> Ohne Server kommen Mitteilungen nur auf demselben Gerät an.</p></div>
+    </div>
     <div id="w-benutzer" hidden>
-      <div class="panel demo"><b>Stand Entwurf:</b> Benutzer und Rollen werden nur in diesem Browser gespeichert. Das ist noch kein echter Schutz. Für den Betrieb braucht der Bereich eine Anmeldung über den Server.</div>
+      <div class="panel demo nurDemo"><b>Stand Entwurf:</b> Benutzer und Rollen werden nur in diesem Browser gespeichert. Das ist noch kein echter Schutz. Für den Betrieb braucht der Bereich eine Anmeldung über den Server.</div>
       <div class="panel"><h2>Rollen und Rechte</h2><div class="scroll"><table class="rv" id="rvRollen"></table></div>
         <form id="rvRolleForm" class="leiste rv" style="margin-top:14px"><input id="rvRolleName" aria-label="Name der neuen Rolle" placeholder="Neue Rolle, z. B. Buchhaltung" maxlength="40" required style="flex:1 1 220px;width:auto"><button class="btn hell">Rolle anlegen</button></form>
         <p class="leise">Den Namen einer Rolle können Sie direkt in der Tabelle ändern. „Administrator“ hat immer alle Rechte.</p></div>
@@ -284,8 +303,7 @@ table{border-collapse:collapse;width:100%}.t{max-width:560px;margin-bottom:16px}
         <form id="rvUserForm" style="margin-top:16px"><div class="reihe"><div class="feld"><label for="nuName">Name</label><input id="nuName" maxlength="40" autocomplete="off" required></div><div class="feld"><label for="nuRolle">Rolle</label><select id="nuRolle"></select></div></div><button class="btn hell">Benutzer anlegen</button></form>
         <p class="leise" style="margin-top:12px">Neue Benutzer bekommen ein Einmal-Passwort. Bei der ersten Anmeldung legen sie ihr eigenes fest.</p>
         <div class="demo" id="rvEinmal" hidden></div>
-        <div class="err" id="rvMsg" role="status"></div>
-        <button class="text" id="rvReset">Auf Ausgangszustand zurücksetzen</button></div>
+        <button class="text nurDemo" id="rvReset">Auf Ausgangszustand zurücksetzen</button></div>
     </div>
     <iframe id="werkzeugRahmen" title="Werkzeug" hidden></iframe>
   </div>
@@ -298,6 +316,7 @@ footer{background:var(--elfenbein);border-top:1px solid var(--linie);font-size:1
 <footer><div class="breite"><span>Andreas Stöckner, Scharfreiterstraße 38, 83661 Lenggries</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span></div></footer>
 <div class="rufleiste" id="rufleiste"><a class="ruf taxi" id="rufTaxi" href="tel:+4980422536"><small>Taxi</small>08042 2536</a><a class="ruf werk" id="rufWerk" href="tel:+4980421593" hidden><small>Werkstatt</small>08042 1593</a><a class="btn hell" id="rufAnfrage" href="#anfrage" hidden>Fahrt anfragen</a></div>
 
+<script src="daten.js"></script>
 <script>
 {
 /* ===== NEUE WERKZEUGE HIER EINTRAGEN =====
@@ -305,32 +324,15 @@ footer{background:var(--elfenbein);border-top:1px solid var(--linie);font-size:1
    datei: HTML-Datei des Werkzeugs, wird im Mitarbeiterbereich geöffnet
    Beispiel: { id:'dienstplan', name:'Dienstplan', text:'Wer fährt wann', datei:'dienstplan.html' } */
 const WERKZEUGE = [
-  { id:'anfragen', name:'Fahrtanfragen', text:'Anfragen von der Website annehmen oder absagen' },
+  { id:'anfragen', name:'Fahrtanfragen', text:'Anfragen annehmen, Fahrten aus Anrufen anlegen' },
   { id:'fahrten', name:'Angenommene Fahrten', text:'Wer wann und wo abgeholt wird' },
+  { id:'dienst', name:'Fahrdienstleitung', text:'Wer ist zuständig, App fürs Handy' },
   { id:'barumsatz', name:'Barumsatzlisten', text:'Barumsatzlisten und HPT-Fahrtenliste', datei:'barumsatz.html' },
   { id:'benutzer', name:'Benutzer und Rollen', text:'Zugänge und Rechte verwalten' }
 ];
-const STANDARD = {
-  version:2,
-  rollen:[
-    { id:'admin', name:'Administrator', rechte:[], fest:true },
-    { id:'leitung', name:'Leitende Mitarbeiter', rechte:['anfragen', 'fahrten', 'barumsatz'] },
-    { id:'zentrale', name:'Taxizentrale', rechte:['anfragen', 'fahrten'] },
-    { id:'fahrer', name:'Fahrer', rechte:['fahrten'] },
-    { id:'werkstatt', name:'Werkstatt', rechte:[] }
-  ],
-  benutzer:[
-    { name:'demo', rolle:'admin', aktiv:true, hash:'9185c0cfbd525ad35e14fa04b4f51b26105f193c128a6981f883173658c0ba94' },
-    { name:'leitung', rolle:'leitung', aktiv:true, hash:'9d948352fc6fec445e8b0ad5f3d17ffc36734ee38be76bc686a784842cb64aeb' },
-    { name:'fahrer', rolle:'fahrer', aktiv:true, hash:'60bf62dc086906b267b865faf864bb50a9c1cec62d24d27344ee7113486ff1e4' }
-  ]
-};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const lesen = (k, sonst, ort = 'localStorage') => { try { return JSON.parse(window[ort].getItem(k)) ?? sonst; } catch { return sonst; } };
-const merken = (k, v, ort = 'localStorage') => { try { v === null ? window[ort].removeItem(k) : window[ort].setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
-const tagIso = (plus = 0) => { const d = new Date(); d.setDate(d.getDate() + plus); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+const tagIso = Daten.tagIso, STATUS = Daten.STATUS;
 
 /* ---------- Seiten ---------- */
 const zeige = () => {
@@ -358,116 +360,122 @@ const preis = () => {
 ['prKm', 'prPers', 'prWarte'].forEach(i => $(i).addEventListener('input', preis));
 
 /* ---------- Fahrtanfragen ---------- */
-const F_KEY = 'stoeckner-anfragen', STATUS = { neu:'Neu', angenommen:'Angenommen', erledigt:'Erledigt', abgesagt:'Abgesagt' };
-let anfragen = lesen(F_KEY, null) || [
-  { id:'b1', bsp:1, status:'neu', art:'Flughafen oder Bahnhof', tag:tagIso(2), zeit:'04:45', von:'Musterweg 3, Lenggries', nach:'Flughafen München, Terminal 2', pers:4, rueck:true, name:'Familie Muster', tel:'01234 567890', text:'Vier große Koffer' },
-  { id:'b2', bsp:1, status:'neu', art:'Krankenfahrt', tag:tagIso(1), zeit:'07:30', von:'Beispielstraße 12, Gaißach', nach:'Klinik in Bad Tölz', pers:1, rueck:true, rolli:true, name:'Erika Beispiel', tel:'01234 567891', text:'' },
-  { id:'b3', bsp:1, status:'angenommen', art:'Gruppe oder Veranstaltung', tag:tagIso(5), zeit:'23:30', von:'Festhalle, Lenggries', nach:'Bad Tölz', pers:8, name:'Max Mustermann', tel:'01234 567892', text:'Großraumtaxi' }
-];
 let filter = 'offen';
 const fPasst = a => filter === 'alle' || (filter === 'offen' ? a.status === 'neu' || a.status === 'angenommen' : a.status === filter);
 const fWann = a => { const d = new Date(a.tag + 'T12:00'); return `<div class="wann">${esc(a.zeit)}<small>${isNaN(d) ? esc(a.tag) : d.toLocaleDateString('de-DE', { weekday:'short', day:'numeric', month:'short' })}</small></div>`; };
-const fText = a => `<div><strong>${esc(a.von)} → ${esc(a.nach)}</strong>${esc(a.art)}, ${esc(a.pers)} ${+a.pers === 1 ? 'Person' : 'Personen'}${a.rueck ? ', mit Rückfahrt' : ''}${a.rolli ? ', <b>Rollstuhlbus</b>' : ''}<br>${esc(a.name)}, <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g, ''))}">${esc(a.tel)}</a>${a.text ? '<br><span class="leise">' + esc(a.text) + '</span>' : ''}${a.bsp ? '<br><span class="leise">Beispiel</span>' : ''}</div>`;
+const fText = a => `<div><strong>${esc(a.von)} → ${esc(a.nach)}</strong>${esc(a.art)}, ${esc(a.pers)} ${+a.pers === 1 ? 'Person' : 'Personen'}${a.rueck ? ', mit Rückfahrt' : ''}${a.rolli ? ', <b>Rollstuhlbus</b>' : ''}<br>${esc(a.name)}, <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g, ''))}">${esc(a.tel)}</a>${a.text ? '<br><span class="leise">' + esc(a.text) + '</span>' : ''}${a.quelle === 'telefon' ? '<br><span class="leise">Telefonisch bestellt, aufgenommen von ' + esc(a.angelegt) + '</span>' : ''}${a.bsp ? '<br><span class="leise">Beispiel</span>' : ''}</div>`;
 const fZeichnen = () => {
   $('fFilter').innerHTML = [['offen', 'Offen'], ['erledigt', 'Erledigt'], ['abgesagt', 'Abgesagt'], ['alle', 'Alle']].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? 'on' : ''}" aria-pressed="${k === filter}">${n}</button>`).join('');
-  const l = anfragen.filter(fPasst).sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
+  const l = Daten.fahrten.filter(fPasst).sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
   $('fListe').innerHTML = l.map(a => `<div class="fahrt ${a.status === 'neu' ? 'neu' : ''}">${fWann(a)}${fText(a)}
     <div><select data-st="${esc(a.id)}" aria-label="Status für ${esc(a.name)}">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}"${k === a.status ? ' selected' : ''}>${n}</option>`).join('')}</select><button class="text" data-weg="${esc(a.id)}">Löschen</button></div></div>`).join('') || '<p>Keine Anfragen in dieser Ansicht.</p>';
 };
 const faZeichnen = () => {
-  const l = anfragen.filter(a => a.status === 'angenommen').sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
+  const l = Daten.fahrten.filter(a => a.status === 'angenommen').sort((a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit));
   $('faListe').innerHTML = l.map(a => `<div class="fahrt">${fWann(a)}${fText(a)}<div><button class="btn hell" data-fertig="${esc(a.id)}">Erledigt</button></div></div>`).join('') || '<p>Zurzeit sind keine Fahrten angenommen.</p>';
 };
-$('faListe').addEventListener('click', e => { const a = anfragen.find(x => x.id === e.target.dataset.fertig); if (a) { a.status = 'erledigt'; merken(F_KEY, anfragen); faZeichnen(); } });
+/* führt eine Änderung aus und zeigt danach den neuen Stand oder die Fehlermeldung */
+const tu = async (f, gut) => { try { const x = await f(); hinweis(gut, true); bereich(); return x; } catch (e) { bereich(); hinweis(e.message); } };
+const hinweis = (t, ok) => { $('wMsg').textContent = t || ''; $('wMsg').classList.toggle('ok', !!ok); };
+$('faListe').addEventListener('click', e => { const id = e.target.dataset.fertig; if (id) tu(() => Daten.status(id, 'erledigt')); });
 $('fFilter').addEventListener('click', e => { if (e.target.dataset.f) { filter = e.target.dataset.f; fZeichnen(); } });
-$('fListe').addEventListener('change', e => { const a = anfragen.find(x => x.id === e.target.dataset.st); if (a) { a.status = e.target.value; merken(F_KEY, anfragen); fZeichnen(); } });
+$('fListe').addEventListener('change', e => { if (e.target.dataset.st) tu(() => Daten.status(e.target.dataset.st, e.target.value)); });
 $('fListe').addEventListener('click', e => { const b = e.target, id = b.dataset.weg; if (!id) return;
   if (!b.dataset.sicher) { b.dataset.sicher = 1; b.textContent = 'Wirklich löschen?'; return; }
-  anfragen = anfragen.filter(a => a.id !== id); merken(F_KEY, anfragen); fZeichnen(); });
+  tu(() => Daten.loeschen(id)); });
+const tForm = auf => { $('tForm').hidden = !auf; $('tAuf').hidden = auf; if (auf) { $('tForm').reset(); const j = Daten.jetzt(); $('tTag').min = tagIso(); $('tTag').value = j.tag; $('tZeit').value = j.zeit; hinweis(''); $('tName').focus(); } };
+$('tKnopf').addEventListener('click', () => tForm(true)); $('tZu').addEventListener('click', () => tForm(false));
+$('tForm').addEventListener('submit', async e => { e.preventDefault(); const w = i => $(i).value.trim(), ja = $('tJa').checked;
+  await tu(async () => { await Daten.anlegen({ name:w('tName'), tel:w('tTel'), von:w('tVon'), nach:w('tNach'), tag:w('tTag'), zeit:w('tZeit'), pers:+w('tPers'), art:w('tArt'), rueck:$('tRueck').checked, rolli:$('tRolli').checked, text:w('tText') }, ja); tForm(false); filter = 'offen'; }, ja ? 'Fahrt gespeichert und als angenommen eingetragen.' : 'Fahrt gespeichert.'); });
 $('aTag').min = tagIso();
-$('anfrageForm').addEventListener('submit', e => { e.preventDefault(); const w = i => $(i).value.trim();
-  anfragen.push({ id:'a' + Date.now(), status:'neu', art:w('aArt'), tag:w('aTag'), zeit:w('aZeit'), von:w('aVon'), nach:w('aNach'), pers:+w('aPers'), rueck:$('aRueck').checked, rolli:$('aRolli').checked, name:w('aName'), tel:w('aTel'), text:w('aText') });
-  merken(F_KEY, anfragen); e.target.reset(); e.target.hidden = true; $('anfrageOk').hidden = false; scrollTo(0, 0); });
+$('anfrageForm').addEventListener('submit', async e => { e.preventDefault(); const w = i => $(i).value.trim(), b = e.submitter || e.target.querySelector('button'), form = e.target; b.disabled = true; $('aErr').textContent = '';
+  try {
+    await Daten.neueFahrt({ art:w('aArt'), tag:w('aTag'), zeit:w('aZeit'), von:w('aVon'), nach:w('aNach'), pers:+w('aPers'), rueck:$('aRueck').checked, rolli:$('aRolli').checked, name:w('aName'), tel:w('aTel'), text:w('aText'), website:w('aWebsite') });
+    form.reset(); form.hidden = true; $('anfrageOk').hidden = false; scrollTo(0, 0);
+  } catch (x) { $('aErr').textContent = x.message + ' Sie erreichen uns auch unter 08042 2536.'; }
+  b.disabled = false; });
 $('anfrageNeu').addEventListener('click', () => { $('anfrageForm').hidden = false; $('anfrageOk').hidden = true; });
 
 /* ---------- Anmeldung, Rollen, Kacheln ---------- */
-const C_KEY = 'stoeckner-benutzer', S_KEY = 'stoeckner-sitzung';
-let cfg = lesen(C_KEY, null) || structuredClone(STANDARD), offen = null, pwOffen = false;
-let ich = lesen(S_KEY, null, 'sessionStorage') || lesen(S_KEY, null);
-if (cfg.version !== 2) { /* ältere Speicherstände: neue Standardrollen übernehmen, eigene Rollen und Benutzer behalten */
-  const da = id => STANDARD.rollen.some(r => r.id === id), alt = structuredClone(cfg);
-  cfg = structuredClone(STANDARD); cfg.rollen.push(...alt.rollen.filter(r => !da(r.id)));
-  cfg.benutzer = [...alt.benutzer, ...cfg.benutzer.filter(u => !alt.benutzer.some(x => x.name.toLowerCase() === u.name))];
-}
-const benutzer = () => cfg.benutzer.find(u => u.name === ich && u.aktiv), rolle = id => cfg.rollen.find(r => r.id === id);
-const darf = id => { const u = benutzer(), r = rolle(u?.rolle); return !!r && !u.einmal && (r.fest || r.rechte.includes(id)); };
+let offen = null, pwOffen = false;
+const darf = Daten.darf;
 function bereich() {
-  const u = benutzer(); if (!u) { offen = null; pwOffen = false; } if (offen && !darf(offen)) offen = null;
-  const pw = !!u && (!!u.einmal || pwOffen);
-  $('vLogin').hidden = !!u; $('abmelden').hidden = !u; $('vPasswort').hidden = !pw; $('vDash').hidden = !u || pw || !!offen; $('vWerkzeug').hidden = pw || !offen;
+  const u = Daten.ich; if (!u) { offen = null; pwOffen = false; } if (offen && !darf(offen)) offen = null;
+  const pw = !!u && (u.einmal || pwOffen);
+  $('vLogin').hidden = !!u || !Daten.eingerichtet; $('vEinrichten').hidden = Daten.eingerichtet; $('abmelden').hidden = !u; $('vPasswort').hidden = !pw; $('vDash').hidden = !u || pw || !!offen; $('vWerkzeug').hidden = pw || !offen;
+  document.querySelectorAll('.nurDemo').forEach(e => { e.hidden = Daten.server; }); document.querySelectorAll('.nurServer').forEach(e => { e.hidden = !Daten.server; });
   if (!u) return;
-  if (pw) { $('pwText').textContent = u.einmal ? 'Sie haben sich mit einem Einmal-Passwort angemeldet. Bitte legen Sie jetzt Ihr eigenes Passwort mit mindestens 8 Zeichen fest.' : 'Das neue Passwort braucht mindestens 8 Zeichen.'; $('pwAbbruch').hidden = !!u.einmal; return; }
-  $('dName').textContent = u.name; $('dRolle').textContent = rolle(u.rolle)?.name || 'Mitarbeiter';
-  const zahl = { anfragen:[anfragen.filter(a => a.status === 'neu').length, 'neu'], fahrten:[anfragen.filter(a => a.status === 'angenommen').length, 'offen'] };
-  $('kacheln').innerHTML = WERKZEUGE.filter(w => darf(w.id)).map(w => `<button class="tile" data-w="${esc(w.id)}"><b>${esc(w.name)}</b>${esc(w.text)}${zahl[w.id]?.[0] ? `<em>${zahl[w.id].join(' ')}</em>` : ''}${w.datei === '' ? '<em>In Vorbereitung</em>' : ''}</button>`).join('') || '<p>Für diese Rolle ist noch kein Werkzeug freigegeben.</p>';
+  if (pw) { $('pwText').textContent = u.einmal ? 'Sie haben sich mit einem Einmal-Passwort angemeldet. Bitte legen Sie jetzt Ihr eigenes Passwort mit mindestens 8 Zeichen fest.' : 'Das neue Passwort braucht mindestens 8 Zeichen.'; $('pwAbbruch').hidden = u.einmal; return; }
+  $('dName').textContent = u.name; $('dRolle').textContent = u.rollenname || Daten.rolle(u.rolle)?.name || 'Mitarbeiter';
+  const zahl = { anfragen:[Daten.fahrten.filter(a => a.status === 'neu').length, 'neu'], fahrten:[Daten.fahrten.filter(a => a.status === 'angenommen').length, 'offen'], dienst:[Daten.dienst ? 1 : 0, ''] };
+  const info = w => w.id === 'dienst' ? `<em>${Daten.dienst ? 'Zuständig: ' + esc(Daten.dienst.name) : 'Niemand eingeteilt'}</em>` : zahl[w.id]?.[0] ? `<em>${zahl[w.id].join(' ')}</em>` : '';
+  $('kacheln').innerHTML = WERKZEUGE.filter(w => darf(w.id)).map(w => `<button class="tile" data-w="${esc(w.id)}"><b>${esc(w.name)}</b>${esc(w.text)}${info(w)}</button>`).join('') || '<p>Für diese Rolle ist noch kein Werkzeug freigegeben.</p>';
   if (!offen) return;
   const w = WERKZEUGE.find(x => x.id === offen);
-  for (const i of ['anfragen', 'fahrten', 'benutzer']) $('w-' + i).hidden = offen !== i;
-  $('w-vorbereitet').hidden = w.datei !== ''; $('vbTitel').textContent = w.name; $('werkzeugRahmen').hidden = !w.datei;
+  for (const i of ['anfragen', 'fahrten', 'dienst', 'benutzer']) $('w-' + i).hidden = offen !== i;
+  $('werkzeugRahmen').hidden = !w.datei;
   if (w.datei) { if ($('werkzeugRahmen').getAttribute('src') !== w.datei) $('werkzeugRahmen').src = w.datei; $('werkzeugRahmen').title = w.name; }
-  else if (offen === 'anfragen') fZeichnen(); else if (offen === 'fahrten') faZeichnen(); else if (offen === 'benutzer') rvZeichnen();
+  else ({ anfragen:fZeichnen, fahrten:faZeichnen, dienst:dZeichnen, benutzer:rvZeichnen })[offen]();
 }
-$('kacheln').addEventListener('click', e => { const k = e.target.closest('[data-w]'); if (k) { offen = k.dataset.w; $('dMsg').textContent = ''; $('rvEinmal').hidden = true; $('rvMsg').textContent = ''; bereich(); scrollTo(0, 0); } });
+$('kacheln').addEventListener('click', e => { const k = e.target.closest('[data-w]'); if (k) { offen = k.dataset.w; $('dMsg').textContent = ''; $('rvEinmal').hidden = true; hinweis(''); bereich(); scrollTo(0, 0); } });
 /* Rahmen so hoch wie das Werkzeug, damit nur die Seite scrollt */
 $('werkzeugRahmen').addEventListener('load', () => { try { const f = $('werkzeugRahmen'), d = f.contentDocument, h = () => { if (d.body?.offsetHeight) f.style.height = Math.max(600, d.body.offsetHeight + 24) + 'px'; }; new ResizeObserver(h).observe(d.body); h(); } catch { } });
 $('zurueck').addEventListener('click', () => { offen = null; bereich(); });
-$('abmelden').addEventListener('click', () => { ich = null; merken(S_KEY, null, 'sessionStorage'); merken(S_KEY, null); $('werkzeugRahmen').removeAttribute('src'); $('dMsg').textContent = ''; bereich(); location.hash = 'mitarbeiter'; });
-$('loginForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('lName').value.trim().toLowerCase(), h = await hash(n + '|' + $('lPass').value);
-  const u = cfg.benutzer.find(x => x.name.toLowerCase() === n && x.hash === h); $('lPass').value = '';
-  if (!u || !u.aktiv) { $('lErr').textContent = u ? 'Dieser Zugang ist gesperrt.' : 'Name oder Passwort stimmt nicht.'; return; }
-  $('lErr').textContent = ''; ich = u.name; merken(S_KEY, ich, 'sessionStorage'); if ($('lBleiben').checked) merken(S_KEY, ich); bereich(); });
+$('abmelden').addEventListener('click', async () => { try { await Daten.abmelden(); } catch { } $('werkzeugRahmen').removeAttribute('src'); $('dMsg').textContent = ''; bereich(); location.hash = 'mitarbeiter'; });
+$('loginForm').addEventListener('submit', async e => { e.preventDefault();
+  try { await Daten.anmelden($('lName').value, $('lPass').value, $('lBleiben').checked); $('lErr').textContent = ''; } catch (x) { $('lErr').textContent = x.message; }
+  $('lPass').value = ''; bereich(); });
+$('einForm').addEventListener('submit', async e => { e.preventDefault(); try { await Daten.api('einrichten', { code:$('eCode').value, name:$('eName').value, pw:$('ePw').value }); e.target.reset(); $('eErr').textContent = ''; } catch (x) { $('eErr').textContent = x.message; } bereich(); });
 $('pwAendern').addEventListener('click', () => { pwOffen = true; $('dMsg').textContent = ''; $('pwErr').textContent = ''; bereich(); });
 $('pwAbbruch').addEventListener('click', () => { pwOffen = false; $('pwForm').reset(); bereich(); });
-$('pwForm').addEventListener('submit', async e => { e.preventDefault(); const u = benutzer(), p = $('pwNeu1').value;
+$('pwForm').addEventListener('submit', async e => { e.preventDefault(); const p = $('pwNeu1').value;
   if (p !== $('pwNeu2').value) { $('pwErr').textContent = 'Die beiden Passwörter sind verschieden.'; return; }
-  const h = await hash(u.name.toLowerCase() + '|' + p); if (h === u.hash) { $('pwErr').textContent = 'Bitte ein anderes Passwort als das bisherige wählen.'; return; }
-  u.hash = h; delete u.einmal; pwOffen = false; e.target.reset(); $('pwErr').textContent = ''; const ok = merken(C_KEY, cfg); bereich(); $('dMsg').textContent = ok ? 'Passwort gespeichert.' : 'Der Browser erlaubt hier kein Speichern.'; });
+  try { await Daten.passwort(p); } catch (x) { $('pwErr').textContent = x.message; return; }
+  pwOffen = false; $('pwForm').reset(); $('pwErr').textContent = ''; bereich(); $('dMsg').textContent = 'Passwort gespeichert.'; });
+
+/* ---------- Fahrdienstleitung ---------- */
+function dZeichnen() {
+  const d = Daten.dienst, opt = Daten.leute.filter(n => n !== d?.name);
+  $('dJetzt').textContent = d ? d.name : 'Niemand eingeteilt';
+  $('dSeit').textContent = d ? 'seit ' + new Date(d.seit).toLocaleString('de-DE', { weekday:'long', hour:'2-digit', minute:'2-digit' }) + ' Uhr' : 'Neue Fahrten gehen an alle, deren Rolle die Fahrdienstleitung übernehmen darf.';
+  $('dWarn').hidden = !d || d.geraete !== 0;
+  $('dWer').innerHTML = opt.map(n => `<option>${esc(n)}</option>`).join(''); $('dForm').hidden = !opt.length; $('dEnde').hidden = !d;
+}
+$('dForm').addEventListener('submit', e => { e.preventDefault(); const n = $('dWer').value; tu(() => Daten.dienstSetzen(n), n + ' ist jetzt zuständig.'); });
+$('dEnde').addEventListener('click', () => tu(() => Daten.dienstSetzen(''), 'Der Dienst ist beendet.'));
+$('appLink').href = 'app.html'; $('appLink').textContent = new URL('app.html', location.href).href.replace(/^https?:\/\//, '');
 
 /* ---------- Benutzer und Rollen ---------- */
-const melde = (t, ok) => { $('rvMsg').textContent = t; $('rvMsg').classList.toggle('ok', !!ok); };
-const sichern = t => { const ok = merken(C_KEY, cfg); melde(ok ? t : 'Der Browser erlaubt hier kein Speichern.', ok); bereich(); };
-const adminBleibt = l => l.some(u => u.aktiv && u.rolle === 'admin');
 function rvZeichnen() {
-  $('rvRollen').innerHTML = '<thead><tr><th>Rolle</th>' + WERKZEUGE.map(w => `<th class="c">${esc(w.name)}</th>`).join('') + '<th></th></tr></thead><tbody>' + cfg.rollen.map(r => { const n = cfg.benutzer.filter(u => u.rolle === r.id).length;
+  $('rvRollen').innerHTML = '<thead><tr><th>Rolle</th>' + WERKZEUGE.map(w => `<th class="c">${esc(w.name)}</th>`).join('') + '<th></th></tr></thead><tbody>' + Daten.rollen.map(r => { const n = Daten.benutzer.filter(u => u.rolle === r.id).length;
     return `<tr><td class="name">${r.fest ? esc(r.name) : `<input data-rn="${esc(r.id)}" value="${esc(r.name)}" maxlength="40" aria-label="Name der Rolle">`}</td>` + WERKZEUGE.map(w => `<td class="c"><input type="checkbox" data-r="${esc(r.id)}" data-w="${esc(w.id)}" aria-label="${esc(r.name + ': ' + w.name)}"${r.fest || r.rechte.includes(w.id) ? ' checked' : ''}${r.fest ? ' disabled' : ''}></td>`).join('') + `<td>${r.fest ? '' : `<button class="text" data-rweg="${esc(r.id)}"${n ? ' disabled' : ''}>${n ? 'In Benutzung' : 'Löschen'}</button>`}</td></tr>`; }).join('') + '</tbody>';
-  const opt = s => cfg.rollen.map(r => `<option value="${esc(r.id)}"${r.id === s ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
-  $('rvUser').innerHTML = '<thead><tr><th>Name</th><th>Rolle</th><th class="c">Aktiv</th><th></th></tr></thead><tbody>' + cfg.benutzer.map((u, i) => `<tr><td class="name">${esc(u.name)}${u.einmal ? '<br><span class="leise">Einmal-Passwort</span>' : ''}</td><td><select data-ur="${i}" aria-label="Rolle von ${esc(u.name)}">${opt(u.rolle)}</select></td><td class="c"><input type="checkbox" data-ua="${i}" aria-label="${esc(u.name)} aktiv"${u.aktiv ? ' checked' : ''}></td><td><button class="text" data-upw="${i}">Neues Einmal-Passwort</button><button class="text" data-uweg="${i}">Löschen</button></td></tr>`).join('') + '</tbody>';
+  const opt = s => Daten.rollen.map(r => `<option value="${esc(r.id)}"${r.id === s ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
+  $('rvUser').innerHTML = '<thead><tr><th>Name</th><th>Rolle</th><th class="c">Aktiv</th><th></th></tr></thead><tbody>' + Daten.benutzer.map(u => `<tr data-u="${esc(u.name)}"><td class="name">${esc(u.name)}${u.einmal ? '<br><span class="leise">Einmal-Passwort</span>' : ''}</td><td><select data-ur aria-label="Rolle von ${esc(u.name)}">${opt(u.rolle)}</select></td><td class="c"><input type="checkbox" data-ua aria-label="${esc(u.name)} aktiv"${u.aktiv ? ' checked' : ''}></td><td><button class="text" data-upw>Neues Einmal-Passwort</button><button class="text" data-uweg>Löschen</button></td></tr>`).join('') + '</tbody>';
   const v = $('nuRolle').value; $('nuRolle').innerHTML = opt(v || 'fahrer');
 }
+const wer = e => e.target.closest('[data-u]')?.dataset.u, rollenNeu = f => { const l = structuredClone(Daten.rollen); return Daten.rollenSpeichern(f(l) || l); };
 $('w-benutzer').addEventListener('change', e => { const d = e.target.dataset;
-  if (d.r) { const r = rolle(d.r); r.rechte = r.rechte.filter(x => x !== d.w); if (e.target.checked) r.rechte.push(d.w); return sichern('Rechte gespeichert.'); }
-  if (d.rn) { const n = e.target.value.trim(); if (!n) return rvZeichnen(); rolle(d.rn).name = n; return sichern('Rolle umbenannt.'); }
-  const i = d.ur ?? d.ua; if (i === undefined) return;
-  const l = structuredClone(cfg.benutzer); d.ur !== undefined ? l[i].rolle = e.target.value : l[i].aktiv = e.target.checked;
-  if (!adminBleibt(l)) { rvZeichnen(); return melde('Ein aktiver Administrator muss bleiben.'); }
-  cfg.benutzer = l; sichern('Benutzer gespeichert.'); });
-const einmal = async u => { const z = 'abcdefghkmnpqrstuvwxyz23456789', t = [...crypto.getRandomValues(new Uint8Array(10))].map(x => z[x % z.length]).join('');
-  u.hash = await hash(u.name.toLowerCase() + '|' + t); u.einmal = true; $('rvEinmal').hidden = false; $('rvEinmal').innerHTML = `Einmal-Passwort für <b>${esc(u.name)}</b>: <code>${t}</code><br>Bitte jetzt weitergeben, es wird nur einmal angezeigt.`; };
-$('w-benutzer').addEventListener('click', async e => { const b = e.target, d = b.dataset;
-  if (d.upw !== undefined) { const u = cfg.benutzer[+d.upw]; if (u.name === ich) return melde('Das eigene Passwort ändern Sie in der Übersicht.'); if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich neu vergeben?'; return; } await einmal(u); return sichern('Altes Passwort ist ungültig.'); }
-  if (b.id === 'rvReset') { if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich alles zurücksetzen?'; return; } delete d.sicher; b.textContent = 'Auf Ausgangszustand zurücksetzen'; cfg = structuredClone(STANDARD); $('rvEinmal').hidden = true; return sichern('Rollen und Benutzer sind zurückgesetzt.'); }
-  if (d.rweg === undefined && d.uweg === undefined) return;
-  if (!d.sicher) { d.sicher = 1; b.textContent = 'Wirklich löschen?'; return; }
-  if (d.rweg) { cfg.rollen = cfg.rollen.filter(r => r.id !== d.rweg); return sichern('Rolle gelöscht.'); }
-  const l = cfg.benutzer.filter((u, i) => i !== +d.uweg); if (!adminBleibt(l)) { rvZeichnen(); return melde('Ein aktiver Administrator muss bleiben.'); }
-  cfg.benutzer = l; sichern('Benutzer gelöscht.'); });
-$('rvRolleForm').addEventListener('submit', e => { e.preventDefault(); const n = $('rvRolleName').value.trim(); if (!n) return;
-  cfg.rollen.push({ id:'r' + Date.now(), name:n, rechte:[] }); e.target.reset(); sichern('Rolle angelegt.'); });
-$('rvUserForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('nuName').value.trim(); if (!n) return;
-  if (cfg.benutzer.some(u => u.name.toLowerCase() === n.toLowerCase())) return melde('Diesen Namen gibt es schon.');
-  const u = { name:n, rolle:$('nuRolle').value, aktiv:true }; await einmal(u); cfg.benutzer.push(u); $('nuName').value = ''; sichern('Benutzer angelegt.'); });
+  if (d.r) { const an = e.target.checked; return tu(() => rollenNeu(l => { const r = l.find(x => x.id === d.r); r.rechte = r.rechte.filter(x => x !== d.w); if (an) r.rechte.push(d.w); }), 'Rechte gespeichert.'); }
+  if (d.rn) { const n = e.target.value.trim(); return n ? tu(() => rollenNeu(l => { l.find(x => x.id === d.rn).name = n; }), 'Rolle umbenannt.') : rvZeichnen(); }
+  if (d.ur !== undefined) return tu(() => Daten.benutzerAendern(wer(e), { rolle:e.target.value }), 'Benutzer gespeichert.');
+  if (d.ua !== undefined) return tu(() => Daten.benutzerAendern(wer(e), { aktiv:e.target.checked }), 'Benutzer gespeichert.'); });
+const einmal = async (name, rolleId) => { const pw = await tu(() => Daten.einmal(name, rolleId), rolleId ? 'Benutzer angelegt.' : 'Das alte Passwort ist ungültig.'); if (pw) { $('rvEinmal').hidden = false; $('rvEinmal').innerHTML = `Einmal-Passwort für <b>${esc(name)}</b>: <code>${esc(pw)}</code><br>Bitte jetzt weitergeben, es wird nur einmal angezeigt.`; } return pw; };
+$('w-benutzer').addEventListener('click', e => { const b = e.target, d = b.dataset, art = d.upw !== undefined ? 'pw' : d.uweg !== undefined ? 'weg' : d.rweg !== undefined ? 'rolle' : b.id === 'rvReset' ? 'reset' : ''; if (!art) return;
+  if (art === 'pw' && wer(e) === Daten.ich.name) return hinweis('Das eigene Passwort ändern Sie in der Übersicht.');
+  if (!d.sicher) { d.sicher = b.textContent; b.textContent = art === 'pw' ? 'Wirklich neu vergeben?' : art === 'reset' ? 'Wirklich alles zurücksetzen?' : 'Wirklich löschen?'; return; }
+  b.textContent = d.sicher; delete d.sicher;
+  if (art === 'pw') return einmal(wer(e));
+  $('rvEinmal').hidden = true;
+  if (art === 'weg') return tu(() => Daten.benutzerAendern(wer(e), null), 'Benutzer gelöscht.');
+  if (art === 'rolle') return tu(() => rollenNeu(l => l.filter(r => r.id !== d.rweg)), 'Rolle gelöscht.');
+  tu(() => Daten.zuruecksetzen(), 'Rollen und Benutzer sind zurückgesetzt.'); });
+$('rvRolleForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('rvRolleName').value.trim(); if (!n) return; await tu(() => rollenNeu(l => { l.push({ id:'r' + Date.now(), name:n, rechte:[] }); }), 'Rolle angelegt.'); $('rvRolleForm').reset(); });
+$('rvUserForm').addEventListener('submit', async e => { e.preventDefault(); const n = $('nuName').value.trim(); if (n && await einmal(n, $('nuRolle').value)) $('nuName').value = ''; });
 
 preis(); zeige();
+Daten.start().then(() => { bereich(); $('anfrageLeise').hidden = Daten.server; });
+/* auf dem Server alle 30 Sekunden nach neuen Fahrten sehen, solange nichts bearbeitet wird */
+setInterval(async () => { if (!Daten.server || !Daten.ich || document.hidden || offen === 'benutzer' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return; try { await Daten.laden(); if (!$('p-mitarbeiter').classList.contains('on')) return; bereich(); } catch { } }, 30000);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

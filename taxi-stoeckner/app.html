@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fahrdienst Stöckner</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffd500">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fahrdienst">
+<style>
+@font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:600;font-display:swap;src:url(open-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(open-sans-latin-700-normal.woff2) format("woff2")}
+:root{--gelb:#ffd500;--ton:#f8f1e2;--linie:#ddd3bf;--leise:#5f5a50}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--ton);color:#222;font:17px/1.5 "Open Sans",Arial,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:var(--gelb);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:21px;margin:0}h2{font-size:19px;margin:26px 0 10px}h2 span{font-weight:400;color:var(--leise)}p{margin:0 0 12px}
+main{max-width:620px;margin:auto;padding:16px 16px 0}
+button,.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 18px;font:700 17px/1.25 "Open Sans",Arial,sans-serif;color:#222;background:#fff;border:1px solid #8d8472;border-radius:5px;text-decoration:none;cursor:pointer}
+button.gelb{background:var(--gelb);border-color:var(--gelb)}button.voll{width:100%}button.text{min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:16px;text-decoration:underline}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #222;outline-offset:2px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:6px;padding:16px;margin-bottom:12px}
+.karte.neu{border-left:7px solid var(--gelb)}.karte.ich{background:#eaf4e6;border-color:#a9cba0}.karte.warn{background:#fdecea;border-color:#e3aaa3}
+.leise{color:var(--leise);font-size:15px}.gross{font-size:21px;font-weight:700;line-height:1.3}
+.wann{font-size:20px;font-weight:700}.weg{margin:8px 0;font-size:18px;font-weight:600;line-height:1.4}.weg small{display:block;font-size:14px;font-weight:400;color:var(--leise)}
+.reihe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.reihe .ganz{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:16px;margin-bottom:12px}label.haken{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+input:not([type=checkbox]),select{display:block;width:100%;min-height:50px;margin-top:4px;font:17px "Open Sans",Arial,sans-serif;padding:10px 12px;border:1px solid #8d8472;border-radius:5px;background:#fff;color:#222}input[type=checkbox]{width:22px;height:22px;accent-color:#222}
+.err{color:#a3180a;font-weight:600;min-height:1.5em;margin:8px 0 0}ol{padding-left:22px;margin:0 0 6px}li{margin:5px 0}
+@media (prefers-reduced-motion:no-preference){.karte.frisch{animation:f 1s 3}@keyframes f{50%{background:#fff3b0}}}
+</style>
+</head>
+<body>
+<header><h1>Fahrdienst</h1><button class="text" id="raus" hidden>Abmelden</button></header>
+<main>
+  <p id="lade">Wird geladen …</p>
+  <div class="karte" id="demo" hidden><b>Demo.</b> Alles bleibt auf diesem Gerät. Mitteilungen von anderen Geräten kommen erst mit dem Server an.<div id="demoKnopf" hidden><button class="voll" id="probe" style="margin-top:12px">Testfahrt in 10 Sekunden schicken</button><p class="leise" style="margin:8px 0 0">Sperren Sie danach das Handy, dann sehen Sie die Mitteilung.</p></div></div>
+  <section id="anmeldung" hidden>
+    <form class="karte" id="lf"><h2 style="margin-top:0">Anmelden</h2><p class="leise" id="demoZugang" hidden>Demo-Zugang: <b>leitung</b>, Passwort <b>demo1234</b></p>
+      <label>Name<input id="ln" autocomplete="username" autocapitalize="none" required></label><label>Passwort<input id="lp" type="password" autocomplete="current-password" required></label>
+      <label class="haken"><input type="checkbox" id="lb" checked>Angemeldet bleiben</label><button class="gelb voll">Anmelden</button><p class="err" id="le" role="alert"></p></form>
+  </section>
+  <section id="neuesPw" hidden><form class="karte" id="pf"><h2 style="margin-top:0">Eigenes Passwort festlegen</h2><p>Sie haben sich mit einem Einmal-Passwort angemeldet.</p>
+    <label>Neues Passwort (mindestens 8 Zeichen)<input id="p1" type="password" minlength="8" autocomplete="new-password" required></label><label>Wiederholen<input id="p2" type="password" minlength="8" autocomplete="new-password" required></label><button class="gelb voll">Speichern</button><p class="err" id="pe" role="alert"></p></form></section>
+  <section id="keinRecht" hidden><div class="karte"><p>Ihr Zugang ist nicht für die Fahrdienstleitung freigegeben. Bitte wenden Sie sich an die Verwaltung.</p></div></section>
+  <section id="app" hidden>
+    <div class="karte" id="dienst"></div>
+    <div class="karte" id="push" hidden></div>
+    <button class="gelb voll" id="neuKnopf" style="margin-bottom:4px">Fahrt anlegen (Anruf)</button>
+    <p class="err" id="ae" role="alert" hidden></p>
+    <h2>Neue Fahrten <span id="nz"></span></h2><div id="neu" aria-live="polite"></div>
+    <h2>Angenommen <span id="az"></span></h2><div id="ang"></div>
+  </section>
+  <section id="anlegen" hidden><form class="karte" id="ff"><h2 style="margin-top:0">Fahrt anlegen</h2>
+    <label>Name<input id="fName" autocomplete="off" maxlength="80" required></label><label>Telefon<input id="fTel" type="tel" autocomplete="off" maxlength="40" required></label>
+    <label>Abholadresse<input id="fVon" autocomplete="off" maxlength="140" required></label><label>Zieladresse<input id="fNach" autocomplete="off" maxlength="140" required></label>
+    <div class="reihe" style="margin:0"><label>Datum<input id="fTag" type="date" required></label><label>Uhrzeit<input id="fZeit" type="time" required></label><label>Personen<input id="fPers" type="number" inputmode="numeric" min="1" max="60" value="1" required></label><label>Art<select id="fArt"><option>Taxifahrt</option><option>Flughafen oder Bahnhof</option><option>Krankenfahrt</option><option>Gruppe oder Veranstaltung</option><option>Kurier oder Besorgung</option></select></label></div>
+    <label class="haken"><input type="checkbox" id="fRueck">Mit Rückfahrt</label><label class="haken"><input type="checkbox" id="fRolli">Rollstuhlbus nötig</label>
+    <label>Bemerkung (freiwillig)<input id="fText" autocomplete="off" maxlength="500"></label>
+    <label class="haken"><input type="checkbox" id="fJa" checked>Dem Kunden schon zugesagt</label>
+    <button class="gelb voll">Fahrt speichern</button><button type="button" class="voll" id="fZu" style="margin-top:10px">Abbrechen</button><p class="err" id="fe" role="alert"></p></form></section>
+</main>
+<script src="daten.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), alsApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushGeht = 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window;
+let reg = null, abo = null, bekannt = null, installieren = null, frisch = new Set(), ton = null, sig = '', anlegen = false;
+const fehler = t => { $('ae').hidden = !t; $('ae').textContent = t || ''; };
+const tu = async (f, danach) => { fehler(''); try { await f(); danach?.(); } catch (e) { fehler(e.message); } zeichne(); };
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), c => c.charCodeAt(0));
+const an = () => Notification.permission === 'granted' && (!Daten.server || !!abo);
+
+const karte = (f, neu) => { const d = new Date(f.tag + 'T12:00'), heute = Daten.tagIso(), tag = f.tag === heute ? 'Heute' : f.tag === Daten.tagIso(1) ? 'Morgen' : d.toLocaleDateString('de-DE', { weekday:'short', day:'numeric', month:'long' });
+  return `<article class="karte ${neu ? 'neu' : ''} ${frisch.has(f.id) ? 'frisch' : ''}"><div class="wann">${esc(tag)}, ${esc(f.zeit)} Uhr</div><div class="weg"><small>Abholung</small>${esc(f.von)}<small style="margin-top:5px">Ziel</small>${esc(f.nach)}</div>
+  <div>${esc(f.art)}, ${esc(f.pers)} ${+f.pers === 1 ? 'Person' : 'Personen'}${f.rueck ? ', mit Rückfahrt' : ''}${f.rolli ? ', <b>Rollstuhlbus</b>' : ''}</div><div><b>${esc(f.name)}</b>, ${esc(f.tel)}</div>${f.text ? `<div class="leise">${esc(f.text)}</div>` : ''}${f.bsp ? '<div class="leise">Beispiel</div>' : ''}${f.quelle === 'telefon' ? `<div class="leise">Telefonisch bestellt, aufgenommen von ${esc(f.angelegt)}</div>` : ''}${!neu && f.bearbeitet && f.bearbeitet !== f.angelegt ? `<div class="leise">Angenommen von ${esc(f.bearbeitet)}</div>` : ''}
+  <div class="reihe"><a class="knopf ganz" href="tel:${esc(String(f.tel).replace(/[^\d+]/g, ''))}">Kunden anrufen</a>${neu ? `<button class="gelb" data-s="angenommen" data-i="${esc(f.id)}">Annehmen</button><button data-s="abgesagt" data-i="${esc(f.id)}">Absagen</button>` : `<button class="ganz" data-s="erledigt" data-i="${esc(f.id)}">Erledigt</button>`}</div></article>`; };
+
+function zeichne() {
+  const u = Daten.ich, darf = Daten.darf('dienst');
+  $('lade').hidden = true; $('raus').hidden = !u; $('anmeldung').hidden = !!u; $('neuesPw').hidden = !u?.einmal; $('keinRecht').hidden = !u || u.einmal || darf; $('app').hidden = !darf || anlegen; $('anlegen').hidden = !darf || !anlegen;
+  $('demo').hidden = Daten.server || anlegen; $('demoZugang').hidden = Daten.server; $('demoKnopf').hidden = !darf || !reg || !pushGeht || !an();
+  if (!darf) { sig = ''; return; }
+  const d = Daten.dienst, ich = d && d.name.toLowerCase() === u.name.toLowerCase(), seit = d && new Date(d.seit).toLocaleString('de-DE', { weekday:'short', hour:'2-digit', minute:'2-digit' });
+  const s = JSON.stringify([Daten.fahrten, d, Daten.leute, u, an2(), !!installieren]); if (s === sig) return; sig = s;
+  $('dienst').className = 'karte ' + (ich ? 'ich' : d ? '' : 'warn');
+  $('dienst').innerHTML = `<div class="leise">Zuständig für die Fahrdienstleitung</div><div class="gross">${d ? esc(d.name) + (ich ? ' (Sie)' : '') : 'Niemand eingeteilt'}</div><div class="leise">${d ? 'seit ' + esc(seit) + ' Uhr' : 'Neue Fahrten gehen an alle, die hier berechtigt sind.'}</div>${d && d.geraete === 0 ? '<p style="margin:8px 0 0"><b>Achtung:</b> Auf keinem Gerät dieser Person sind Mitteilungen eingeschaltet. Neue Fahrten gehen deshalb an alle anderen.</p>' : ''}
+    <div class="reihe">${ich ? '' : '<button class="gelb ganz" data-d="ich">Ich übernehme</button>'}${Daten.leute.filter(n => n !== u.name && n !== d?.name).length ? `<select id="an" class="ganz" aria-label="Dienst übergeben"><option value="">${ich ? 'Übergeben an …' : 'Andere Person einteilen …'}</option>${Daten.leute.filter(n => n !== u.name && n !== d?.name).map(n => `<option>${esc(n)}</option>`).join('')}</select>` : ''}${ich ? '<button class="ganz" data-d="ende">Dienst beenden</button>' : ''}</div>`;
+  pushKarte();
+  const nach = (a, b) => (a.tag + a.zeit).localeCompare(b.tag + b.zeit), n = Daten.fahrten.filter(f => f.status === 'neu').sort(nach), a = Daten.fahrten.filter(f => f.status === 'angenommen').sort(nach);
+  $('nz').textContent = n.length ? `(${n.length})` : ''; $('az').textContent = a.length ? `(${a.length})` : '';
+  $('neu').innerHTML = n.map(f => karte(f, true)).join('') || '<p class="leise">Zurzeit keine neuen Fahrten.</p>'; $('ang').innerHTML = a.map(f => karte(f)).join('') || '<p class="leise">Keine angenommenen Fahrten.</p>';
+  if (navigator.setAppBadge) navigator.setAppBadge(n.length).catch(() => { });
+}
+const an2 = () => pushGeht ? Notification.permission + !!abo + !!reg : 'nein';
+function pushKarte() {
+  const p = $('push'); p.hidden = false; p.className = 'karte';
+  if (iPhone && !alsApp) p.innerHTML = '<b>Mitteilungen auf dem iPhone einrichten</b><ol><li>Diese Seite in Safari öffnen und unten auf „Teilen“ tippen</li><li>„Zum Home-Bildschirm“ wählen</li><li>Die neue App „Fahrdienst“ öffnen und dort anmelden</li></ol><span class="leise">Nötig ist iOS 16.4 oder neuer.</span>';
+  else if (!pushGeht || !reg) p.innerHTML = '<b>Mitteilungen gehen in diesem Browser nicht.</b> Bitte am Handy Chrome (Android) oder Safari (iPhone) verwenden.';
+  else if (Notification.permission === 'denied') { p.className = 'karte warn'; p.innerHTML = '<b>Mitteilungen sind gesperrt.</b> Bitte in den Einstellungen des Handys für diese App erlauben.'; }
+  else if (!an()) { p.className = 'karte warn'; p.innerHTML = '<b>Mitteilungen sind auf diesem Gerät aus.</b><button class="gelb voll" data-p="an" style="margin-top:12px">Mitteilungen einschalten</button>'; }
+  else p.innerHTML = `Mitteilungen sind eingeschaltet.${Daten.server ? ' <button class="text" data-p="test">Test schicken</button> &nbsp; <button class="text" data-p="aus">Ausschalten</button>' : ''}`;
+  if (installieren && !alsApp) p.insertAdjacentHTML('beforeend', '<button class="voll" data-p="inst" style="margin-top:12px">Als App auf dem Handy installieren</button>');
+}
+function piep() { try { ton ??= new AudioContext(); if (ton.state !== 'running') return; [0, .22, .44].forEach((t, i) => { const o = ton.createOscillator(), g = ton.createGain(); o.frequency.value = [660, 880, 1100][i]; g.gain.setValueAtTime(.25, ton.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ton.currentTime + t + .2); o.connect(g).connect(ton.destination); o.start(ton.currentTime + t); o.stop(ton.currentTime + t + .21); }); } catch { } navigator.vibrate?.([200, 100, 200]); }
+document.addEventListener('pointerdown', () => { try { ton ??= new AudioContext(); ton.resume(); } catch { } });
+async function pruefe() { /* neue Fahrten seit dem letzten Blick */
+  try { await Daten.laden(); } catch { return; }
+  if (Daten.darf('dienst')) { const ids = Daten.fahrten.filter(f => f.status === 'neu').map(f => f.id); if (bekannt) { const n = ids.filter(i => !bekannt.has(i)); if (n.length) { frisch = new Set(n); piep(); if (!Daten.server && document.hidden && reg && pushGeht && an()) Daten.fahrten.filter(f => n.includes(f.id) && !f.bsp).forEach(f => reg.active?.postMessage({ demo:{ id:f.id, titel:`Neue Fahrt um ${f.zeit}`, text:`${f.von} → ${f.nach}` } })); } } bekannt = new Set(ids); } else bekannt = null;
+  zeichne();
+}
+async function bindeAbo() { abo = Daten.server && reg && pushGeht && Notification.permission === 'granted' ? await reg.pushManager.getSubscription() : null; if (abo && Daten.darf('dienst')) try { await Daten.api('pushAn', { endpoint:abo.endpoint }); } catch { } }
+
+$('lf').addEventListener('submit', async e => { e.preventDefault(); try { await Daten.anmelden($('ln').value, $('lp').value, $('lb').checked); $('le').textContent = ''; await bindeAbo(); await pruefe(); } catch (x) { $('le').textContent = x.message; } $('lp').value = ''; });
+$('pf').addEventListener('submit', async e => { e.preventDefault(); if ($('p1').value !== $('p2').value) return $('pe').textContent = 'Die beiden Passwörter sind verschieden.'; try { await Daten.passwort($('p1').value); e.target.reset(); $('pe').textContent = ''; await pruefe(); } catch (x) { $('pe').textContent = x.message; } });
+$('raus').addEventListener('click', () => tu(async () => { if (Daten.server) { await Daten.api('abmelden', { endpoint:abo?.endpoint }); await abo?.unsubscribe(); abo = null; } else await Daten.abmelden(); bekannt = null; }));
+$('app').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.s) { if (d.s === 'abgesagt' && !d.sicher) { d.sicher = 1; b.textContent = 'Wirklich absagen?'; return; } b.disabled = true; tu(() => Daten.status(d.i, d.s)); }
+  if (d.d) tu(() => Daten.dienstSetzen(d.d === 'ich' ? Daten.ich.name : ''));
+  if (d.p === 'an') tu(async () => { if (await Notification.requestPermission() !== 'granted') throw new Error('Mitteilungen wurden nicht erlaubt.'); if (Daten.server) { abo = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:bytes(Daten.schluessel) }); await Daten.api('pushAn', { endpoint:abo.endpoint }); } });
+  if (d.p === 'aus') tu(async () => { await Daten.api('pushAus', { endpoint:abo.endpoint }); await abo.unsubscribe(); abo = null; });
+  if (d.p === 'test') tu(async () => { if (!(await Daten.api('pushTest', {})).geraete) throw new Error('Der Test kam nicht an. Bitte Mitteilungen aus- und wieder einschalten.'); });
+  if (d.p === 'inst') { installieren.prompt(); installieren = null; zeichne(); }
+});
+$('app').addEventListener('change', e => { if (e.target.id === 'an' && e.target.value) tu(() => Daten.dienstSetzen(e.target.value)); });
+const formular = auf => { anlegen = auf; if (auf) { $('ff').reset(); const j = Daten.jetzt(); $('fTag').min = Daten.tagIso(); $('fTag').value = j.tag; $('fZeit').value = j.zeit; $('fe').textContent = ''; } zeichne(); scrollTo(0, 0); };
+$('neuKnopf').addEventListener('click', () => formular(true)); $('fZu').addEventListener('click', () => formular(false));
+$('ff').addEventListener('submit', async e => { e.preventDefault(); const w = i => $(i).value.trim(), b = e.target.querySelector('button'); b.disabled = true;
+  try { await Daten.anlegen({ name:w('fName'), tel:w('fTel'), von:w('fVon'), nach:w('fNach'), tag:w('fTag'), zeit:w('fZeit'), pers:+w('fPers'), art:w('fArt'), rueck:$('fRueck').checked, rolli:$('fRolli').checked, text:w('fText') }, $('fJa').checked); Daten.fahrten.forEach(f => bekannt?.add(f.id)); formular(false); $($('fJa').checked ? 'ang' : 'neu').previousElementSibling.scrollIntoView(); scrollBy(0, -80); } catch (x) { $('fe').textContent = x.message; }
+  b.disabled = false; });
+$('probe').addEventListener('click', () => { const f = { art:'Taxifahrt', tag:Daten.tagIso(), zeit:new Date(Date.now() + 36e5).toTimeString().slice(0, 5), von:'Bahnhof Lenggries', nach:'Testweg 1, Bad Tölz', pers:2, name:'Testkunde', tel:'01234 567890', text:'Das ist nur ein Test.', bsp:1 };
+  (reg.active || navigator.serviceWorker.controller)?.postMessage({ warten:10000, demo:{ id:'t' + Date.now(), titel:`Neue Fahrt: heute um ${f.zeit}`, text:`${f.von} → ${f.nach}\n${f.art}, 2 Personen` } });
+  $('probe').disabled = true; $('probe').textContent = 'Kommt gleich …'; setTimeout(async () => { await Daten.neueFahrt(f); $('probe').disabled = false; $('probe').textContent = 'Testfahrt in 10 Sekunden schicken'; pruefe(); }, 10000); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installieren = e; if (!$('app').hidden) zeichne(); });
+addEventListener('storage', pruefe); document.addEventListener('visibilitychange', () => { if (!document.hidden) pruefe(); });
+setInterval(() => { if (!document.hidden && Daten.server && Daten.ich) pruefe(); }, 20000);
+(async () => {
+  await Daten.start();
+  if ('serviceWorker' in navigator) { try { await navigator.serviceWorker.register('sw.js'); reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 4000))]) || null; navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'neu') pruefe(); }); } catch { } }
+  await bindeAbo(); await pruefe(); zeichne();
+})();
+}
+</script>
+</body>
+</html>
