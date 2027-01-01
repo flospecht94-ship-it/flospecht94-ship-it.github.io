@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b34">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treffervorschau">
+<title>Treffervorschau</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173b34'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23efe7cf'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231b1f1e'/%3E%3Ccircle cx='19' cy='13' r='2.6' fill='%23ffd21f'/%3E%3C/svg%3E">
+<style>
+:root{--tanne:#173b34;--loden:#22524a;--moos:#8fb0a4;--papier:#efe7cf;--schwarz:#1b1f1e;--hell:#f0f5f1;--signal:#ffd21f;
+--schrift:"DIN Alternate","Bahnschrift","D-DIN","Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--tanne);color:var(--hell);font-family:var(--schrift);font-size:18px;line-height:1.35;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.app{min-height:100dvh;display:grid;gap:20px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));grid-template-columns:min(calc(100dvh - 84px),62vw) minmax(0,1fr);align-items:start}
+.buehne{width:100%;border-radius:4px;overflow:hidden;border-top:0}
+.scheibe{position:relative;aspect-ratio:1;background:var(--schwarz)}
+.scheibe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hinweis{background:var(--papier);color:var(--schwarz);border-top:3px solid var(--tanne);text-align:center;padding:8px 12px;font-size:clamp(17px,2.2vw,24px);font-weight:700}
+.leer{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:22px;max-width:30ch;margin:auto}
+.seite{display:flex;flex-direction:column;gap:18px;min-height:calc(100dvh - 32px);min-width:0}
+h1{font-size:clamp(38px,5.4vw,76px);line-height:1;margin:0;font-weight:700;text-wrap:balance}
+.unter{margin:8px 0 0;color:#c9dad3;font-size:20px;min-height:1.35em}
+.live{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:14px;align-items:center}
+.live button{padding:0;border:0;background:var(--schwarz);border-radius:4px;overflow:hidden;display:block;width:100%}
+.live canvas{display:block;width:100%;height:auto}
+.live p{margin:0;color:#c9dad3}
+.live strong{display:block;color:var(--hell);font-size:20px}
+.reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.reihe button{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:var(--loden);border-radius:3px;overflow:hidden}
+.reihe canvas{width:100%;height:100%;display:block}
+.reihe span{position:absolute;left:0;top:0;background:var(--tanne);padding:0 7px;font-size:16px;font-weight:700;border-bottom-right-radius:3px}
+.reihe button[aria-current=true]{box-shadow:0 0 0 4px var(--signal)}
+.reihe .frei{aspect-ratio:1;border:2px dashed #3b6b61;border-radius:3px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.k{background:var(--loden);border:0;border-radius:4px;padding:12px 16px;min-height:48px}
+.k:hover{background:#2c655b}
+.k.haupt{background:var(--signal);color:var(--schwarz);font-weight:700}
+.k.haupt:hover{background:#ffe067}
+.k[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--papier)}
+dialog{border:0;border-radius:6px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--hell);color:var(--schwarz)}
+dialog::backdrop{background:#0a1f1acc}
+form{padding:24px;display:grid;gap:18px}
+h2{margin:0;font-size:30px;line-height:1.1}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.wahl{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.wahl input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--loden)}
+.wahl small,.hilfe{display:block;color:#48605a;font-size:16px}
+.feld{display:grid;gap:6px}
+.feld input[type=url],.feld select{width:100%;border:2px solid #7d958d;border-radius:4px;padding:10px 12px;background:#fff;font-size:18px;min-height:48px}
+input[type=range]{width:100%;accent-color:var(--loden);height:32px}
+.skala{display:flex;justify-content:space-between;color:#48605a;font-size:16px}
+dialog .k{color:var(--hell)}dialog .k.haupt{color:var(--schwarz)}
+.fehler{background:#ffe5a3;color:#3b2b00;padding:12px 14px;border-radius:4px;margin:0}
+@media (max-width:820px),(orientation:portrait){
+.app{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px}
+.buehne{max-width:calc(100dvh - 300px);min-width:min(100%,300px);margin:0 auto}
+.seite{min-height:0}.reihe{grid-template-columns:repeat(5,minmax(0,1fr))}
+h1{font-size:40px}.leer{font-size:19px}}
+@media (orientation:landscape) and (max-height:520px){
+.app{grid-template-columns:calc(100dvh - 60px) minmax(0,1fr);gap:14px;padding:12px}.buehne{max-width:none}
+.seite{min-height:0}h1{font-size:36px}.hinweis{font-size:16px;padding:5px}}
+@keyframes an{from{transform:scale(1.9);opacity:0}to{transform:none;opacity:1}}
+.neu{animation:an .28s ease-out}
+@media (prefers-reduced-motion:reduce){.neu{animation:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="buehne" aria-label="Großes Bild der Scheibe">
+    <div class="scheibe"><canvas id="bild" width="900" height="900"></canvas>
+    <canvas id="marke" width="900" height="900" aria-hidden="true"></canvas>
+    <p class="leer" id="leer" hidden></p></div>
+    <div class="hinweis">Nur Vorschau, keine Wertung</div>
+  </section>
+  <section class="seite">
+    <div aria-live="polite"><h1 id="lage">Bereit</h1><p class="unter" id="unter"></p></div>
+    <div class="live">
+      <button id="liveKnopf" aria-label="Livebild groß zeigen oder Scheibe auswählen"><canvas id="live" width="480" height="360"></canvas></button>
+      <p><strong id="liveTitel">Livebild</strong><span id="liveText"></span></p>
+    </div>
+    <ol class="reihe" id="reihe" aria-label="Letzte Treffer"></ol>
+    <div class="knoepfe">
+      <button class="k haupt" id="probe" hidden>Schuss simulieren</button>
+      <button class="k" id="alle" aria-pressed="false">Alle Treffer</button>
+      <button class="k" id="halten">Bild festhalten</button>
+      <button class="k" id="neu">Neue Serie</button>
+      <button class="k" id="ganz">Vollbild</button>
+      <button class="k" id="einst">Kamera wählen</button>
+    </div>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT"><form method="dialog" id="form">
+  <h2 id="dlgT">Kamera wählen</h2>
+  <p class="fehler" id="fehler" role="alert" hidden></p>
+  <fieldset><legend>Woher kommt das Bild?</legend>
+    <label class="wahl"><input type="radio" name="quelle" value="demo"><span>Vorführung<small>Gezeichnete Scheibe mit simulierten Schüssen</small></span></label>
+    <label class="wahl"><input type="radio" name="quelle" value="geraet"><span>Kamera dieses Geräts<small>Handy, Tablet oder angesteckte USB-Kamera</small></span></label>
+    <label class="wahl"><input type="radio" name="quelle" value="netz"><span>Kamera im WLAN<small>Kamera am Stand, über ihre Bildadresse</small></span></label>
+  </fieldset>
+  <div class="feld" id="fGeraet" hidden><label for="geraet">Kamera</label><select id="geraet"><option value="">Rückkamera oder erste gefundene</option></select></div>
+  <div class="feld" id="fNetz" hidden><label for="adresse">Bildadresse</label><input type="url" id="adresse" placeholder="http://192.168.0.50:8080/stream" autocomplete="off" spellcheck="false">
+    <label for="art">Art des Bildes</label><select id="art"><option value="strom">Laufendes Bild (MJPEG)</option><option value="einzel">Einzelbilder (JPG)</option></select>
+    <span class="hilfe">Die Adresse steht in der Anleitung oder App der Kamera. Tablet und Kamera müssen im selben WLAN sein.</span></div>
+  <div class="feld"><label for="empf">Trefferkennung</label><input type="range" id="empf" min="1" max="9" step="1"><div class="skala"><span>Unempfindlich</span><span>Empfindlich</span></div></div>
+  <p class="hilfe" style="margin:0">Alle Bilder bleiben auf diesem Gerät und werden nicht hochgeladen. Beim Schließen sind sie weg.</p>
+  <div class="knoepfe"><button class="k haupt" id="ueb" value="ok">Übernehmen</button><button class="k" type="button" id="abbr">Abbrechen</button></div>
+</form></dialog>
+<script>
+"use strict";
+const $=i=>document.getElementById(i), N=96, MITTE=N/2, R_MM=15.25, FELD=1.6, MM=2*FELD*R_MM/N;
+const cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const ctx=(c,r)=>c.getContext("2d",{willReadFrequently:!!r});
+let opt={quelle:"demo",adresse:"",art:"strom",geraet:"",empf:5};
+try{Object.assign(opt,JSON.parse(localStorage.getItem("treffervorschau")||"{}"))}catch(e){}
+const merken=()=>{try{localStorage.setItem("treffervorschau",JSON.stringify(opt))}catch(e){}};
+
+/* ---------- Bildquellen ---------- */
+let Q=null, lauf=0;
+function demoQuelle(){
+  const c=cv(960,720),x=ctx(c); let loecher=[],t0=performance.now(),stoss=-1e9,wechsel=0,phase=0;
+  const g=()=>{let s=0;for(let i=0;i<6;i++)s+=Math.random();return (s-3)/.707};
+  const q={el:c,w:960,h:720,demo:true,bereit:()=>true,
+    schuss(){ if(wechsel) return; const r=Array.from({length:14},()=>.86+Math.random()*.28);
+      loecher.push({x:g()*3.1,y:g()*3.1,r}); stoss=performance.now(); wechsel=stoss+4200; },
+    zeichne(){ const t=performance.now(),d=(t-stoss)/1000,a=d<3?Math.exp(-d*2.2)*16:0, px=480+Math.sin(d*17)*a+Math.sin(t/1900)*.8, py=352+Math.cos(d*13)*a*.6, s=7.4;
+      if(wechsel&&t>wechsel){loecher=[];wechsel=0;phase=t}
+      x.fillStyle="#7c7f77";x.fillRect(0,0,960,720);x.fillStyle="#8b8d84";for(let i=0;i<9;i++)x.fillRect(i*120-20,0,58,720);
+      const neu=Math.min(1,(t-phase)/350);
+      x.save();x.translate(px+(1-neu)*260,py);x.fillStyle="#efe7cf";x.fillRect(-26*s,-26*s,52*s,52*s);
+      x.fillStyle="#232625";x.beginPath();x.arc(0,0,15.25*s,0,7);x.fill();
+      x.lineWidth=.16*s;for(let r=1;r<=9;r++){const d=45.5-5*(r-1);x.strokeStyle=d>30.5?"#3b3d3a":"#d9d3c0";x.beginPath();x.arc(0,0,d/2*s,0,7);x.stroke()}
+      x.fillStyle="#e9e2cd";x.beginPath();x.arc(0,0,.25*s,0,7);x.fill();
+      for(const l of loecher){x.fillStyle="#cfc7b2";ring(l,2.55);x.fillStyle="#8d7c60";ring(l,2.15)}
+      x.restore(); function ring(l,R){x.beginPath();l.r.forEach((k,i)=>{const w=i/l.r.length*6.283;x.lineTo((l.x+Math.cos(w)*R*k)*s,(l.y+Math.sin(w)*R*k)*s)});x.fill()} },
+    stop(){}};
+  return q;
+}
+async function geraetQuelle(){
+  if(!navigator.mediaDevices?.getUserMedia) throw Error("Hier darf die Seite nicht auf die Kamera zugreifen. Öffne sie über eine https-Adresse oder in Chrome.");
+  let s; try{ s=await navigator.mediaDevices.getUserMedia({audio:false,video:{...(opt.geraet?{deviceId:{exact:opt.geraet}}:{facingMode:{ideal:"environment"}}),width:{ideal:1920},height:{ideal:1080}}}) }
+  catch(e){ throw Error(e.name==="NotAllowedError"?"Der Kamerazugriff ist gesperrt. Erlaube ihn in den Einstellungen des Browsers und versuche es noch einmal.":e.name==="NotFoundError"||e.name==="OverconstrainedError"?"Keine passende Kamera gefunden. Stecke sie an oder wähle eine andere.":"Die Kamera lässt sich nicht öffnen. Vielleicht benutzt sie gerade eine andere App.") }
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.srcObject=s;await v.play().catch(()=>{});
+  return {el:v,get w(){return v.videoWidth},get h(){return v.videoHeight},bereit:()=>v.readyState>=2&&v.videoWidth>0,stop(){s.getTracks().forEach(t=>t.stop())}};
+}
+function netzQuelle(){
+  const u=opt.adresse.trim(); if(!/^https?:\/\//i.test(u)) throw Error("Die Bildadresse muss mit http:// oder https:// beginnen.");
+  if(location.protocol==="https:"&&/^http:/i.test(u)) throw Error("Diese Seite läuft über https, die Kamera nur über http. Das blockiert der Browser. Öffne die Vorschau als Datei oder direkt von der Kamera.");
+  const q={w:0,h:0,el:null,aus:false,bereit(){return this.w>0},stop(){this.aus=true;if(im)im.src=""}}; let im;
+  const lade=(cors)=>new Promise((ok,nein)=>{const i=new Image();if(cors)i.crossOrigin="anonymous";const z=setTimeout(()=>nein(),7000);i.onload=()=>{clearTimeout(z);ok(i)};i.onerror=()=>{clearTimeout(z);nein()};i.src=opt.art==="einzel"?u+(u.includes("?")?"&":"?")+"t="+Date.now():u});
+  return (async()=>{let cors=true; try{im=await lade(true)}catch(e){cors=false;try{im=await lade(false)}catch(e){throw Error("Unter dieser Adresse kommt kein Bild. Prüfe Adresse, WLAN und ob die Kamera eingeschaltet ist.")}}
+    const setz=()=>{q.el=im;q.w=im.naturalWidth;q.h=im.naturalHeight}; setz();
+    if(opt.art==="einzel")(async()=>{let f=0;while(!q.aus){try{im=await lade(cors);if(!q.aus)setz();f=0;q.weg=false}catch(e){if(++f>3)q.weg=true;await new Promise(r=>setTimeout(r,800))}await new Promise(r=>setTimeout(r,60))}})();
+    return q})();
+}
+
+/* ---------- Scheibe finden ---------- */
+let such,sx,fx,px;
+/* Nach einer Kamera ohne Freigabe bleiben Leseflächen gesperrt, deshalb je Quelle neu anlegen */
+function flaechen(){such=cv(320,240);sx=ctx(such,1);fx=ctx(cv(160,160),1);px=ctx(cv(N,N),1)}flaechen();
+let wunsch={x:.5,y:.5};
+function grau(c,w,h){const d=c.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g}
+function prozent(g,a){const h=new Uint32Array(256);for(const v of g)h[v]++;let s=0;const z=a*g.length;for(let i=0;i<256;i++){s+=h[i];if(s>=z)return i}return 255}
+function inseln(maske,w,h){const m=maske.slice(),out=[],st=new Int32Array(w*h);
+  for(let p=0;p<m.length;p++){if(!m[p])continue;let n=0,a=0,x0=w,x1=0,y0=h,y1=0,X=0,Y=0;st[n++]=p;m[p]=0;
+    while(n){const q=st[--n],x=q%w,y=(q/w)|0;a++;X+=x;Y+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x&&m[q-1]){m[q-1]=0;st[n++]=q-1}if(x<w-1&&m[q+1]){m[q+1]=0;st[n++]=q+1}if(y&&m[q-w]){m[q-w]=0;st[n++]=q-w}if(y<h-1&&m[q+w]){m[q+w]=0;st[n++]=q+w}}
+    out.push({a,x0,x1,y0,y1,x:X/a,y:Y/a})}return out}
+function spiegel(q){
+  const W=320,H=Math.max(1,Math.round(320*q.h/q.w));if(such.height!==H)such.height=H;
+  sx.drawImage(q.el,0,0,W,H);const g=grau(sx,W,H),lo=prozent(g,.02),hi=prozent(g,.98);if(hi-lo<40)return null;
+  let best=null;
+  for(const f of [.2,.35,.5]){const t=lo+(hi-lo)*f,m=new Uint8Array(W*H);for(let i=0;i<m.length;i++)m[i]=g[i]<t?1:0;
+    for(const k of inseln(m,W,H)){const bw=k.x1-k.x0+1,bh=k.y1-k.y0+1;if(bw<11||bh<9||bw>W*.8)continue;const v=bw/bh,f2=k.a/(bw*bh);if(v<.72||v>1.6||f2<.56||f2>.9)continue;
+      if(k.x0<2||k.y0<2||k.x1>W-3||k.y1>H-3)continue;
+      const cx=(k.x0+k.x1)/2,cy=(k.y0+k.y1)/2,rx=bw/2,ry=bh/2;let a=0,i=0,n=0;
+      for(let w=0;w<24;w++){const c=Math.cos(w*.2618),s=Math.sin(w*.2618),xa=Math.round(cx+c*rx*1.25),ya=Math.round(cy+s*ry*1.25),xi=Math.round(cx+c*rx*.7),yi=Math.round(cy+s*ry*.7);if(xa<0||ya<0||xa>=W||ya>=H)continue;a+=g[ya*W+xa];i+=g[yi*W+xi];n++}
+      if(n<18||(a-i)/n<(hi-lo)*.25)continue;
+      const fern=Math.hypot(cx/W-wunsch.x,cy/H-wunsch.y),p=fern-rx/W*.6+Math.abs(f2-.785)*.5;if(!best||p<best.p)best={p,cx,cy,rx,ry}}}
+  if(!best)return null;
+  const s=q.w/W;let c={x:(best.cx+.5)*s,y:(best.cy+.5)*s,rx:best.rx*s,ry:best.ry*s};
+  for(let r=0;r<2;r++){const aus=1.45;fx.fillStyle="#888";fx.fillRect(0,0,160,160);fx.drawImage(q.el,c.x-c.rx*aus,c.y-c.ry*aus,2*c.rx*aus,2*c.ry*aus,0,0,160,160);
+    const f=grau(fx,160,160),a=prozent(f,.15),b=prozent(f,.85),t=(a+b)/2,m=new Uint8Array(25600);for(let i=0;i<m.length;i++)m[i]=f[i]<t?1:0;
+    let k=null;for(const i of inseln(m,160,160))if(!k||i.a>k.a)k=i;if(!k||k.a<4000)break;
+    /* Kante robust: Median der halben Breiten statt Ausreißer */
+    const u=2*aus/160;c={x:c.x+((k.x0+k.x1+1)/2-80)*u*c.rx,y:c.y+((k.y0+k.y1+1)/2-80)*u*c.ry,rx:(k.x1-k.x0+1)/2*u*c.rx,ry:(k.y1-k.y0+1)/2*u*c.ry}}
+  return c;
+}
+function ausschnitt(ziel,w,q,c){ziel.fillStyle="#1b1f1e";ziel.fillRect(0,0,w,w);ziel.drawImage(q.el,c.x-c.rx*FELD,c.y-c.ry*FELD,2*c.rx*FELD,2*c.ry*FELD,0,0,w,w)}
+function probeBild(q,c){ausschnitt(px,N,q,c);const g=grau(px,N,N),a=prozent(g,.1),b=Math.max(a+30,prozent(g,.9)),p=new Float32Array(N*N);for(let i=0;i<p.length;i++)p[i]=(g[i]-a)/(b-a);return p}
+
+/* ---------- Treffer erkennen ---------- */
+let K;
+const frisch=()=>{K={sauber:null,ref:null,hits:[],letzt:null,ruhig:0,kand:null,weg:0,stoer:0,cr:null}};frisch();
+function abweich(p,ref){const s=.36-.028*opt.empf,m=new Uint8Array(N*N);let n=0;
+  for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){if(Math.hypot(x-MITTE+.5,y-MITTE+.5)>45)continue;const i=y*N+x,v=p[i];let a=9,b=-9;
+    for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){const r=ref[i+j*N+k];if(r<a)a=r;if(r>b)b=r}
+    if(v-b>s||a-v>s){m[i]=1;n++}}return {m,n}}
+function pruefe(q,c){
+  const L=K.letzt;K.letzt=c;
+  const still=L&&Math.hypot(c.x-L.x,c.y-L.y)<c.rx*.035&&Math.abs(c.rx-L.rx)<c.rx*.05;
+  K.ruhig=still?K.ruhig+1:0;if(K.ruhig<2)return null;
+  const p=probeBild(q,c);
+  if(!K.ref){if(K.ruhig>=4){K.sauber=p;K.ref=p.slice()}return null}
+  if(K.hits.length){let weg=0;for(const h of K.hits){let s=0,t=0,n=0;for(let y=-2;y<3;y++)for(let x=-2;x<3;x++){const i=(Math.round(h.py)+y)*N+Math.round(h.px)+x;s+=Math.abs(p[i]-K.sauber[i]);t+=Math.abs(p[i]-K.ref[i]);n++}if(s<t*.5)weg++}
+    if(weg===K.hits.length){if(++K.weg>=3){K.ref=K.sauber.slice();K.hits=[];K.weg=0;K.kand=null}return null}K.weg=0}
+  const d=abweich(p,K.ref);
+  if(d.n>900){if(++K.stoer>25){K.sauber=p;K.ref=p.slice();K.hits=[];K.stoer=0}K.kand=null;return null}K.stoer=0;
+  let b=null;for(const k of inseln(d.m,N,N)){const w=k.x1-k.x0+1,h=k.y1-k.y0+1;if(k.a<9||k.a>230||w/h>2.8||h/w>2.8||k.a/(w*h)<.3)continue;if(!b||k.a>b.a)b=k}
+  if(!b){K.kand=null;if(d.n<4)for(let i=0;i<p.length;i++){K.ref[i]+=(p[i]-K.ref[i])*.04;if(!K.hits.length)K.sauber[i]+=(p[i]-K.sauber[i])*.04}return null}
+  if(K.kand&&Math.hypot(K.kand.x-b.x,K.kand.y-b.y)<3)K.kand={x:b.x,y:b.y,n:K.kand.n+1};else K.kand={x:b.x,y:b.y,n:1};
+  if(K.kand.n<3)return null;
+  let X=0,Y=0,S=0;for(let y=-6;y<7;y++)for(let x=-6;x<7;x++){const xx=Math.round(b.x)+x,yy=Math.round(b.y)+y;if(xx<0||yy<0||xx>=N||yy>=N||x*x+y*y>42)continue;const w=Math.max(0,Math.abs(p[yy*N+xx]-K.ref[yy*N+xx])-.12);X+=xx*w;Y+=yy*w;S+=w}
+  const h={px:S?X/S:b.x,py:S?Y/S:b.y};K.hits.push(h);K.ref=p.slice();K.kand=null;
+  return {x:(h.px+.5-MITTE)*MM,y:(h.py+.5-MITTE)*MM};
+}
+
+/* ---------- Anzeige ---------- */
+let treffer=[],nr=0,ansicht="live",wahl=-1,kein=false,sperr=false;
+const B=ctx($("bild")),M=ctx($("marke")),LV=ctx($("live"));
+function uhr(h){const r=Math.hypot(h.x,h.y);if(r<1.2)return "In der Mitte";let s=Math.round(Math.atan2(h.x,-h.y)/(Math.PI/6));if(s<=0)s+=12;return (r<4?"Knapp auf ":r<12?"Auf ":"Weit auf ")+s+" Uhr"}
+const zuPx=(mm,w)=>(mm/(2*FELD*R_MM)+.5)*w;
+function marke(x,h,w,alt){const a=zuPx(h.x,w),b=zuPx(h.y,w),r=3.4/(2*FELD*R_MM)*w;x.lineWidth=w*.016;x.strokeStyle="#1b1f1e";x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.lineWidth=w*.009;x.strokeStyle=alt?"#efe7cf":"#ffd21f";x.beginPath();x.arc(a,b,r,0,7);x.stroke()}
+function zeigeTreffer(i,neu){ansicht="treffer";wahl=i;const t=treffer[i];B.drawImage(t.bild,0,0,900,900);M.clearRect(0,0,900,900);if(t.x!=null)marke(M,t,900);
+  const m=$("marke");m.classList.remove("neu");if(neu){m.style.transformOrigin=t.x!=null?zuPx(t.x,100)+"% "+zuPx(t.y,100)+"%":"center";void m.offsetWidth;m.classList.add("neu")}
+  $("lage").textContent=t.x!=null?uhr(t):"Bild "+t.nr;$("unter").textContent=(t.x!=null?"Schuss ":"Von Hand festgehalten, ")+(t.x!=null?t.nr:t.zeit)+(t.x!=null?" um "+t.zeit:"");liste();knopf()}
+function zeigeLive(){ansicht="live";wahl=-1;M.clearRect(0,0,900,900);liste();knopf();text()}
+function zeigeAlle(){ansicht="alle";wahl=-1;const w=900,c=450,s=w/(2*FELD*R_MM);B.fillStyle="#efe7cf";B.fillRect(0,0,w,w);B.fillStyle="#1b1f1e";B.beginPath();B.arc(c,c,R_MM*s,0,7);B.fill();
+  for(let i=0;i<9;i++){const d=45.5-5*i;B.lineWidth=2;B.strokeStyle=d>30.5?"#55564f":"#b9b39f";B.beginPath();B.arc(c,c,d/2*s,0,7);B.stroke()}
+  M.clearRect(0,0,w,w);const h=treffer.filter(t=>t.x!=null);h.forEach((t,i)=>{const a=zuPx(t.x,w),b=zuPx(t.y,w);M.fillStyle=i===h.length-1?"#ffd21f":"#8fb0a4";M.strokeStyle="#1b1f1e";M.lineWidth=4;M.beginPath();M.arc(a,b,2.25*s,0,7);M.fill();M.stroke();M.fillStyle="#1b1f1e";M.font="700 40px DIN Alternate,Bahnschrift,Roboto Condensed,sans-serif";M.textAlign="center";M.textBaseline="middle";M.fillText(t.nr,a,b+2)});
+  $("lage").textContent="Alle Treffer";$("unter").textContent=h.length===1?"1 Schuss in dieser Serie":h.length+" Schüsse in dieser Serie";liste();knopf()}
+function knopf(){$("alle").setAttribute("aria-pressed",ansicht==="alle")}
+function liste(){const o=$("reihe");o.textContent="";const a=Math.max(0,treffer.length-10);for(let i=a;i<Math.max(a+5,Math.ceil((treffer.length-a)/5)*5+a);i++){const li=document.createElement("li"),t=treffer[i];if(!t){li.className="frei";o.append(li);continue}
+  const b=document.createElement("button"),c=cv(180,180),x=ctx(c),n=document.createElement("span");x.drawImage(t.bild,0,0,180,180);if(t.x!=null)marke(x,t,180);n.textContent=t.nr;b.setAttribute("aria-label",(t.x!=null?"Schuss ":"Bild ")+t.nr+" zeigen");b.setAttribute("aria-current",i===wahl);b.append(c,n);b.onclick=()=>zeigeTreffer(i);li.append(b);o.append(li)}}
+function aufnehmen(q,c,h){const b=cv(900,900),x=ctx(b);if(c)ausschnitt(x,900,q,c);else ganz(x,900,q);treffer.push({bild:b,x:h?.x??null,y:h?.y??null,nr:++nr,zeit:new Date().toLocaleTimeString("de-DE")});const a=treffer[treffer.length-13];if(a&&a.bild.width>450){const k=cv(450,450);ctx(k).drawImage(a.bild,0,0,450,450);a.bild=k}if(treffer.length>60)treffer.shift();zeigeTreffer(treffer.length-1,true)}
+function ganz(x,w,q){const s=Math.min(w/q.w,w/q.h);x.fillStyle="#1b1f1e";x.fillRect(0,0,w,w);x.drawImage(q.el,(w-q.w*s)/2,(w-q.h*s)/2,q.w*s,q.h*s)}
+let fund=null,fehlt=0;
+function text(){ if(ansicht==="live"){$("lage").textContent=!Q?"Keine Kamera":"Bereit";$("unter").textContent=!Q?"Wähle unten eine Kamera aus.":treffer.length?"Warte auf den nächsten Schuss":"Warte auf den ersten Schuss"}
+  let t;if(!Q)t="Kein Bild";else if(Q.weg)t="Die Kamera antwortet nicht mehr.";else if(!Q.bereit())t="Bild wird geladen";else if(kein)t="Nur Anzeige. Diese Kamera erlaubt keine automatische Trefferkennung, nimm „Bild festhalten“.";else if(!fund)t="Keine Scheibe erkannt. Der schwarze Spiegel muss ganz im Bild sein.";else t=K.ref?"Scheibe erkannt":"Scheibe wird eingelesen";
+  if($("liveText").textContent!==t)$("liveText").textContent=t}
+function takt(){
+  const q=Q;if(q&&q.bereit()){ q.zeichne?.();
+    const l=$("live"),h=Math.round(480*q.h/q.w);if(l.height!==h)l.height=h;LV.drawImage(q.el,0,0,480,h);
+    if(!kein){try{const c=spiegel(q);if(c){fund=c;fehlt=0;const t=pruefe(q,c);if(t)aufnehmen(q,c,t)}else if(++fehlt>6){fund=null;K.ruhig=0}}
+      catch(e){if(e.name==="SecurityError"){kein=true;fund=null}else throw e}}
+    if(fund){const s=480/q.w;LV.strokeStyle="#ffd21f";LV.lineWidth=4;LV.beginPath();LV.ellipse(fund.x*s,fund.y*s,fund.rx*s*1.25,fund.ry*s*1.25,0,0,7);LV.stroke()}
+    if(ansicht==="live"){fund?ausschnitt(B,900,q,fund):ganz(B,900,q)}
+    $("leer").hidden=true;
+  } text();
+}
+async function start(){
+  const n=++lauf;Q?.stop();Q=null;flaechen();kein=false;fund=null;frisch();$("probe").hidden=opt.quelle!=="demo";B.fillStyle="#1b1f1e";B.fillRect(0,0,900,900);LV.fillStyle="#1b1f1e";LV.fillRect(0,0,480,360);
+  try{const q=opt.quelle==="demo"?demoQuelle():opt.quelle==="geraet"?await geraetQuelle():await netzQuelle();if(n!==lauf){q.stop();return true}Q=q;$("fehler").hidden=true;zeigeLive();wach();return true}
+  catch(e){if(n!==lauf)return true;$("fehler").textContent=e.message;$("fehler").hidden=false;$("leer").textContent=e.message;$("leer").hidden=false;zeigeLive();return false}
+}
+let ws=null;async function wach(){try{if(!ws||ws.released)ws=await navigator.wakeLock?.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)wach()});
+
+/* ---------- Bedienung ---------- */
+$("probe").onclick=()=>{Q?.schuss?.()};
+$("halten").onclick=()=>{if(Q?.bereit())aufnehmen(Q,fund,null)};
+$("alle").onclick=()=>ansicht==="alle"?(treffer.length?zeigeTreffer(treffer.length-1):zeigeLive()):zeigeAlle();
+$("neu").onclick=()=>{const b=$("neu");if(treffer.length&&!sperr){sperr=true;b.textContent="Bilder löschen?";setTimeout(()=>{sperr=false;b.textContent="Neue Serie"},3000);return}sperr=false;b.textContent="Neue Serie";treffer=[];nr=0;frisch();zeigeLive()};
+$("liveKnopf").onclick=e=>{if(e.detail&&Q){const r=$("live").getBoundingClientRect(),w={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};const s=fund&&Math.hypot(w.x-fund.x/Q.w,w.y-fund.y/Q.h)>fund.rx/Q.w*1.5;wunsch=w;if(s)frisch()}zeigeLive()};
+if(!document.documentElement.requestFullscreen)$("ganz").hidden=true;
+$("ganz").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+document.addEventListener("fullscreenchange",()=>$("ganz").textContent=document.fullscreenElement?"Vollbild beenden":"Vollbild");
+const form=$("form"),felder=()=>{const v=form.quelle.value;$("fGeraet").hidden=v!=="geraet";$("fNetz").hidden=v!=="netz"};
+form.addEventListener("change",felder);
+$("einst").onclick=async()=>{form.quelle.value=opt.quelle;$("adresse").value=opt.adresse;$("art").value=opt.art;$("empf").value=opt.empf;$("fehler").hidden=true;felder();$("dlg").showModal();
+  try{const g=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="videoinput"&&d.deviceId),s=$("geraet");s.length=1;g.forEach((d,i)=>s.add(new Option(d.label||"Kamera "+(i+1),d.deviceId)));s.value=opt.geraet;if(s.selectedIndex<0)s.value=""}catch(e){}};
+$("abbr").onclick=()=>$("dlg").close();
+form.onsubmit=async e=>{e.preventDefault();const alt=JSON.stringify([opt.quelle,opt.adresse,opt.art,opt.geraet]);opt.quelle=form.quelle.value;opt.adresse=$("adresse").value;opt.art=$("art").value;opt.geraet=$("geraet").value;opt.empf=+$("empf").value;merken();
+  if(Q&&alt===JSON.stringify([opt.quelle,opt.adresse,opt.art,opt.geraet])){$("dlg").close();return}
+  $("ueb").textContent="Verbinde";$("ueb").disabled=true;const ok=await start();$("ueb").textContent="Übernehmen";$("ueb").disabled=false;if(ok)$("dlg").close()};
+liste();start();setInterval(takt,80);
+if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
