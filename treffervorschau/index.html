@@ -128,6 +128,10 @@ let opt={quelle:"demo",adresse:"",art:"strom",geraet:"",empf:5};
 try{Object.assign(opt,JSON.parse(localStorage.getItem("treffervorschau")||"{}"))}catch(e){}
 const merken=()=>{try{localStorage.setItem("treffervorschau",JSON.stringify(opt))}catch(e){}};
 
+/* Ringzahlen 1 bis 8 in vier Richtungen, hell im Spiegel und dunkel auf dem Karton */
+function zahlen(x,cx,cy,s){x.save();x.font="700 "+1.75*s+"px Arial,Helvetica,sans-serif";x.textAlign="center";x.textBaseline="middle";
+  for(let k=1;k<9;k++){const r=(24-2.5*k)*s;x.fillStyle=k>3?"#e4dfcc":"#2b2e2c";for(const[a,b]of[[0,-1],[1,0],[0,1],[-1,0]])x.fillText(k,cx+a*r,cy+b*r+.1*s)}x.restore()}
+
 /* ---------- Bildquellen ---------- */
 let Q=null, lauf=0;
 function demoQuelle(){
@@ -143,7 +147,7 @@ function demoQuelle(){
       x.save();x.translate(px+(1-neu)*260,py);x.fillStyle="#efe7cf";x.fillRect(-26*s,-26*s,52*s,52*s);
       x.fillStyle="#232625";x.beginPath();x.arc(0,0,15.25*s,0,7);x.fill();
       x.lineWidth=.16*s;for(let r=1;r<=9;r++){const d=45.5-5*(r-1);x.strokeStyle=d>30.5?"#3b3d3a":"#d9d3c0";x.beginPath();x.arc(0,0,d/2*s,0,7);x.stroke()}
-      x.fillStyle="#e9e2cd";x.beginPath();x.arc(0,0,.25*s,0,7);x.fill();
+      x.fillStyle="#e9e2cd";x.beginPath();x.arc(0,0,.25*s,0,7);x.fill();zahlen(x,0,0,s);
       for(const l of loecher){x.fillStyle="#cfc7b2";ring(l,2.55);x.fillStyle="#8d7c60";ring(l,2.15)}
       x.restore(); function ring(l,R){x.beginPath();l.r.forEach((k,i)=>{const w=i/l.r.length*6.283;x.lineTo((l.x+Math.cos(w)*R*k)*s,(l.y+Math.sin(w)*R*k)*s)});x.fill()} },
     stop(){}};
@@ -251,7 +255,7 @@ function zeigeTreffer(i,neu){ansicht="treffer";wahl=i;const t=treffer[i];B.drawI
   const ja=t.x!=null;$("lage").textContent=ja?ringe(t)+" Ringe":"Bild "+t.nr;$("unter").textContent=ja?teiler(t)+", "+uhr(t):"Von Hand festgehalten";$("zeit").textContent=ja?"Schuss "+t.nr:"";liste();knopf()}
 function zeigeLive(){ansicht="live";wahl=-1;M.clearRect(0,0,900,900);liste();knopf();text()}
 function zeigeAlle(){ansicht="alle";wahl=-1;const w=900,c=450,s=w/(2*FELD*R_MM);B.fillStyle="#efe7cf";B.fillRect(0,0,w,w);B.fillStyle="#1b1f1e";B.beginPath();B.arc(c,c,R_MM*s,0,7);B.fill();
-  for(let i=0;i<9;i++){const d=45.5-5*i;B.lineWidth=2;B.strokeStyle=d>30.5?"#55564f":"#b9b39f";B.beginPath();B.arc(c,c,d/2*s,0,7);B.stroke()}
+  for(let i=0;i<9;i++){const d=45.5-5*i;B.lineWidth=2;B.strokeStyle=d>30.5?"#55564f":"#b9b39f";B.beginPath();B.arc(c,c,d/2*s,0,7);B.stroke()}zahlen(B,c,c,s);
   M.clearRect(0,0,w,w);const h=treffer.filter(t=>t.x!=null);h.forEach((t,i)=>{const a=zuPx(t.x,w),b=zuPx(t.y,w);M.fillStyle=i===h.length-1?"#ffd21f":"#8fb0a4";M.strokeStyle="#1b1f1e";M.lineWidth=4;M.beginPath();M.arc(a,b,2.25*s,0,7);M.fill();M.stroke();M.fillStyle="#1b1f1e";M.font="700 40px DIN Alternate,Bahnschrift,Roboto Condensed,sans-serif";M.textAlign="center";M.textBaseline="middle";M.fillText(t.nr,a,b+2)});
   $("lage").textContent="Alle Treffer";$("unter").textContent=(h.length===1?"1 Schuss":h.length+" Schüsse")+(h.length?", zusammen ca. "+komma(h.reduce((a,t)=>a+zehntel(t),0))+" Ringe":"");$("zeit").textContent=h.length?"Bester "+teiler(h.reduce((a,t)=>weite(t)<weite(a)?t:a)):"";liste();knopf()}
 function knopf(){$("alle").setAttribute("aria-pressed",ansicht==="alle")}
