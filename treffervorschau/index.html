@@ -246,13 +246,12 @@ function pruefe(q,c){
 /* ---------- Anzeige ---------- */
 let treffer=[],nr=0,ansicht="live",wahl=-1,kein=false,sperr=false;
 const B=ctx($("bild")),M=ctx($("marke")),LV=ctx($("live"));
-function uhr(h){const r=Math.hypot(h.x,h.y);if(r<1.2)return "in der Mitte";let s=Math.round(Math.atan2(h.x,-h.y)/(Math.PI/6));if(s<=0)s+=12;return (r<4?"knapp auf ":r<12?"auf ":"weit auf ")+s+" Uhr"}
 const zuPx=(mm,w)=>(mm/(2*FELD*R_MM)+.5)*w;
 const weite=h=>Math.hypot(h.x,h.y), zehntel=h=>{const n=Math.floor(weite(h)/.25+1e-6);return n>99?0:109-n}, komma=z=>(z/10).toFixed(1).replace(".",","), ringe=h=>"ca. "+komma(zehntel(h)), teiler=h=>"Teiler ca. "+Math.round(weite(h)*10)*10;
 function marke(x,h,w,alt){const a=zuPx(h.x,w),b=zuPx(h.y,w),r=3.4/(2*FELD*R_MM)*w;x.lineWidth=w*.016;x.strokeStyle="#1b1f1e";x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.lineWidth=w*.009;x.strokeStyle=alt?"#efe7cf":"#ffd21f";x.beginPath();x.arc(a,b,r,0,7);x.stroke()}
 function zeigeTreffer(i,neu){ansicht="treffer";wahl=i;const t=treffer[i];B.drawImage(t.bild,0,0,900,900);M.clearRect(0,0,900,900);if(t.x!=null)marke(M,t,900);
   const m=$("marke");m.classList.remove("neu");if(neu){m.style.transformOrigin=t.x!=null?zuPx(t.x,100)+"% "+zuPx(t.y,100)+"%":"center";void m.offsetWidth;m.classList.add("neu")}
-  const ja=t.x!=null;$("lage").textContent=ja?ringe(t)+" Ringe":"Bild "+t.nr;$("unter").textContent=ja?teiler(t)+", "+uhr(t):"Von Hand festgehalten";$("zeit").textContent=ja?"Schuss "+t.nr:"";liste();knopf()}
+  const ja=t.x!=null;$("lage").textContent=ja?ringe(t)+" Ringe":"Bild "+t.nr;$("unter").textContent=ja?teiler(t):"Von Hand festgehalten um "+t.zeit;$("zeit").textContent=ja?"Schuss "+t.nr+" um "+t.zeit:"";liste();knopf()}
 function zeigeLive(){ansicht="live";wahl=-1;M.clearRect(0,0,900,900);liste();knopf();text()}
 function zeigeAlle(){ansicht="alle";wahl=-1;const w=900,c=450,s=w/(2*FELD*R_MM);B.fillStyle="#efe7cf";B.fillRect(0,0,w,w);B.fillStyle="#1b1f1e";B.beginPath();B.arc(c,c,R_MM*s,0,7);B.fill();
   for(let i=0;i<9;i++){const d=45.5-5*i;B.lineWidth=2;B.strokeStyle=d>30.5?"#55564f":"#b9b39f";B.beginPath();B.arc(c,c,d/2*s,0,7);B.stroke()}zahlen(B,c,c,s);
@@ -261,7 +260,7 @@ function zeigeAlle(){ansicht="alle";wahl=-1;const w=900,c=450,s=w/(2*FELD*R_MM);
 function knopf(){$("alle").setAttribute("aria-pressed",ansicht==="alle")}
 function liste(){const o=$("reihe");o.textContent="";const a=Math.max(0,treffer.length-10);for(let i=a;i<Math.max(a+5,Math.ceil((treffer.length-a)/5)*5+a);i++){const li=document.createElement("li"),t=treffer[i];if(!t){li.className="frei";o.append(li);continue}
   const b=document.createElement("button"),c=cv(180,180),x=ctx(c),n=document.createElement("span");x.drawImage(t.bild,0,0,180,180);if(t.x!=null)marke(x,t,180);n.textContent=t.nr;b.setAttribute("aria-label",(t.x!=null?"Schuss ":"Bild ")+t.nr+(t.x!=null?", "+ringe(t)+" Ringe":"")+" zeigen");b.setAttribute("aria-current",i===wahl);b.append(c,n);if(t.x!=null){const e=document.createElement("em");e.textContent=komma(zehntel(t));b.append(e)}b.onclick=()=>zeigeTreffer(i);li.append(b);o.append(li)}}
-function aufnehmen(q,c,h){const b=cv(900,900),x=ctx(b);if(c)ausschnitt(x,900,q,c);else ganz(x,900,q);treffer.push({bild:b,x:h?.x??null,y:h?.y??null,nr:++nr});const a=treffer[treffer.length-13];if(a&&a.bild.width>450){const k=cv(450,450);ctx(k).drawImage(a.bild,0,0,450,450);a.bild=k}if(treffer.length>60)treffer.shift();zeigeTreffer(treffer.length-1,true)}
+function aufnehmen(q,c,h){const b=cv(900,900),x=ctx(b);if(c)ausschnitt(x,900,q,c);else ganz(x,900,q);treffer.push({bild:b,x:h?.x??null,y:h?.y??null,nr:++nr,zeit:new Date().toLocaleTimeString("de-DE")});const a=treffer[treffer.length-13];if(a&&a.bild.width>450){const k=cv(450,450);ctx(k).drawImage(a.bild,0,0,450,450);a.bild=k}if(treffer.length>60)treffer.shift();zeigeTreffer(treffer.length-1,true)}
 function ganz(x,w,q){const s=Math.min(w/q.w,w/q.h);x.fillStyle="#1b1f1e";x.fillRect(0,0,w,w);x.drawImage(q.el,(w-q.w*s)/2,(w-q.h*s)/2,q.w*s,q.h*s)}
 let fund=null,fehlt=0;
 function text(){ if(ansicht==="live"){$("zeit").textContent="";$("lage").textContent=!Q?"Keine Kamera":"Bereit";$("unter").textContent=!Q?"Wähle unten eine Kamera aus.":treffer.length?"Warte auf den nächsten Schuss":"Warte auf den ersten Schuss"}
