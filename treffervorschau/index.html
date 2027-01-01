@@ -31,6 +31,8 @@ button{cursor:pointer;touch-action:manipulation}
 .seite{display:flex;flex-direction:column;gap:18px;min-height:calc(100dvh - 32px);min-width:0}
 h1{font-size:clamp(38px,5.4vw,76px);line-height:1;margin:0;font-weight:700;text-wrap:balance}
 .unter{margin:8px 0 0;color:#c9dad3;font-size:20px;min-height:1.35em}
+.zeit{margin:2px 0 0;color:#a9c3ba;min-height:1.35em}
+.reihe em{position:absolute;right:0;bottom:0;background:var(--papier);color:var(--schwarz);font-style:normal;font-weight:700;font-size:16px;padding:0 6px;border-top-left-radius:3px}
 .live{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:14px;align-items:center}
 .live button{padding:0;border:0;background:var(--schwarz);border-radius:4px;overflow:hidden;display:block;width:100%}
 .live canvas{display:block;width:100%;height:auto}
@@ -85,7 +87,7 @@ h1{font-size:40px}.leer{font-size:19px}}
     <div class="hinweis">Nur Vorschau, keine Wertung</div>
   </section>
   <section class="seite">
-    <div aria-live="polite"><h1 id="lage">Bereit</h1><p class="unter" id="unter"></p></div>
+    <div aria-live="polite"><h1 id="lage">Bereit</h1><p class="unter" id="unter"></p><p class="zeit" id="zeit"></p></div>
     <div class="live">
       <button id="liveKnopf" aria-label="Livebild groß zeigen oder Scheibe auswählen"><canvas id="live" width="480" height="360"></canvas></button>
       <p><strong id="liveTitel">Livebild</strong><span id="liveText"></span></p>
@@ -119,7 +121,7 @@ h1{font-size:40px}.leer{font-size:19px}}
 </form></dialog>
 <script>
 "use strict";
-const $=i=>document.getElementById(i), N=96, MITTE=N/2, R_MM=15.25, FELD=1.6, MM=2*FELD*R_MM/N;
+const $=i=>document.getElementById(i), N=128, MITTE=N/2, R_MM=15.25, FELD=1.6, MM=2*FELD*R_MM/N;
 const cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
 const ctx=(c,r)=>c.getContext("2d",{willReadFrequently:!!r});
 let opt={quelle:"demo",adresse:"",art:"strom",geraet:"",empf:5};
@@ -168,7 +170,7 @@ function netzQuelle(){
 /* ---------- Scheibe finden ---------- */
 let such,sx,fx,px;
 /* Nach einer Kamera ohne Freigabe bleiben Leseflächen gesperrt, deshalb je Quelle neu anlegen */
-function flaechen(){such=cv(320,240);sx=ctx(such,1);fx=ctx(cv(160,160),1);px=ctx(cv(N,N),1)}flaechen();
+function flaechen(){such=cv(320,240);sx=ctx(such,1);fx=ctx(cv(240,240),1);px=ctx(cv(N,N),1)}flaechen();
 let wunsch={x:.5,y:.5};
 function grau(c,w,h){const d=c.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g}
 function prozent(g,a){const h=new Uint32Array(256);for(const v of g)h[v]++;let s=0;const z=a*g.length;for(let i=0;i<256;i++){s+=h[i];if(s>=z)return i}return 255}
@@ -190,23 +192,30 @@ function spiegel(q){
       const fern=Math.hypot(cx/W-wunsch.x,cy/H-wunsch.y),p=fern-rx/W*.6+Math.abs(f2-.785)*.5;if(!best||p<best.p)best={p,cx,cy,rx,ry}}}
   if(!best)return null;
   const s=q.w/W;let c={x:(best.cx+.5)*s,y:(best.cy+.5)*s,rx:best.rx*s,ry:best.ry*s};
-  for(let r=0;r<2;r++){const aus=1.45;fx.fillStyle="#888";fx.fillRect(0,0,160,160);fx.drawImage(q.el,c.x-c.rx*aus,c.y-c.ry*aus,2*c.rx*aus,2*c.ry*aus,0,0,160,160);
-    const f=grau(fx,160,160),a=prozent(f,.15),b=prozent(f,.85),t=(a+b)/2,m=new Uint8Array(25600);for(let i=0;i<m.length;i++)m[i]=f[i]<t?1:0;
-    let k=null;for(const i of inseln(m,160,160))if(!k||i.a>k.a)k=i;if(!k||k.a<4000)break;
-    /* Kante robust: Median der halben Breiten statt Ausreißer */
-    const u=2*aus/160;c={x:c.x+((k.x0+k.x1+1)/2-80)*u*c.rx,y:c.y+((k.y0+k.y1+1)/2-80)*u*c.ry,rx:(k.x1-k.x0+1)/2*u*c.rx,ry:(k.y1-k.y0+1)/2*u*c.ry}}
+  /* Mitte und Größe über 72 Randpunkte des Spiegels, Ausreißer (Löcher am Rand) fallen heraus */
+  const aus=1.45,G=240;
+  for(let r=0;r<3;r++){fx.fillStyle="#888";fx.fillRect(0,0,G,G);fx.drawImage(q.el,c.x-c.rx*aus,c.y-c.ry*aus,2*c.rx*aus,2*c.ry*aus,0,0,G,G);
+    const f=grau(fx,G,G),t=(prozent(f,.15)+prozent(f,.85))/2,e=G/2/aus,pkt=[];
+    const w=(x,y)=>{const i=x|0,j=y|0,u=x-i,v=y-j,k=j*G+i;return(f[k]*(1-u)+f[k+1]*u)*(1-v)+(f[k+G]*(1-u)+f[k+G+1]*u)*v};
+    for(let i=0;i<72;i++){const o=i*Math.PI/36,C=Math.cos(o),S=Math.sin(o);let v=255,d=1.3;for(;d>.7;d-=.01){const n=w(G/2-.5+C*d*e,G/2-.5+S*d*e);if(n<t&&v>=t){d+=.01*(t-n)/(v-n||1);break}v=n}if(d>.71)pkt.push([d-1,[1,C,S,Math.cos(2*o)]])}
+    let gut=pkt,L=null;for(let k=0;k<4&&gut.length>30;k++){L=loese(gut);const g=k<1?.08:k<2?.05:.025;gut=pkt.filter(([d,b])=>Math.abs(d-b.reduce((a,v,i)=>a+v*L[i],0))<g)}
+    if(!L)break;c={x:c.x+L[1]*c.rx,y:c.y+L[2]*c.ry,rx:c.rx*(1+L[0]+L[3]),ry:c.ry*(1+L[0]-L[3])}}
   return c;
 }
+function loese(p){const A=Array.from({length:4},()=>[0,0,0,0,0]);for(const[d,b]of p)for(let i=0;i<4;i++){for(let j=0;j<4;j++)A[i][j]+=b[i]*b[j];A[i][4]+=b[i]*d}
+  for(let i=0;i<4;i++){const t=A[i][i]||1e-9;for(let j=i;j<5;j++)A[i][j]/=t;for(let k=0;k<4;k++)if(k!==i){const m=A[k][i];for(let j=i;j<5;j++)A[k][j]-=m*A[i][j]}}return A.map(z=>z[4])}
 function ausschnitt(ziel,w,q,c){ziel.fillStyle="#1b1f1e";ziel.fillRect(0,0,w,w);ziel.drawImage(q.el,c.x-c.rx*FELD,c.y-c.ry*FELD,2*c.rx*FELD,2*c.ry*FELD,0,0,w,w)}
 function probeBild(q,c){ausschnitt(px,N,q,c);const g=grau(px,N,N),a=prozent(g,.1),b=Math.max(a+30,prozent(g,.9)),p=new Float32Array(N*N);for(let i=0;i<p.length;i++)p[i]=(g[i]-a)/(b-a);return p}
 
 /* ---------- Treffer erkennen ---------- */
 let K;
-const frisch=()=>{K={sauber:null,ref:null,hits:[],letzt:null,ruhig:0,kand:null,weg:0,stoer:0,cr:null}};frisch();
+const frisch=()=>{K={sauber:null,ref:null,hits:[],letzt:null,ruhig:0,kand:null,weg:0,mess:null,stoer:0,cr:null}};frisch();
 function abweich(p,ref){const s=.36-.028*opt.empf,m=new Uint8Array(N*N);let n=0;
-  for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){if(Math.hypot(x-MITTE+.5,y-MITTE+.5)>45)continue;const i=y*N+x,v=p[i];let a=9,b=-9;
+  for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){if(Math.hypot(x-MITTE+.5,y-MITTE+.5)>60)continue;const i=y*N+x,v=p[i];let a=9,b=-9;
     for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){const r=ref[i+j*N+k];if(r<a)a=r;if(r>b)b=r}
     if(v-b>s||a-v>s){m[i]=1;n++}}return {m,n}}
+function messe(p,ref,b){let X=0,Y=0,S=0;for(let y=-8;y<9;y++)for(let x=-8;x<9;x++){const xx=Math.round(b.x)+x,yy=Math.round(b.y)+y;if(xx<0||yy<0||xx>=N||yy>=N||x*x+y*y>75)continue;const i=yy*N+xx,w=Math.min(1,Math.max(0,Math.abs(p[i]-ref[i])-.1)/.15);X+=xx*w;Y+=yy*w;S+=w}return S?{px:X/S,py:Y/S}:{px:b.x,py:b.y}}
+const median=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
 function pruefe(q,c){
   const L=K.letzt;K.letzt=c;
   const still=L&&Math.hypot(c.x-L.x,c.y-L.y)<c.rx*.035&&Math.abs(c.rx-L.rx)<c.rx*.05;
@@ -214,45 +223,47 @@ function pruefe(q,c){
   const p=probeBild(q,c);
   if(!K.ref){if(K.ruhig>=4){K.sauber=p;K.ref=p.slice()}return null}
   if(K.hits.length){let weg=0;for(const h of K.hits){let s=0,t=0,n=0;for(let y=-2;y<3;y++)for(let x=-2;x<3;x++){const i=(Math.round(h.py)+y)*N+Math.round(h.px)+x;s+=Math.abs(p[i]-K.sauber[i]);t+=Math.abs(p[i]-K.ref[i]);n++}if(s<t*.5)weg++}
-    if(weg===K.hits.length){if(++K.weg>=3){K.ref=K.sauber.slice();K.hits=[];K.weg=0;K.kand=null}return null}K.weg=0}
+    if(weg===K.hits.length){if(++K.weg>=3){K.ref=K.sauber.slice();K.hits=[];K.weg=0;K.kand=null;K.mess=null}return null}K.weg=0}
+  /* Solange die Scheibe noch pendelt, streut die Lage: bis zu 25 ruhige Bilder nachmessen und den Mittelwert nehmen */
+  if(K.mess){const m=K.mess;m.w.push(messe(p,m.vor,m.start));if(m.w.length>=25){K.mess=null;const h=K.hits[K.hits.length-1];h.px=median(m.w.map(v=>v.px));h.py=median(m.w.map(v=>v.py));return {fein:true,x:(h.px+.5-MITTE)*MM,y:(h.py+.5-MITTE)*MM}}}
   const d=abweich(p,K.ref);
-  if(d.n>900){if(++K.stoer>25){K.sauber=p;K.ref=p.slice();K.hits=[];K.stoer=0}K.kand=null;return null}K.stoer=0;
-  let b=null;for(const k of inseln(d.m,N,N)){const w=k.x1-k.x0+1,h=k.y1-k.y0+1;if(k.a<9||k.a>230||w/h>2.8||h/w>2.8||k.a/(w*h)<.3)continue;if(!b||k.a>b.a)b=k}
-  if(!b){K.kand=null;if(d.n<4)for(let i=0;i<p.length;i++){K.ref[i]+=(p[i]-K.ref[i])*.04;if(!K.hits.length)K.sauber[i]+=(p[i]-K.sauber[i])*.04}return null}
-  if(K.kand&&Math.hypot(K.kand.x-b.x,K.kand.y-b.y)<3)K.kand={x:b.x,y:b.y,n:K.kand.n+1};else K.kand={x:b.x,y:b.y,n:1};
+  if(d.n>1600){if(++K.stoer>25){K.sauber=p;K.ref=p.slice();K.hits=[];K.stoer=0;K.mess=null}K.kand=null;return null}K.stoer=0;
+  let b=null;for(const k of inseln(d.m,N,N)){const w=k.x1-k.x0+1,h=k.y1-k.y0+1;if(k.a<16||k.a>410||w/h>2.8||h/w>2.8||k.a/(w*h)<.3)continue;if(!b||k.a>b.a)b=k}
+  if(!b){K.kand=null;if(d.n<7)for(let i=0;i<p.length;i++){K.ref[i]+=(p[i]-K.ref[i])*.04;if(!K.hits.length)K.sauber[i]+=(p[i]-K.sauber[i])*.04}return null}
+  if(K.kand&&Math.hypot(K.kand.x-b.x,K.kand.y-b.y)<4)K.kand={x:b.x,y:b.y,n:K.kand.n+1};else K.kand={x:b.x,y:b.y,n:1};
   if(K.kand.n<3)return null;
-  let X=0,Y=0,S=0;for(let y=-6;y<7;y++)for(let x=-6;x<7;x++){const xx=Math.round(b.x)+x,yy=Math.round(b.y)+y;if(xx<0||yy<0||xx>=N||yy>=N||x*x+y*y>42)continue;const w=Math.max(0,Math.abs(p[yy*N+xx]-K.ref[yy*N+xx])-.12);X+=xx*w;Y+=yy*w;S+=w}
-  const h={px:S?X/S:b.x,py:S?Y/S:b.y};K.hits.push(h);K.ref=p.slice();K.kand=null;
+  const h=messe(p,K.ref,b);K.hits.push(h);K.mess={vor:K.ref,start:{x:h.px,y:h.py},w:[]};K.ref=p.slice();K.kand=null;
   return {x:(h.px+.5-MITTE)*MM,y:(h.py+.5-MITTE)*MM};
 }
 
 /* ---------- Anzeige ---------- */
 let treffer=[],nr=0,ansicht="live",wahl=-1,kein=false,sperr=false;
 const B=ctx($("bild")),M=ctx($("marke")),LV=ctx($("live"));
-function uhr(h){const r=Math.hypot(h.x,h.y);if(r<1.2)return "In der Mitte";let s=Math.round(Math.atan2(h.x,-h.y)/(Math.PI/6));if(s<=0)s+=12;return (r<4?"Knapp auf ":r<12?"Auf ":"Weit auf ")+s+" Uhr"}
+function uhr(h){const r=Math.hypot(h.x,h.y);if(r<1.2)return "in der Mitte";let s=Math.round(Math.atan2(h.x,-h.y)/(Math.PI/6));if(s<=0)s+=12;return (r<4?"knapp auf ":r<12?"auf ":"weit auf ")+s+" Uhr"}
 const zuPx=(mm,w)=>(mm/(2*FELD*R_MM)+.5)*w;
+const weite=h=>Math.hypot(h.x,h.y), zehntel=h=>{const n=Math.floor(weite(h)/.25+1e-6);return n>99?0:109-n}, komma=z=>(z/10).toFixed(1).replace(".",","), ringe=h=>"ca. "+komma(zehntel(h)), teiler=h=>"Teiler ca. "+Math.round(weite(h)*10)*10;
 function marke(x,h,w,alt){const a=zuPx(h.x,w),b=zuPx(h.y,w),r=3.4/(2*FELD*R_MM)*w;x.lineWidth=w*.016;x.strokeStyle="#1b1f1e";x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.lineWidth=w*.009;x.strokeStyle=alt?"#efe7cf":"#ffd21f";x.beginPath();x.arc(a,b,r,0,7);x.stroke()}
 function zeigeTreffer(i,neu){ansicht="treffer";wahl=i;const t=treffer[i];B.drawImage(t.bild,0,0,900,900);M.clearRect(0,0,900,900);if(t.x!=null)marke(M,t,900);
   const m=$("marke");m.classList.remove("neu");if(neu){m.style.transformOrigin=t.x!=null?zuPx(t.x,100)+"% "+zuPx(t.y,100)+"%":"center";void m.offsetWidth;m.classList.add("neu")}
-  $("lage").textContent=t.x!=null?uhr(t):"Bild "+t.nr;$("unter").textContent=(t.x!=null?"Schuss ":"Von Hand festgehalten, ")+(t.x!=null?t.nr:t.zeit)+(t.x!=null?" um "+t.zeit:"");liste();knopf()}
+  const ja=t.x!=null;$("lage").textContent=ja?ringe(t)+" Ringe":"Bild "+t.nr;$("unter").textContent=ja?teiler(t)+", "+uhr(t):"Von Hand festgehalten um "+t.zeit;$("zeit").textContent=ja?"Schuss "+t.nr+" um "+t.zeit:"";liste();knopf()}
 function zeigeLive(){ansicht="live";wahl=-1;M.clearRect(0,0,900,900);liste();knopf();text()}
 function zeigeAlle(){ansicht="alle";wahl=-1;const w=900,c=450,s=w/(2*FELD*R_MM);B.fillStyle="#efe7cf";B.fillRect(0,0,w,w);B.fillStyle="#1b1f1e";B.beginPath();B.arc(c,c,R_MM*s,0,7);B.fill();
   for(let i=0;i<9;i++){const d=45.5-5*i;B.lineWidth=2;B.strokeStyle=d>30.5?"#55564f":"#b9b39f";B.beginPath();B.arc(c,c,d/2*s,0,7);B.stroke()}
   M.clearRect(0,0,w,w);const h=treffer.filter(t=>t.x!=null);h.forEach((t,i)=>{const a=zuPx(t.x,w),b=zuPx(t.y,w);M.fillStyle=i===h.length-1?"#ffd21f":"#8fb0a4";M.strokeStyle="#1b1f1e";M.lineWidth=4;M.beginPath();M.arc(a,b,2.25*s,0,7);M.fill();M.stroke();M.fillStyle="#1b1f1e";M.font="700 40px DIN Alternate,Bahnschrift,Roboto Condensed,sans-serif";M.textAlign="center";M.textBaseline="middle";M.fillText(t.nr,a,b+2)});
-  $("lage").textContent="Alle Treffer";$("unter").textContent=h.length===1?"1 Schuss in dieser Serie":h.length+" Schüsse in dieser Serie";liste();knopf()}
+  $("lage").textContent="Alle Treffer";$("unter").textContent=(h.length===1?"1 Schuss":h.length+" Schüsse")+(h.length?", zusammen ca. "+komma(h.reduce((a,t)=>a+zehntel(t),0))+" Ringe":"");$("zeit").textContent=h.length?"Bester "+teiler(h.reduce((a,t)=>weite(t)<weite(a)?t:a)):"";liste();knopf()}
 function knopf(){$("alle").setAttribute("aria-pressed",ansicht==="alle")}
 function liste(){const o=$("reihe");o.textContent="";const a=Math.max(0,treffer.length-10);for(let i=a;i<Math.max(a+5,Math.ceil((treffer.length-a)/5)*5+a);i++){const li=document.createElement("li"),t=treffer[i];if(!t){li.className="frei";o.append(li);continue}
-  const b=document.createElement("button"),c=cv(180,180),x=ctx(c),n=document.createElement("span");x.drawImage(t.bild,0,0,180,180);if(t.x!=null)marke(x,t,180);n.textContent=t.nr;b.setAttribute("aria-label",(t.x!=null?"Schuss ":"Bild ")+t.nr+" zeigen");b.setAttribute("aria-current",i===wahl);b.append(c,n);b.onclick=()=>zeigeTreffer(i);li.append(b);o.append(li)}}
+  const b=document.createElement("button"),c=cv(180,180),x=ctx(c),n=document.createElement("span");x.drawImage(t.bild,0,0,180,180);if(t.x!=null)marke(x,t,180);n.textContent=t.nr;b.setAttribute("aria-label",(t.x!=null?"Schuss ":"Bild ")+t.nr+(t.x!=null?", "+ringe(t)+" Ringe":"")+" zeigen");b.setAttribute("aria-current",i===wahl);b.append(c,n);if(t.x!=null){const e=document.createElement("em");e.textContent=komma(zehntel(t));b.append(e)}b.onclick=()=>zeigeTreffer(i);li.append(b);o.append(li)}}
 function aufnehmen(q,c,h){const b=cv(900,900),x=ctx(b);if(c)ausschnitt(x,900,q,c);else ganz(x,900,q);treffer.push({bild:b,x:h?.x??null,y:h?.y??null,nr:++nr,zeit:new Date().toLocaleTimeString("de-DE")});const a=treffer[treffer.length-13];if(a&&a.bild.width>450){const k=cv(450,450);ctx(k).drawImage(a.bild,0,0,450,450);a.bild=k}if(treffer.length>60)treffer.shift();zeigeTreffer(treffer.length-1,true)}
 function ganz(x,w,q){const s=Math.min(w/q.w,w/q.h);x.fillStyle="#1b1f1e";x.fillRect(0,0,w,w);x.drawImage(q.el,(w-q.w*s)/2,(w-q.h*s)/2,q.w*s,q.h*s)}
 let fund=null,fehlt=0;
-function text(){ if(ansicht==="live"){$("lage").textContent=!Q?"Keine Kamera":"Bereit";$("unter").textContent=!Q?"Wähle unten eine Kamera aus.":treffer.length?"Warte auf den nächsten Schuss":"Warte auf den ersten Schuss"}
+function text(){ if(ansicht==="live"){$("zeit").textContent="";$("lage").textContent=!Q?"Keine Kamera":"Bereit";$("unter").textContent=!Q?"Wähle unten eine Kamera aus.":treffer.length?"Warte auf den nächsten Schuss":"Warte auf den ersten Schuss"}
   let t;if(!Q)t="Kein Bild";else if(Q.weg)t="Die Kamera antwortet nicht mehr.";else if(!Q.bereit())t="Bild wird geladen";else if(kein)t="Nur Anzeige. Diese Kamera erlaubt keine automatische Trefferkennung, nimm „Bild festhalten“.";else if(!fund)t="Keine Scheibe erkannt. Der schwarze Spiegel muss ganz im Bild sein.";else t=K.ref?"Scheibe erkannt":"Scheibe wird eingelesen";
   if($("liveText").textContent!==t)$("liveText").textContent=t}
 function takt(){
   const q=Q;if(q&&q.bereit()){ q.zeichne?.();
     const l=$("live"),h=Math.round(480*q.h/q.w);if(l.height!==h)l.height=h;LV.drawImage(q.el,0,0,480,h);
-    if(!kein){try{const c=spiegel(q);if(c){fund=c;fehlt=0;const t=pruefe(q,c);if(t)aufnehmen(q,c,t)}else if(++fehlt>6){fund=null;K.ruhig=0}}
+    if(!kein){try{const c=spiegel(q);if(c){fund=c;fehlt=0;const t=pruefe(q,c);if(t?.fein){const l=treffer.findLast(v=>v.x!=null);if(l){l.x=t.x;l.y=t.y;ausschnitt(ctx(l.bild),l.bild.width,q,c);if(ansicht==="alle")zeigeAlle();else if(ansicht==="treffer"&&treffer[wahl]===l)zeigeTreffer(wahl);else liste()}}else if(t)aufnehmen(q,c,t)}else if(++fehlt>6){fund=null;K.ruhig=0}}
       catch(e){if(e.name==="SecurityError"){kein=true;fund=null}else throw e}}
     if(fund){const s=480/q.w;LV.strokeStyle="#ffd21f";LV.lineWidth=4;LV.beginPath();LV.ellipse(fund.x*s,fund.y*s,fund.rx*s*1.25,fund.ry*s*1.25,0,0,7);LV.stroke()}
     if(ansicht==="live"){fund?ausschnitt(B,900,q,fund):ganz(B,900,q)}
