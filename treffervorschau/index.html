@@ -195,9 +195,12 @@ function spiegel(q){
   /* Mitte und Größe über 72 Randpunkte des Spiegels, Ausreißer (Löcher am Rand) fallen heraus */
   const aus=1.45,G=240;
   for(let r=0;r<3;r++){fx.fillStyle="#888";fx.fillRect(0,0,G,G);fx.drawImage(q.el,c.x-c.rx*aus,c.y-c.ry*aus,2*c.rx*aus,2*c.ry*aus,0,0,G,G);
-    const f=grau(fx,G,G),t=(prozent(f,.15)+prozent(f,.85))/2,e=G/2/aus,pkt=[];
+    const f=grau(fx,G,G),dunkel=prozent(f,.15),hell=prozent(f,.85),t=(dunkel+hell)/2,e=G/2/aus,pkt=[];
     const w=(x,y)=>{const i=x|0,j=y|0,u=x-i,v=y-j,k=j*G+i;return(f[k]*(1-u)+f[k+1]*u)*(1-v)+(f[k+G]*(1-u)+f[k+G+1]*u)*v};
-    for(let i=0;i<72;i++){const o=i*Math.PI/36,C=Math.cos(o),S=Math.sin(o);let v=255,d=1.3;for(;d>.7;d-=.01){const n=w(G/2-.5+C*d*e,G/2-.5+S*d*e);if(n<t&&v>=t){d+=.01*(t-n)/(v-n||1);break}v=n}if(d>.71)pkt.push([d-1,[1,C,S,Math.cos(2*o)]])}
+    for(let i=0;i<72;i++){const o=i*Math.PI/36,C=Math.cos(o),S=Math.sin(o);const z=[];for(let d=.6;d<1.4;d+=.01)z.push(w(G/2-.5+C*d*e,G/2-.5+S*d*e));
+      /* Echte Kante: außen auf Breite hell, innen auf Breite dunkel. Dünne Ringlinien zählen so nicht. */
+      let k=-1,m=(hell-dunkel)*.35;for(let j=14;j<66;j++){let u=0;for(let l=0;l<9;l++)u+=z[j+1+l]-z[j-1-l];if(u/9>m){m=u/9;k=j}}
+      if(k>0)for(let j=Math.min(k+5,78);j>k-6;j--)if(z[j]<t&&z[j+1]>=t){pkt.push([.6+.01*(j+(t-z[j])/(z[j+1]-z[j]))-1,[1,C,S,Math.cos(2*o)]]);break}}
     let gut=pkt,L=null;for(let k=0;k<4&&gut.length>30;k++){L=loese(gut);const g=k<1?.08:k<2?.05:.025;gut=pkt.filter(([d,b])=>Math.abs(d-b.reduce((a,v,i)=>a+v*L[i],0))<g)}
     if(!L)break;c={x:c.x+L[1]*c.rx,y:c.y+L[2]*c.ry,rx:c.rx*(1+L[0]+L[3]),ry:c.ry*(1+L[0]-L[3])}}
   return c;
